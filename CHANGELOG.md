@@ -1,5 +1,10 @@
 # Revision history
 
+## Changes since 1.0.0
+
+- The [Lean audit](skills/audit-lean-theorem-suite/references/witnesses.md) compares separate zeros with a common zero and gives a Lean proof of the implication used to recover a common witness. The [geometry audit](skills/ricci-flow-lean-audit/references/public-api-review.md) tests whether two estimates still hold at the smaller of two radii.
+- The [writing guide](WRITING.md) now specifies an interior spatial maximum. A boundary maximum on an interval shows why the qualification matters.
+
 ## 1.0.0 · First public release
 
 The [guide](USAGE.md) covers reading, installing, trying and updating a skill. The release contains eleven skills, the DG Stacks writing kit and a Lean example. Each archive includes the acknowledgments and MIT License.

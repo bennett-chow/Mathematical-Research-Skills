@@ -10,7 +10,7 @@ Establish the exact intended results and the source revision. Read the final Lea
 ## Is this the intended theorem?
 
 1. Translate each type into ordinary mathematics before reading the proof. Which hypotheses are supplied? Which quantities must be produced? Which equations and regularity properties are in the conclusion?
-2. Compare the translation with the requested result. Use the [tests for witnesses and hypotheses](references/witnesses.md) to try a constant, identity or unrelated witness. Check whether a structure field already supplies the conclusion.
+2. Compare the translation with the requested result. Use the [tests for witnesses and hypotheses](references/witnesses.md) to try a constant, identity or unrelated witness. If two properties must hold together, does the statement give a single witness for both? Does a structure field already supply the conclusion?
 3. Read the proof. If the construction uses the right object, make sure the final statement lets the next theorem recover the relevant property. Check that each advertised specialization actually follows.
 
 ## What supports the proof?

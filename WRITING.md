@@ -10,9 +10,9 @@ Two short readings describe the spirit of the project. [Let the mathematics spea
 
 At a spatial maximum of which function? Which term has which sign? What convention are we using?
 
-> At a spatial maximum of $u(\cdot,t)$, the Hessian is negative semidefinite. With $\Delta=\operatorname{div}\nabla$, its trace is $\Delta u\leq 0$.
+> At an interior spatial maximum of a smooth function $u(\cdot,t)$, the spatial Hessian is negative semidefinite. With $\Delta=\operatorname{div}\nabla$, its trace is $\Delta u\leq 0$.
 
-The revision names the function and gives the reason for the sign. To see why the time derivative needs a separate argument, read [a maximum principle, before and after revision](skills/mathematical-exposition/references/maximum-principle.md).
+The word “interior” matters. On $[0,1]$ the function $x\mapsto x^2$ has a maximum at $1$, where its second derivative is $2$. To see why the time derivative needs a separate argument, read [a maximum principle, before and after revision](skills/mathematical-exposition/references/maximum-principle.md).
 
 ## As you draft
 

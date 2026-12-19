@@ -12,6 +12,14 @@ Try the same test for the flow with given initial metric, the chart centered at 
 
 Identify the mathematical role of each parameter. Can the proof derive a continuity or regularity hypothesis from earlier inputs? If so, state that implication explicitly. Check whether an ostensibly free parameter is determined by a convention. When Lean defines an operation outside the customary mathematical domain, check the value there before dropping a positivity or membership assumption.
 
+## Can both estimates use the same radius?
+
+Consider two balls with the same center and radii $r_1,r_2>0$. Suppose we have one estimate on the first ball and another on the second. A later proof uses both at $r=\min(r_1,r_2)$. Check each estimate at the smaller radius.
+
+For example, an upper bound on a function throughout a ball persists on a smaller ball by inclusion. A lower bound on the volume of the ball need not persist with the same constant. On the real line $B(0,1)=(-1,1)$ has length $2$, while $B(0,1/2)=(-1/2,1/2)$ has length $1$. The lower bound $2$ fails on the smaller ball.
+
+Look for a conclusion valid at every sufficiently small radius, or a lemma that gives the required estimate after shrinking. Record any change in the constant before using the two estimates together.
+
 ## Check maps together
 
 List the inclusions, projections, restrictions, identifications and inverses that appear in the proof. Write the two composites in each required commutative diagram. Verify the equality, including on boundaries and in degenerate dimensions. Check the direction of each inverse law.
