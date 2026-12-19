@@ -4,9 +4,11 @@ import hashlib
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
+import runpy
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
+PRIVACY = runpy.run_path(str(ROOT / "tools" / "privacy.py"))
 PAPERS = ["CREDITS.md", "NOTICE.md"]
 WRITING = {"mathematical-exposition", "mathematical-proof-review"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\n]+)\)")
@@ -42,7 +44,8 @@ def collect():
     collection = dict(common)
     kit = dict(common)
     for name in ("WRITING.md", "README.md", "CHANGELOG.md", "CONTRIBUTING.md",
-                 "USAGE.md", "examples/Bounds.lean", "examples/README.md", "tools/package.py"):
+                 "USAGE.md", "examples/Bounds.lean", "examples/README.md", "tools/package.py",
+                 "tools/privacy.py"):
         collection[name] = load(name)
     kit["WRITING.md"] = collection["WRITING.md"]
     catalog = collection["README.md"].decode("utf-8")
@@ -76,6 +79,8 @@ def collect():
         archives[name] = {**contents, **common}
     archives["DG-Stacks-Writing-Kit"] = kit
     archives["Mathematical-Research-Skills"] = collection
+    for name, data in collection.items():
+        PRIVACY["inspect_file"](name, data, "collection")
     for files in archives.values():
         check_links(files)
     print(f"Checked {len(names)} skills and {len(collection)} files.")
@@ -96,6 +101,8 @@ def write_downloads(destination, archives):
                 archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
         with ZipFile(path) as archive:
             require(archive.testzip() is None, f"Archive check failed for {title}")
+            for name, data in files.items():
+                require(archive.read(f"{title}/{name}") == data, "Archive content mismatch")
         checksums.append(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n")
     (destination / "SHA256SUMS").write_text("".join(checksums), encoding="utf-8")
     print(f"Built {len(archives)} archives in {destination}.")
@@ -105,6 +112,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Build archives in a new or empty directory")
     args = parser.parse_args()
-    packages = collect()
+    try:
+        packages = collect()
+    except ValueError as err:
+        raise SystemExit(str(err)) from None
     if args.output:
         write_downloads(args.output, packages)

@@ -36,4 +36,14 @@ python3 tools/package.py --output ../skill-downloads
 
 The first command checks the collection and links. The second exercises the optional TeX helper. The last creates ZIP files for the collection, the two-skill DG Stacks writing kit and each skill separately. Use a new or empty destination. The archives contain the [credits](CREDITS.md) and [distribution notice](NOTICE.md). The file `SHA256SUMS` records the checksums. No command uploads, publishes or installs anything.
 
-The checks cover file structure and links. To test a skill's advice, try one of the questions above on a short argument whose proof you know. Compare the answer line by line and check any newly proposed hypothesis.
+## Check what travels with a skill
+
+Before writing an archive, the packaging tool checks names and text for common signs of contact details, machine paths, credentials and private links. It checks the archived files against the text it inspected. You can exercise the detector on invented examples with `python3 tools/privacy.py --self-test`.
+
+In a Git checkout, run `python3 tools/privacy.py --git` after staging changes and again after committing. This checks the index and locally reachable commit history, including older versions and commit identities. It flags contact addresses outside the common GitHub no-reply formats for manual review. A report gives the location and kind of concern without quoting the matched line.
+
+Read the full change and the list of files yourself. Automatic checks can miss confidential ideas, identifying anecdotes, personal names or unfamiliar formats. Keep only the lesson and a fresh example that can safely be shared. Review intentional credits separately. If sensitive material was already committed, stop distribution and alert the maintainer privately.
+
+## Test the advice
+
+To test a skill's advice, try one of the questions above on a short argument whose proof you know. Compare the answer line by line and check any newly proposed hypothesis.

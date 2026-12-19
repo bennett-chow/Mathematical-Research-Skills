@@ -1,5 +1,11 @@
 # Revision history
 
+## Learning from readers
+
+- Added [a way to learn from a reader’s question](skills/mathematical-exposition/references/learning-from-readers.md) and [two worked estimates](skills/mathematical-exposition/references/reading-an-estimate.md). They distinguish exact cancellation from an inequality and explain what is fixed in a linear equation with time-dependent coefficients.
+- Extended the review checklist to test claims about equality separately from a sign estimate.
+- Added [privacy checks](USAGE.md) for downloads, staged files and Git history. The tests use invented data and report the kind of issue without printing the matched text.
+
 ## First review edition
 
 - Prepared a [writing guide](WRITING.md) for DG Stacks collaborators and two skills for exposition and proof review.

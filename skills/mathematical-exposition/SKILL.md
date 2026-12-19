@@ -17,6 +17,12 @@ Read the passage with all links closed. When you see “the estimate,” write d
 
 Write the substitution, contraction or inequality the reader would have to reconstruct. Say what is fixed and which terms cancel. If a cited result does the work, give its relevant assertion and check the hypothesis that is easy to miss. Prefer a precise reference to an accessible proof. See [a maximum principle, before and after revision](references/maximum-principle.md).
 
+After an important display, say what it establishes. Check whether the proof uses an identity or a one-sided bound. If the coefficients vary, identify the unknown and what is held fixed when describing a linear equation. See [what the estimate proves](references/reading-an-estimate.md).
+
+## Learning from feedback
+
+When asked to learn a writing preference from a discussion, [distill the reader's question](references/learning-from-readers.md). Try the proposed advice on a fresh example and on a case where it would mislead. Keep the preference within the scope the author intended. Preserve the privacy of the discussion.
+
 ## On the last reading
 
 - Can the reader see the main idea and the decisive computation without opening another page? Place longer calculations beside their first use. In a linked text, give frequently used statements and their proofs stable destinations. Preserve existing links.

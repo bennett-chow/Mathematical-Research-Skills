@@ -15,8 +15,9 @@ Test a boundary value, a constant example or the simplest model to which the sta
 
 1. Starting from the hypotheses, write the strongest conclusion justified by the calculation.
 2. Starting from the next line, write the exact assertion it needs. Compare the two, including domains, signs, regularity and exceptional cases.
-3. If a lemma bridges the two, state the part used. Identify the source and version and check the hypotheses here. Mark an unavailable passage as unverified.
-4. If a step fails, try to disprove the conclusion independently. See [a bound that depends on the point](references/uniform-bound.md).
+3. If an estimate suffices for a sign, check separately whether the proof later asserts equality or characterizes the equality case. Test a strict inequality before drawing either conclusion.
+4. If a lemma bridges the two, state the part used. Identify the source and version and check the hypotheses here. Mark an unavailable passage as unverified.
+5. If a step fails, try to disprove the conclusion independently. See [a bound that depends on the point](references/uniform-bound.md).
 
 ## Report the first consequential issue
 

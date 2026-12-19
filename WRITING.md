@@ -22,6 +22,12 @@ The revision names the function and gives the reason for the sign. To see why th
 4. **Help someone arriving halfway through.** Give the main definition, formula and proof descriptive headings. Preserve permanent links. Leave the main argument visible. Put a longer calculation within reach of the line that uses it. In a caption, tell the reader what to compare.
 5. **Give credit where it belongs.** Cite the exact result used. Say who found a correction when known and appropriate. Distinguish a proof, a conjecture and an assumption imported into Lean.
 
+## What did the reader ask?
+
+A question about one line often points to a useful habit. For example, after a displayed inequality, say what has just been bounded. Before saying that two terms cancel, check whether their sum is zero or merely nonpositive. The [worked estimates](skills/mathematical-exposition/references/reading-an-estimate.md) show when that distinction affects the conclusion.
+
+When several readers pause at the same step, try [turning the question into a short teaching example](skills/mathematical-exposition/references/learning-from-readers.md). A fresh example can preserve the lesson while keeping the original discussion private.
+
 ## Before you send a draft
 
 Read the passage with links closed. Then begin again at the proof heading. Can you identify the function, the domain, the term with a sign, and the hypothesis used at each step? Ask another reader to mark the first line they cannot reproduce. If there is a gap, preserve the question until it is resolved.
