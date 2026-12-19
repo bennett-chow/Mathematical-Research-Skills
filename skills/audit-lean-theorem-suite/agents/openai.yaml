@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auditing Lean theorems"
+  short_description: "Check Lean statements, proof dependencies and axioms"
+  default_prompt: "Use $audit-lean-theorem-suite to review this family of Lean theorems for missing conditions, unintended witnesses and hidden assumptions. Review only."

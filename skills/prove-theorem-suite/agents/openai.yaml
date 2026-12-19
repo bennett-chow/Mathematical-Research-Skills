@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proving related theorems"
+  short_description: "Plan and prove a family of related Lean theorems"
+  default_prompt: "Use $prove-theorem-suite to find the common lemmas in these statements and prove the requested results in Lean."

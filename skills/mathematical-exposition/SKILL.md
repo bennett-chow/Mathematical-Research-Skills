@@ -1,0 +1,25 @@
+---
+name: mathematical-exposition
+description: "Write, revise or review a mathematical passage in clear, standard language for a student working alone. Use for DG Stacks lessons, proofs, exercises, captions and explanations of formal results."
+---
+
+# Writing mathematics for a reader working alone
+
+Read [Let the mathematics speak for itself](references/manifesto.md) and [Taking care of the mathematics](references/stewardship.md). Keep the author’s voice, notation and intended level. A request for comments calls for a precise suggestion at the point of difficulty. Edit the text only when asked.
+
+## Before the first sentence
+
+Identify the question, the intended reader and the prerequisites the author can assume. State the mathematical object, its defining equation and the hypotheses beside the result. Preserve the scope of the claim, including dependence on constants, exceptional sets and endpoint conventions. If a revision would change the mathematics, point out the issue and justify any proposed change.
+
+## At the difficult step
+
+Read the passage with all links closed. When you see “the estimate,” write down which quantity it bounds, in which direction and on which set. Name a quantity when you introduce its symbol. Introduce unfamiliar language by describing the construction first.
+
+Write the substitution, contraction or inequality the reader would have to reconstruct. Say what is fixed and which terms cancel. If a cited result does the work, give its relevant assertion and check the hypothesis that is easy to miss. Prefer a precise reference to an accessible proof. See [a maximum principle, before and after revision](references/maximum-principle.md).
+
+## On the last reading
+
+- Can the reader see the main idea and the decisive computation without opening another page? Place longer calculations beside their first use. In a linked text, give frequently used statements and their proofs stable destinations. Preserve existing links.
+- Read the proof from its own heading. Recall enough notation there for a reader arriving directly. If a figure moves, say which quantities change and which stay fixed.
+- Distinguish a missing explanation, a gap and a false assertion. Give credit for the argument and for any correction. Say exactly what a formal verification covers.
+- Read once more with a pencil. At the first unsupported inference, supply the smallest explanation that lets the reader continue.

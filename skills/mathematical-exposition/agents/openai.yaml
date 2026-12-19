@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writing mathematics"
+  short_description: "Make the decisive step clear to a student"
+  default_prompt: "Use $mathematical-exposition to revise this passage for a graduate student, keeping the hypotheses and the key calculation visible."

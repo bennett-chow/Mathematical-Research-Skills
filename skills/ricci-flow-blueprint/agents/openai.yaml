@@ -1,0 +1,4 @@
+interface:
+  display_name: "From research to Lean"
+  short_description: "Specify a theorem and its mathematical dependencies"
+  default_prompt: "Use $ricci-flow-blueprint to write a theorem card for this geometric statement and distinguish proposed steps from verified ones."

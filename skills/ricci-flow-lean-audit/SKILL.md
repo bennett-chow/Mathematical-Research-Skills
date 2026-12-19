@@ -1,0 +1,20 @@
+---
+name: ricci-flow-lean-audit
+description: "Compare geometric research claims with Lean declarations, proofs and dependencies. Use to audit correspondence, mathematical assumptions and build evidence in a Ricci flow project."
+---
+
+# Checking a geometric theorem in Lean
+
+Identify the exact source passage, the intended theorem and the Lean revision under review. If asked to review, leave the files unchanged. State whether you wrote the proof or are conducting an independent review.
+
+## Does the type say what the author claims?
+
+Use the [comparison table](references/research-lean-correspondence.md). Place implicit assumptions beside explicit ones. Compare dimension, boundary conditions, sign conventions, metrics, normalization, time range and quantifiers. Expand a definition where it hides a geometric condition. Test whether constant, empty or arbitrary objects would satisfy the formal conclusion while missing an intended condition.
+
+If later arguments need a particular map, check the equation identifying it in the conclusion. Use [checking public declarations](references/public-api-review.md) for related maps, compositions, natural hypotheses and naming questions. Record the first place where a difference matters.
+
+## What was checked?
+
+Use the [verification checklist](references/acceptance-gate.md) for a full audit. Inspect proof dependencies, including imported assumptions, separately from the module imports. Check the requested builds, declaration types, axiom lists and applicable linters on the same revision. A proof with a delegated analytic estimate establishes the conclusion under that estimate.
+
+Report the mathematical correspondence, remaining assumptions, scope of verification and any project requirements that failed. Distinguish a false assertion, a missing proof and an unavailable check. After an authorized repair, rerun the affected checks on the changed source.

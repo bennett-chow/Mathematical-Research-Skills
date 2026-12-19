@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reading a proof"
+  short_description: "Check the inference and explain any gap"
+  default_prompt: "Use $mathematical-proof-review to review this proof without editing it and identify the first step that needs more justification."

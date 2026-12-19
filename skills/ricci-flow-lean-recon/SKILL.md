@@ -1,0 +1,14 @@
+---
+name: ricci-flow-lean-recon
+description: "Locate Lean or Mathlib declarations, imports and typeclass assumptions for a geometric proof in a particular checkout. Use before starting a proof or proposing a missing library lemma."
+---
+
+# Finding the right declaration
+
+Identify the project revision, local changes, Lean toolchain, pinned dependencies and existing imports. Preserve that environment. If the checkout is unavailable, describe what to search for and leave availability unverified.
+
+Write the type you need in ordinary mathematics. Include the domain, assumptions, regularity, map laws and returned witnesses. Search by mathematical operation, type and related names. Use [the search guide](references/lean-api-search.md) for precise probes.
+
+Check promising candidates in the selected environment. A temporary file with the intended imports and `#check` can reveal missing arguments. Inspect definitions and typeclasses when notation hides a convention. Try a small example that applies the declaration to the desired goal. Check its axioms if the result will be used as a proved dependency.
+
+For each useful candidate, give the fully qualified name, defining module, practical import, actual type and tested revision. Say whether it works as written, needs a short specialization, proves only part of the claim or differs in an essential way. If the search comes up empty, say where you looked and which exact lemma is still needed. Leave project sources unchanged during a search.

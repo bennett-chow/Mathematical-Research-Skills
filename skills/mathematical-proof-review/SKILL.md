@@ -1,0 +1,25 @@
+---
+name: mathematical-proof-review
+description: "Check a proposed mathematical argument in ordinary prose. Distinguish a false claim from a gap, an omitted explanation or an unverified citation, and suggest a precise repair."
+---
+
+# Reading a proof
+
+Write the conclusion with its exact quantifiers. List the hypotheses actually available where the difficult step occurs. Keep the original statement in view throughout the review. For review alone, leave the author's files unchanged.
+
+## Try the statement first
+
+Test a boundary value, a constant example or the simplest model to which the statement applies. Track which parameters a constant may depend on. If a witness is promised, ask which equation ties it to the data. For an independent check, work through the central inference before looking at a proposed solution.
+
+## Read the inference in both directions
+
+1. Starting from the hypotheses, write the strongest conclusion justified by the calculation.
+2. Starting from the next line, write the exact assertion it needs. Compare the two, including domains, signs, regularity and exceptional cases.
+3. If a lemma bridges the two, state the part used. Identify the source and version and check the hypotheses here. Mark an unavailable passage as unverified.
+4. If a step fails, try to disprove the conclusion independently. See [a bound that depends on the point](references/uniform-bound.md).
+
+## Report the first consequential issue
+
+Quote or locate the step. Say what follows, what is missing and how the difference affects later conclusions. Supply the calculation for a valid compressed step. Give a counterexample for a false assertion when available. For a gap, name the missing lemma or propose a repair with its assumptions visible. Label any weaker conclusion explicitly.
+
+Check a proposed repair against the original examples and every affected use in scope. Credit the source of a correction. Preserve uncertain attribution and unresolved questions. A review that found no issue should say which steps and external inputs were actually checked.

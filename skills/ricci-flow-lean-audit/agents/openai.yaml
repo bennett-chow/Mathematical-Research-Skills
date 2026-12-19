@@ -1,0 +1,4 @@
+interface:
+  display_name: "Checking geometry in Lean"
+  short_description: "Compare a geometric argument with its Lean proof"
+  default_prompt: "Use $ricci-flow-lean-audit to compare the paper and Lean declarations, including the domain, signs and hypotheses. Review only."

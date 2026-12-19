@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repairing a Lean proof"
+  short_description: "Isolate the first error while preserving the theorem"
+  default_prompt: "Use $ricci-flow-lean-repair to repair this failing proof without changing its statement."

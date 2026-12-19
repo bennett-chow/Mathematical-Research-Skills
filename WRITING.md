@@ -1,0 +1,37 @@
+# Writing for the Differential Geometry Stacks Project
+
+Imagine a graduate student who has the stated prerequisites and a pencil, but no one nearby to ask. Our aim is for that reader to be able to check the proof and use it. Write in your own voice.
+
+Two short readings describe the spirit of the project. [Let the mathematics speak for itself](skills/mathematical-exposition/references/manifesto.md) deals with exposition. [Taking care of the mathematics](skills/mathematical-exposition/references/stewardship.md) deals with evidence, credit and mistakes.
+
+## Start with one sentence
+
+> At a maximum, this has the right sign.
+
+At a spatial maximum of which function? Which term has which sign? What convention are we using?
+
+> At a spatial maximum of $u(\cdot,t)$, the Hessian is negative semidefinite. With $\Delta=\operatorname{div}\nabla$, its trace is $\Delta u\leq 0$.
+
+The revision names the function and gives the reason for the sign. To see why the time derivative needs a separate argument, read [a maximum principle, before and after revision](skills/mathematical-exposition/references/maximum-principle.md).
+
+## As you draft
+
+1. **Name the object.** Give the definition and equation the reader needs. For example, if $r$ is the average scalar curvature and $R$ the scalar curvature, introduce $u=R-r$ as the curvature error.
+2. **Put the hypotheses beside the result.** What fails if one is dropped? Give a small example. Identify the difficult step early.
+3. **Show the decisive line.** Say what varies and what stays fixed. Write the substitution, cancellation or estimate. If the proof bounds an auxiliary quantity, show how this bounds the original one.
+4. **Help someone arriving halfway through.** Give the main definition, formula and proof descriptive headings. Preserve permanent links. Leave the main argument visible. Put a longer calculation within reach of the line that uses it. In a caption, tell the reader what to compare.
+5. **Give credit where it belongs.** Cite the exact result used. Say who found a correction when known and appropriate. Distinguish a proof, a conjecture and an assumption imported into Lean.
+
+## Before you send a draft
+
+Read the passage with links closed. Then begin again at the proof heading. Can you identify the function, the domain, the term with a sign, and the hypothesis used at each step? Ask another reader to mark the first line they cannot reproduce. If there is a gap, preserve the question until it is resolved.
+
+## If you use an assistant
+
+Supply your passage, the reader's prerequisites and the [exposition skill](skills/mathematical-exposition/SKILL.md). For a first reading, try this request.
+
+> Read this passage as a graduate student familiar with the stated prerequisites. Quote the first inference you cannot reproduce. Suggest the smallest useful addition in my notation. If a mathematical assumption is missing, say so. Leave the draft unchanged.
+
+When you want a revision, ask for one. For a separate check of the reasoning, use [the proof review skill](skills/mathematical-proof-review/SKILL.md) and compare [a worked review](skills/mathematical-proof-review/references/uniform-bound.md). Verify every mathematical change before accepting it.
+
+[Credits](CREDITS.md) · [Distribution notice](NOTICE.md)

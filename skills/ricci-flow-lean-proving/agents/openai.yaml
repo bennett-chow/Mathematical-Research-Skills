@@ -1,0 +1,4 @@
+interface:
+  display_name: "Formalizing Ricci flow"
+  short_description: "Build a Lean proof with explicit geometric conventions"
+  default_prompt: "Use $ricci-flow-lean-proving to formalize this estimate with the stated curvature convention and verify its dependencies."

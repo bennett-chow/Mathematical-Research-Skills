@@ -1,0 +1,24 @@
+---
+name: audit-lean-theorem-suite
+description: "Review a family of Lean results in any subject against the intended mathematical statements. Check for missing conditions, unconstrained witnesses, proof dependencies and unsupported completion claims."
+---
+
+# Auditing a family of Lean theorems
+
+Establish the exact intended results and the source revision. Read the final Lean types, including implicit parameters and typeclass assumptions. For a review alone, make no changes to the project.
+
+## Is this the intended theorem?
+
+1. Translate each type into ordinary mathematics before reading the proof. Which hypotheses are supplied? Which quantities must be produced? Which equations and regularity properties are in the conclusion?
+2. Compare the translation with the requested result. Use the [tests for witnesses and hypotheses](references/witnesses.md) to try a constant, identity or unrelated witness. Check whether a structure field already supplies the conclusion.
+3. Read the proof. If the construction uses the right object, make sure the final statement lets the next theorem recover the relevant property. Check that each advertised specialization actually follows.
+
+## What supports the proof?
+
+Inspect the full dependency chain for unfinished steps. In the pinned toolchain use `#check` or `#print` to recover the declaration and `#print axioms` to inspect transitive axioms. Flag `sorryAx` and explain any assumptions outside the project's trust policy. Check changed modules, affected dependents, required builds and linters. Report missing evidence and diagnostic output accurately. A failure of a style check says nothing by itself about the truth of a theorem.
+
+For each issue give the declaration, precise mismatch, consequence and smallest repair you can justify. Recheck old findings against the final revision. State separately whether each intended result is expressed, whether its proof has the stated dependencies and whether the repository checks passed. Describe a self-review as such.
+
+---
+
+We thank our teammate **Ziyang Qin** for the early Lean skills from which we adapted this guide. The editors take responsibility for this revision and any errors.

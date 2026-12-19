@@ -1,0 +1,19 @@
+---
+name: ricci-flow-geometry
+description: "Resolve geometric conventions, scaling or domain questions in Ricci flow, comparison geometry, geometric limits and surgery. Use when the formulation affects the proof."
+---
+
+# Which geometric conventions matter here?
+
+Write the equation in the notation of the current problem. Pin down the dimension, boundary, completeness and regularity actually used. State what varies with time. Identify whether the reasoning uses only distances, smooth tensors, a measure, or a time-dependent metric.
+
+Read [geometric conventions](references/geometric-conventions.md) when translating between sources. Specify the contraction or model computation that fixes a sign. For a constant rescaling, derive how both sides transform. Test a familiar model before using the formula on an arbitrary manifold.
+
+## Choose the relevant questions
+
+- [Comparison and volume](references/comparison-and-volume.md) covers curvature bounds, minimizing segments, volume ratios and ends.
+- [Flow and limits](references/ricci-flow-and-limits.md) covers evolution estimates, solitons, time intervals and compactness.
+- [Surgery and three-manifolds](references/surgery-and-three-manifolds.md) tracks the topology of cutting, capping and reconstruction.
+- [Long-time behavior](references/long-time-flow-and-geometric-decomposition.md) addresses collapse, thick and thin regions and the decomposition along tori.
+
+State how a formula in one convention translates to the other. Identify the first line that would change if the conventions were confused. Mark the domain where a claim holds and the sense of each differential inequality. A formula away from the cut locus may require a separate argument at the cut locus. For a formalization, compare the underlying definitions before claiming equivalence.

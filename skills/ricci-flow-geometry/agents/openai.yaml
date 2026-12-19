@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geometric conventions"
+  short_description: "Check signs, scales, domains and geometric assumptions"
+  default_prompt: "Use $ricci-flow-geometry to compare the two conventions and derive how the formula changes."

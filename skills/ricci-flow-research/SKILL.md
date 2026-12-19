@@ -1,0 +1,22 @@
+---
+name: ricci-flow-research
+description: "Develop or test an argument about Ricci flow. Use for conjectures, examples, literature comparisons, proof strategies and preparation of a research note."
+---
+
+# Research on Ricci flow
+
+Start with the flow equation, the geometric setting and the question. Which metric gives the norm, ball and volume at each time? Which constants may depend on the solution? Say whether the desired result is local or global and what happens at the initial time.
+
+## Decide what needs proof
+
+Distinguish the stated hypotheses, established results, provisional claims and numerical observations. Give precise theorem or equation numbers and editions for the sources you use. Compare conventions before combining formulas. For a priority question, report the limits of the search and any uncertain attribution.
+
+Read [how to check an argument](references/mathematical-proof-review.md) when assessing a proof or a proposed extension. Test the most doubtful assertion first. Try a stationary flat solution, a round shrinking sphere, a product, a rescaling or a limiting case as appropriate. Compute the example in the same conventions. If the proposed argument fails, identify exactly which implication fails and test the statement independently.
+
+## Explain what survives
+
+Give the strongest claim justified by the argument. Mark any new assumption or unresolved step. Name the function attaining an extremum, the quantity being bounded and the set on which the bound holds. Display the computation that fixes the sign or gives the constant. When an argument changes, recheck the conclusions that used it.
+
+For a [proof intended for formalization](references/formalization-ready-proofs.md), supply the definitions, precise witnesses, hypotheses and external inputs. A missing Lean lemma may call for more library work. A counterexample calls for a fresh look at the mathematical claim.
+
+When editing TeX, follow the [integration checklist](references/latex-integration.md). From this skill folder, the optional [fragment checker](scripts/check_tex_fragment.py) runs with `python3 scripts/check_tex_fragment.py FRAGMENT --target BOOK`. It checks a few common mistakes. Compile the actual document to check typesetting and cross-references.

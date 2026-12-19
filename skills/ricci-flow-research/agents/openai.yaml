@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ricci flow research"
+  short_description: "Test a conjecture or develop a proof"
+  default_prompt: "Use $ricci-flow-research to test this Ricci flow claim on simple solutions and identify the first unresolved inference."

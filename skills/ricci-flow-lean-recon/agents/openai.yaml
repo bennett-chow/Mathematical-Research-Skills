@@ -1,0 +1,4 @@
+interface:
+  display_name: "Finding Lean declarations"
+  short_description: "Find and check declarations in a pinned Lean project"
+  default_prompt: "Use $ricci-flow-lean-recon to find the closest existing declaration and check its exact type in this checkout."

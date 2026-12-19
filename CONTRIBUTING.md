@@ -1,0 +1,11 @@
+# Suggesting a correction
+
+A useful correction can be just two lines. Quote the sentence where you got stuck and write the next line that helped. If the theorem appears false, give the simplest counterexample you know and identify the hypothesis it tests.
+
+For changes to a skill, include one question for which the old instructions led to a poor answer. Explain what a better answer should do and how another reader can check it. Keep instructions useful outside your own computer and project. Include references with the skill that needs them.
+
+For a Lean example, give the exact statement, Lean version, imports and the smallest command that reproduces the result. Separate a mismatch with the intended mathematics from a compiler error. Test the changes with [the collection checks](USAGE.md).
+
+Credit the source of ideas, examples and repairs. Check that submitted material can be shared. Remove personal information, unpublished work belonging to others, local machine details and private correspondence. Use the agreed private review channel while the edition is under review.
+
+[Read the acknowledgments](CREDITS.md) · [Distribution notice](NOTICE.md)

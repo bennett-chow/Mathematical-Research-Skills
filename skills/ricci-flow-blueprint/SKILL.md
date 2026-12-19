@@ -1,0 +1,15 @@
+---
+name: ricci-flow-blueprint
+description: "Prepare a precise statement and dependency plan for formalizing a geometric result in Lean. Use to compare the intended mathematics, the proposed Lean type and the evidence already available."
+---
+
+# From a mathematical statement to Lean
+
+A theorem card records the mathematical statement, the proposed Lean declaration and what has been checked. Use a short comparison for a single question. For a family of results, read [planning a formalization](references/research-to-lean-blueprint.md).
+
+1. Locate the authoritative statement. Write the hypotheses and conclusion in full. State the convention for curvature, normalization, metric and time range wherever it first matters.
+2. Follow the [theorem card guide](references/theorem-card-schema.md) for an agreed statement. List the quantities that can depend on a point, scale or time. Specify which equations connect a witness to the initial data. Label a proposed type explicitly.
+3. List the lemmas the mathematical proof uses, the definitions needed to express it in Lean, and the modules that provide them. Check for circular reasoning independently of module imports. Work on the most doubtful implication early.
+4. Compare the resulting Lean type with the source, including implicit arguments. If a library result has weaker conclusions, specify the remaining obligation. Change the target only for a stated mathematical reason and with the author's agreement.
+
+Use the [evidence guide](references/proof-status-and-dependencies.md) when reporting progress. A proposed declaration, a type accepted by Lean, a checked proof and a match with the intended theorem are distinct claims. Record the evidence available for each. If an assumption changes, revisit only those statements and proofs that used it.

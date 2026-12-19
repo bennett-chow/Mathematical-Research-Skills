@@ -1,0 +1,26 @@
+---
+name: prove-theorem-suite
+description: "Plan and prove a family of related Lean theorems in any mathematical subject. Use when several public results depend on common lemmas or a shared construction."
+---
+
+# Proving related theorems in Lean
+
+List the main results by their usual mathematical names. Give the hypotheses, quantifier order, conclusion and useful special cases of each. Use the [statement checklist](references/statement-audit.md) before starting a long proof and whenever a change alters the statement.
+
+## Find the shared mathematics
+
+- Draw the dependencies between assertions. If two proofs use the same idea, compare the exact types to see whether one lemma serves both. Check the logical dependencies separately from file imports.
+- Look for existing declarations by type and by standard names in the actual project. Check their statements, assumptions and axioms. Keep general lemmas near the mathematics they concern. Derive the special cases from them.
+- Test the most uncertain implication early. A failed proof attempt may indicate a missing lemma, an unsuitable representation or a false claim. A counterexample settles the last question. Say explicitly when only a special case survives.
+
+## Work from the goal and verify from the lemmas
+
+Write down exactly what each application needs. Check the type of every intermediate lemma before building the next step on it. When a construction supplies a specific map, expose the equation a later reader needs to identify it. Keep proof-specific rearrangements local.
+
+Use the project toolchain. Build the changed modules and affected dependents, run the required checks and inspect each final type and its transitive axioms. A proof over an unfinished lemma remains conditional. Do not introduce placeholders or assume the conclusion to close an obligation.
+
+Give the evidence for each requested theorem, including what remains open. Preserve the scope of the assignment. A request for a plan calls for the mathematical dependencies and risks only.
+
+---
+
+We thank our teammate **Ziyang Qin** for the early Lean skills from which we adapted this guide. The editors take responsibility for this revision and any errors.
