@@ -4,6 +4,8 @@ Where would a graduate student working alone put down the pencil and ask, *“Wh
 
 A skill here is a short set of instructions for a mathematical task, with examples or checklists where they help. We developed this collection while writing about differential geometry and formalizing proofs in Lean. You can read it as a handbook or use individual folders with an AI assistant.
 
+[Read the guide](USAGE.md) · [Download all current skills](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) · [Get the writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) · [Individual downloads](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.0.0)
+
 **Writing for the Differential Geometry Stacks Project?** Start with the [collaborator’s guide](WRITING.md) and [a proof before and after revision](skills/mathematical-exposition/references/maximum-principle.md). All you need is a passage to work on.
 
 We are especially grateful to our teammate **Ziyang Qin** for the early Lean skills on which we have built. We have substantially revised and extended them. The editors of this edition take responsibility for the changes and any mistakes. [Acknowledgments and history](CREDITS.md)
@@ -34,6 +36,8 @@ If each function in a sequence is bounded, must one bound work for the whole seq
 
 To use one skill with an assistant, keep the entire named folder together. Read the instructions and references first. Supply the folder to an assistant that accepts skill folders, or provide the instructions and relevant references in an ordinary conversation. If you already have a skill with the same name, compare the versions before replacing anything. [Using the collection](USAGE.md) includes sample requests and instructions for making individual downloads.
 
-## Corrections
+## Reuse and corrections
+
+The [MIT License](LICENSE) covers the guides, skills, examples and tools. The main branch changes as we learn from readers. For reproducible work use a [numbered release](https://github.com/bennett-chow/Mathematical-Research-Skills/releases).
 
 We welcome [a correction or a clearer proof](CONTRIBUTING.md). Please say where you paused and what helped you get past that step. See the [revision history](CHANGELOG.md) and [distribution notice](NOTICE.md).

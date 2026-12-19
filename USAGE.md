@@ -1,49 +1,87 @@
-# Using the collection
+# Using Mathematical Research Skills
 
-Each folder in `skills/` contains a short `SKILL.md` and the references needed for that task. You can ignore the opening lines between the two `---` markers when reading the file yourself. They give the name and description for software that recognizes skill folders. The optional `agents/openai.yaml` file contains a suggested opening request.
+A skill is a small folder of instructions and examples for one task. Its starting point is `SKILL.md`. The opening lines between `---` markers identify the skill to software. The rest is a guide you can read yourself.
 
-## For an author
+## Start with one question
 
-Begin with [Writing for the Differential Geometry Stacks Project](WRITING.md). If you have the writing kit, open `WRITING.md` after unzipping it. Both writing skills work independently of Lean and require no program to run.
+Here is a test you can do in a few minutes with [the proof review skill](skills/mathematical-proof-review/SKILL.md).
 
-For an assistant that accepts plain text, copy the body of the chosen skill and include any referenced passages needed for your request. Keep private material within the arrangements you have made with your collaborators. For an assistant that accepts skills, supply the entire named folder, including its references. Select the skill by name if your assistant supports that. You can also attach the relevant files to a single conversation.
+> Each function in a sequence of continuous functions on the closed unit interval is bounded. Does one bound work for the entire sequence? Find the first step that needs justification and try a counterexample.
 
-> Use `$mathematical-exposition` to revise this proof for a student who knows the divergence theorem. Keep the notation, show the boundary term and explain why it vanishes. If the hypotheses do not justify the step, flag it.
+First decide whether the constant you obtained can depend on the index. Then compare your answer with [a worked review](skills/mathematical-proof-review/references/uniform-bound.md). If you use Lean, [the companion example](examples/README.md) isolates the two orders of quantifiers.
 
-> Use `$mathematical-proof-review` to read this argument independently. Give a concrete test of the claimed uniform bound. Report the first unjustified inference without changing the manuscript.
+## Download the files
 
-A writing skill can suggest how to make an inference clearer. The author and the reader still need to check that the inference is valid.
+- [DG Stacks writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) contains the writing guide, two skills and their examples from the first release. Unzip it and open `WRITING.md`.
+- [Latest collection](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) contains every current skill. Unzip it and open `README.md`. The [index](README.md) matches questions to folders.
+- [Numbered downloads](https://github.com/bennett-chow/Mathematical-Research-Skills/releases) include individual skills. A numbered version is useful when several authors want to work from the same text.
 
-## For a formalization
+Prefer Git? Run the following commands in a folder where you keep projects.
 
-Start with the [worked Lean example](examples/README.md). For your own theorem, include the precise prose statement, source location and the project revision. Indicate whether you want a plan, a proof, a diagnosis or a review.
+```sh
+git clone https://github.com/bennett-chow/Mathematical-Research-Skills.git
+cd Mathematical-Research-Skills
+```
 
-> Use `$ricci-flow-blueprint` to put the assumptions in the paper beside those in this proposed Lean declaration. In particular, which metric defines the norm and on which time interval does the estimate hold?
+## Use it with or without an assistant
 
-> Use `$audit-lean-theorem-suite` to check the statements against these claims. List the assumptions Lean takes as inputs and report anything you could not check. Review only.
+**Reading on your own.** Choose a single passage. Read the questions in the relevant `SKILL.md`. Close the links and try to reproduce the decisive line. Open the accompanying references where you get stuck. The [writing guide](WRITING.md) is a good starting point for a chapter or lecture.
 
-A skill gives guidance within the assignment. It does not grant access, change a repository's rules, authorize publication or arrange independent review.
+**In a conversation.** Attach the chosen skill and its relevant reference files, or paste the instructions and any example you want to use. Give the passage, the reader’s prerequisites and the kind of help you want. Share only material you are entitled to share.
 
-## Check the files and build downloads
+> Read this as a graduate student who knows the divergence theorem. Where would you first put down your pencil? Write the missing boundary term and say why it vanishes. If the stated hypotheses do not justify that step, flag it. Leave the draft unchanged.
 
-From a fresh copy of this repository with Python 3.9 or later, run
+**In Codex.** To try one skill in a project, copy its *whole folder* from `skills/` into `.agents/skills/` at the root of that project. For example, the resulting file should be `.agents/skills/mathematical-exposition/SKILL.md` with `references/` and `agents/` beside it. Keep your existing version if you have local edits and compare the two before replacing anything.
+
+Here is a terminal example. Run it from the downloaded collection, with your own project folder in the first line.
+
+```sh
+project="../my-math-project"
+if [ -d "$project" ] && [ ! -e "$project/.agents/skills/mathematical-exposition" ] && [ ! -L "$project/.agents/skills/mathematical-exposition" ]; then
+  mkdir -p "$project/.agents/skills" &&
+    cp -R skills/mathematical-exposition "$project/.agents/skills/"
+else
+  echo "Check the project folder and any existing copy before installing."
+fi
+```
+
+Open that project in Codex. Type `$` and select the skill, or ask directly.
+
+> Use `$mathematical-exposition` to revise the proof below. Keep my notation. State the result with its hypotheses, then show the exact step that gives the upper bound.
+
+If the skill is missing, check the folder structure, restart Codex and consult [OpenAI’s skill guide](https://developers.openai.com/codex/skills/). For another assistant, follow its instructions for skill folders or use the conversation method above.
+
+## Check a formalization
+
+Start with [a one-page Lean example](examples/Bounds.lean). It requires Lean 4 and uses only the core library. Run `lean examples/Bounds.lean` from the full collection. The [explanation](examples/README.md) states exactly what the two proofs check.
+
+For your own theorem, supply the precise mathematical statement, source location, project revision and conventions. Say whether you want a plan, a proof, a diagnosis or a review.
+
+> Use `$ricci-flow-blueprint` to compare the assumptions in the paper with this proposed Lean declaration. Which metric defines the norm and on which time interval does the estimate hold?
+
+> Use `$audit-lean-theorem-suite` to check the final statements against these claims. Which assumptions does Lean take as inputs? Distinguish verified results from steps you could not check. Review only.
+
+A skill cannot grant access, authorize publication or certify a proof. Check the mathematics and the sources independently.
+
+## Update or cite a skill
+
+For a fresh ZIP, follow the latest collection link above. In an unmodified clone, run `git pull --ff-only`. Compare the changed folders with any copies installed in your project. Update those copies separately. Keep your own modifications and avoid duplicate installations of the same skill.
+
+For a citation, include the collection title, skill name, file and [release](https://github.com/bennett-chow/Mathematical-Research-Skills/releases) or exact commit. See the [acknowledgments](CREDITS.md) for the history of the work. Cite the original mathematical source for a theorem.
+
+## Check and package the collection
+
+With Python 3.9 or later, run these commands from the collection root.
 
 ```sh
 python3 tools/package.py
+python3 tools/privacy.py --self-test
 python3 skills/ricci-flow-research/scripts/check_tex_fragment.py --self-test
 python3 tools/package.py --output ../skill-downloads
 ```
 
-The first command checks the collection and links. The second exercises the optional TeX helper. The last creates ZIP files for the collection, the two-skill DG Stacks writing kit and each skill separately. Use a new or empty destination. The archives contain the [credits](CREDITS.md) and [distribution notice](NOTICE.md). The file `SHA256SUMS` records the checksums. No command uploads, publishes or installs anything.
+Use a new or empty destination. The last command creates ZIP files for the full collection, the writing kit and each skill, with credits, notice, license and checksums. Nothing is uploaded or installed.
 
-## Check what travels with a skill
+The packaging tool checks links and scans names and text for common signs of contact details, local paths, credentials and private links. It compares archived bytes with the files it inspected. In a Git checkout, also run `python3 tools/privacy.py --git` after staging and after committing. It checks the index, locally reachable commits and author addresses. It flags addresses outside common GitHub no-reply formats for review.
 
-Before writing an archive, the packaging tool checks names and text for common signs of contact details, machine paths, credentials and private links. It checks the archived files against the text it inspected. You can exercise the detector on invented examples with `python3 tools/privacy.py --self-test`.
-
-In a Git checkout, run `python3 tools/privacy.py --git` after staging changes and again after committing. This checks the index and locally reachable commit history, including older versions and commit identities. It flags contact addresses outside the common GitHub no-reply formats for manual review. A report gives the location and kind of concern without quoting the matched line.
-
-Read the full change and the list of files yourself. Automatic checks can miss confidential ideas, identifying anecdotes, personal names or unfamiliar formats. Keep only the lesson and a fresh example that can safely be shared. Review intentional credits separately. If sensitive material was already committed, stop distribution and alert the maintainer privately.
-
-## Test the advice
-
-To test a skill's advice, try one of the questions above on a short argument whose proof you know. Compare the answer line by line and check any newly proposed hypothesis.
+Read the changes and filenames yourself. Automatic checks can miss confidential ideas, identifying anecdotes or unfamiliar formats. Preserve appropriate credits, use fresh examples and keep private discussions out of the files. Report any suspected disclosure privately without quoting the sensitive material.

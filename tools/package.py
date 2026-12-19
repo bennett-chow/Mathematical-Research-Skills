@@ -9,7 +9,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIVACY = runpy.run_path(str(ROOT / "tools" / "privacy.py"))
-PAPERS = ["CREDITS.md", "NOTICE.md"]
+PAPERS = ["CREDITS.md", "NOTICE.md", "LICENSE"]
 WRITING = {"mathematical-exposition", "mathematical-proof-review"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\n]+)\)")
 
@@ -39,8 +39,6 @@ def load(name):
 
 def collect():
     common = {name: load(name) for name in PAPERS}
-    if (ROOT / "LICENSE").is_file():
-        common["LICENSE"] = load("LICENSE")
     collection = dict(common)
     kit = dict(common)
     for name in ("WRITING.md", "README.md", "CHANGELOG.md", "CONTRIBUTING.md",

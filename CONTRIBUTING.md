@@ -8,6 +8,6 @@ For changes to a skill, include one question for which the old instructions led 
 
 For a Lean example, give the exact statement, Lean version, imports and the smallest command that reproduces the result. Separate a mismatch with the intended mathematics from a compiler error. Test the changes with [the collection checks](USAGE.md).
 
-Credit the source of ideas, examples and repairs. Check that submitted material can be shared. Remove personal information, unpublished work belonging to others, local machine details and private correspondence. Use the agreed private review channel while the edition is under review.
+Credit the source of ideas, examples and repairs. Check that submitted material can be shared. Remove personal information, unpublished work belonging to others, local machine details and private correspondence. For a public correction, [open an issue](https://github.com/bennett-chow/Mathematical-Research-Skills/issues) or propose an edit. Keep sensitive reports out of public issues.
 
 [Read the acknowledgments](CREDITS.md) · [Distribution notice](NOTICE.md)

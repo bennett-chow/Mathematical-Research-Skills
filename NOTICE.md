@@ -1,5 +1,7 @@
-# Private review edition
+# Mathematical Research Skills
 
-This edition is for private review. Please keep the files and archives private. Attribution and terms for public redistribution are still under review. No public license has been applied.
+You may use, adapt and share this collection under the [MIT License](LICENSE). Keep the license and copyright notice with copies and substantial portions.
 
-We gratefully acknowledge our teammate Ziyang Qin for the early Lean skills. The editors take responsibility for this adaptation and any mistakes. See [the acknowledgments](CREDITS.md).
+We gratefully acknowledge our teammate **Ziyang Qin** for the early Lean skills that made this work possible. The editors of this edition take responsibility for the adaptations and any errors. See the [acknowledgments](CREDITS.md).
+
+The skills offer suggestions for mathematical work. The person using a suggestion should verify the argument, citations and any formal claims.
