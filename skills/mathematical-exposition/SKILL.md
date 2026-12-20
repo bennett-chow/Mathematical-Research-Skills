@@ -17,6 +17,8 @@ Read the passage with all links closed. When you see “the estimate,” write d
 
 Write the substitution, contraction or inequality the reader would have to reconstruct. Say what is fixed and which terms cancel. If a cited result does the work, give its relevant assertion and check the hypothesis that is easy to miss. Prefer a precise reference to an accessible proof. See [a maximum principle, before and after revision](references/maximum-principle.md).
 
+When a proof differentiates in time at a spatial maximum, say whether it differentiates the function at a fixed point or the maximum value as a function of time. [Two examples on the circle](references/maximum-principle.md#why-hold-the-point-fixed) show when the distinction matters.
+
 After an important display, say what it establishes. Check whether the proof uses an identity or a one-sided bound. If the coefficients vary, identify the unknown and what is held fixed when describing a linear equation. See [what the estimate proves](references/reading-an-estimate.md).
 
 ## Learning from feedback

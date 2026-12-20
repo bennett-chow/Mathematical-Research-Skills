@@ -52,6 +52,34 @@ $$
 
 Let $\varepsilon$ decrease to zero and multiply by $e^{ct}>0$ to obtain the claimed bound.
 
+## Why hold the point fixed?
+
+Let $M$ be compact and $w$ smooth on $M\times[0,T]$. Suppose $w$ attains its maximum over this whole set at $(p,s)$ with $s>0$. For $0<h<s$ we have
+
+$$
+w(p,s-h)\le \max_{y\in M}w(y,s-h)\le w(p,s).
+$$
+
+The second inequality uses the maximum over **space and time**. The first holds even if a different point maximizes $w$ at time $s-h$. Subtract the leftmost term from the rightmost one and divide by $h$. Letting $h$ decrease to zero gives $\partial_t w(p,s)\ge 0$ with $p$ held fixed.
+
+Could we instead differentiate the spatial maximum? It can fail to be differentiable even for a smooth function satisfying a strict heat inequality.
+
+On the unit circle, let $x$ be the angle in radians and take $0\le t\le 2$. Put $f(x,t)=(t-1)\cos x-3t$. Since $\partial_t f=\cos x-3$ and $\partial_x^2 f=-(t-1)\cos x$,
+
+$$
+\partial_t f-\partial_x^2 f=t\cos x-3\le -1.
+$$
+
+For $t<1$ the coefficient of $\cos x$ is negative, so the maximum occurs at $x=\pi$. For $t>1$ the coefficient is positive, so the maximum occurs at $x=0$. At $t=1$ every point maximizes $f$. Thus the spatial maximum is
+
+$$
+m(t)=\max_x f(x,t)=|t-1|-3t.
+$$
+
+At $t=1$ its left derivative is $-4$ and its right derivative is $-2$. The maximum decreases throughout the interval, even though $m'(1)$ does not exist.
+
+A moving maximizing point can also give a smooth maximum. On the same circle take $g(x,t)=\cos(x-t)-3t$. Again $\partial_t g-\partial_x^2g=\sin(x-t)+\cos(x-t)-3\le -1$. The maximum occurs at $x=t$ modulo $2\pi$, where $\cos(x-t)=1$. Its value is $1-3t$.
+
 ## A question for the reader
 
 Where could the proof fail in the presence of a spatial boundary? On $[0,1]$ with the usual metric, take $c=0$ and $u(x,t)=x^2+2t$. Then $\partial_tu=\partial_x^2u=2$, yet the maximum is $1+2t$. At the boundary point $x=1$ the second derivative is positive even though the spatial maximum occurs there.
