@@ -27,6 +27,26 @@ Separate metric completeness, geodesic completeness, properness of closed bounde
 minimizing geodesics, and global exponential-map domain. Use the exact Hopf--Rinow implications
 available under the active manifold hypotheses; do not identify the notions definitionally.
 
+### Which curves may join the points?
+
+For points $p,q$ in a plane domain $U$, the ambient distance is $|p-q|$. The intrinsic distance $d_U(p,q)$ is the infimum of the lengths of piecewise smooth curves in $U$ joining them. Every such curve has length at least $|p-q|$. To bound $d_U(p,q)$ from above, exhibit curves that stay in $U$.
+
+Remove the vertical segment from $(0,-a)$ to $(0,a)$, including its endpoints, where $a\geq 0$. In the remaining domain $U_a$, take $p=(-t,0)$ and $q=(t,0)$ with $t>0$. The first coordinate of any joining curve $\gamma$ changes sign, so $\gamma$ meets the vertical axis at some $(0,y)$ with $|y|>a$. Split the curve at this point. Each part has length at least the Euclidean distance between its endpoints. Hence
+
+$$
+\operatorname{Length}(\gamma)\geq 2\sqrt{t^2+y^2}>2\sqrt{t^2+a^2}.
+$$
+
+For $\varepsilon>0$, join $p$ to $(0,a+\varepsilon)$ and then to $q$ by straight segments. This path meets the axis only above the slit. Its length $2\sqrt{t^2+(a+\varepsilon)^2}$ tends to the lower bound as $\varepsilon$ tends to zero. Thus
+
+$$
+d_{U_a}(p,q)=2\sqrt{t^2+a^2}.
+$$
+
+When $a=0$, only the origin is missing. The two distances agree, yet no curve realizes the infimum. When $a>0$ is fixed and $t$ tends to zero, the ambient distance $2t$ tends to zero while the intrinsic distance tends to $2a$.
+
+Before choosing a minimizing segment, identify both the distance in the hypothesis and the reason a curve realizes it.
+
 ## Tensor and curvature conventions
 
 Record the conventions that affect the calculation.

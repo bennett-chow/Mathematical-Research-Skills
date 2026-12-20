@@ -9,6 +9,8 @@ Write the equation in the notation of the current problem. Pin down the dimensio
 
 Read [geometric conventions](references/geometric-conventions.md) when translating between sources. Specify the contraction or model computation that fixes a sign. For a constant rescaling, [compare the tensor with its norm](references/geometric-conventions.md#scaling-table). For a flow, [translate both endpoints](references/ricci-flow-and-limits.md#scaling-and-normalization) of the time interval before applying an estimate. Test the formula on a familiar model.
 
+If a proof joins points inside a region, ask [which curves may join them](references/geometric-conventions.md#which-curves-may-join-the-points). Even when the intrinsic and ambient distances agree, the region may contain no minimizing curve between the points.
+
 ## Choose the relevant questions
 
 - [Comparison and volume](references/comparison-and-volume.md) covers curvature bounds, minimizing segments, volume ratios and ends.
