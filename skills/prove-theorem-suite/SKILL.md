@@ -17,6 +17,8 @@ List the main results by their usual mathematical names. Give the hypotheses, qu
 
 Write down exactly what each application needs. Check the type of every intermediate lemma before building the next step on it. When a construction supplies a specific map, expose the equation a later reader needs to identify it. Keep proof-specific rearrangements local.
 
+When several local identities imply a global formula, [write out the sum](references/statement-audit.md#what-survives-when-we-add-the-equations). Check that the terms you cancel refer to the same quantity. State what remains before imposing any boundary condition.
+
 Use the project toolchain. Build the changed modules and affected dependents, run the required checks and inspect each final type and its transitive axioms. A proof over an unfinished lemma remains conditional. Do not introduce placeholders or assume the conclusion to close an obligation.
 
 Give the evidence for each requested theorem, including what remains open. Preserve the scope of the assignment. A request for a plan calls for the mathematical dependencies and risks only.

@@ -21,6 +21,37 @@ Try zero, the identity, an empty set and a constant witness. An easy witness is 
 - A section can be smooth while its coordinate formulas jump when the chosen chart changes abruptly. Check the transition maps or state the result intrinsically.
 - Test scaling, signs, units, zero values and low-dimensional cases.
 
+## What survives when we add the equations?
+
+Two rooms in a row have a shared doorway and one outside door at each end. Suppose the number of people in each room changes only by crossings through these doors. Over one minute, let $u,v,w$ be the net numbers of people crossing the left, middle and right doorways, respectively. Count a crossing to the right as $+1$ and a crossing to the left as $-1$.
+
+Let $a$ and $b$ be the changes in the numbers of people in the left and right rooms. The left room gains $u$ and loses $v$, while the right room gains $v$ and loses $w$, with all counts signed. Thus $a=u-v$ and $b=v-w$. Adding gives
+
+$$
+a+b=(u-v)+(v-w)=((u-v)+v)-w=u-w.
+$$
+
+The same $v$ appears with opposite signs because each person leaving one room through the shared doorway enters the other. The total at the end of the minute equals the initial total exactly when $u=w$. The total may change in between.
+
+- If $(u,v,w)=(3,1,3)$, the changes are $2$ and $-2$. The total is unchanged even though people cross both outside doors.
+- If $(u,v,w)=(3,1,0)$, the changes are $2$ and $1$. Both balance equations hold and the total increases by $3$.
+
+In Lean, keep the formula for the total change as a lemma. The conservation criterion then follows by rewriting the total and applying the criterion for an integer difference to vanish.
+
+```lean
+theorem totalChange (a b u v w : Int)
+    (left : a = u - v) (right : b = v - w) :
+    a + b = u - w := by
+  rw [left, right, ← Int.add_sub_assoc, Int.sub_add_cancel]
+
+theorem conservedIff (a b u v w : Int)
+    (left : a = u - v) (right : b = v - w) :
+    a + b = 0 ↔ u = w := by
+  rw [totalChange a b u v w left right, Int.sub_eq_zero]
+```
+
+Lean proves the formula and the equivalence assuming the two balance equations. A model of individual crossings still has to supply those equations with the same count at the shared doorway. If two local lemmas use different counts there, prove that they agree before canceling them.
+
 ## What is the evidence?
 
 Try applying each lemma to the intended goal before building further results on it. Inspect its type, its proof and the transitive axioms separately. An unfinished supporting lemma leaves the application conditional.
