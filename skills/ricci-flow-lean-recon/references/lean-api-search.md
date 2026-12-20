@@ -18,6 +18,30 @@ Useful local tools may include fast text search, editor declaration search, gene
 revision, Lean query commands, and small `example` declarations. Tactic search can suggest a route but is
 not a stable public API decision.
 
+## When does the application supply the hypothesis?
+
+Fix a natural number $k$. We want to prove $n-k+k=n$ for all sufficiently large natural numbers $n$. Try the following in a fresh Lean file.
+
+```lean
+#check Nat.add_sub_cancel
+#check Nat.sub_add_cancel
+```
+
+The order matters. The first lemma gives $n+k-k=n$ for every $n$. The second gives the desired equality under the hypothesis $k\le n$. Natural number subtraction stops at zero, so for $n=2$ and $k=5$ the expression $n-k+k$ equals $5$.
+
+“For all sufficiently large $n$” means that we may choose a threshold $N$ and prove the equality for every $n\ge N$. Since $k$ is already fixed, take $N=k$. The hypothesis `h` that $N\le n$ then gives exactly the inequality needed by `Nat.sub_add_cancel`.
+
+```lean
+example (k : Nat) : ∃ N : Nat, ∀ n : Nat, N ≤ n → n - k + k = n :=
+  ⟨k, fun _ h => Nat.sub_add_cancel h⟩
+
+example : (2 : Nat) - 5 + 5 ≠ 2 := by decide
+```
+
+What if $k$ varies with $n$? For $k=n+1$, subtraction gives zero, so adding $k$ back gives $n+1$ for every $n$. No threshold works. In a new application, check which parameters are fixed before choosing $N$.
+
+Both code blocks were checked with Lean 4.29.0 and 4.33.1 using only the core library. The argument for $k=n+1$ is given in words.
+
 ## Type-shape checks
 
 Compare:

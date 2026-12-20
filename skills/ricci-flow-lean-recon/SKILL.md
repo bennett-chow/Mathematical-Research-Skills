@@ -11,4 +11,6 @@ Write the type you need in ordinary mathematics. Include the domain, assumptions
 
 Check promising candidates in the selected environment. A temporary file with the intended imports and `#check` can reveal missing arguments. Inspect definitions and typeclasses when notation hides a convention. Try a small example that applies the declaration to the desired goal. Check its axioms if the result will be used as a proved dependency.
 
+If a lemma requires an inequality, check where the application needs it. A proof about all sufficiently large indices may supply the inequality only after a threshold. [Two cancellation lemmas](references/lean-api-search.md#when-does-the-application-supply-the-hypothesis) illustrate how to test the actual use.
+
 For each useful candidate, give the fully qualified name, defining module, practical import, actual type and tested revision. Say whether it works as written, needs a short specialization, proves only part of the claim or differs in an essential way. If the search comes up empty, say where you looked and which exact lemma is still needed. Leave project sources unchanged during a search.
