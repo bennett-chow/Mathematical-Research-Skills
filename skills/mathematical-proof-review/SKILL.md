@@ -19,6 +19,8 @@ Test a boundary value, a constant example or the simplest model to which the sta
 4. If a lemma bridges the two, state the part used. Identify the source and version and check the hypotheses here. Mark an unavailable passage as unverified.
 5. If a step fails, try to disprove the conclusion independently. See [a bound that depends on the point](references/uniform-bound.md).
 
+When the proof claims a supremum tends to zero, let the point or pair being tested depend on the index. Does the estimate still tend to zero? See [a Hölder seminorm on an interval](references/holder-seminorm.md).
+
 ## Report the first consequential issue
 
 Quote or locate the step. Say what follows, what is missing and how the difference affects later conclusions. Supply the calculation for a valid compressed step. Give a counterexample for a false assertion when available. For a gap, name the missing lemma or propose a repair with its assumptions visible. Label any weaker conclusion explicitly.
