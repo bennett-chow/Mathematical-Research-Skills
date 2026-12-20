@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [formalization guide](skills/ricci-flow-blueprint/references/theorem-card-schema.md#the-derivative-at-the-initial-time) tests whether a proposed derivative depends on values outside the given time interval. Two extensions have the same right derivative at the initial time. Only one has a two-sided derivative there. At an interior point every extension gives the same derivative.
 - The [proof review example](skills/mathematical-proof-review/references/holder-seminorm.md) tests a limit at pairs of points that move with the index. Two sequences have matching maxima, but only one tends to zero in the Hölder seminorm of exponent $1/2$. The calculation shows which weaker conclusion still follows.
 - The [geometry skill](skills/ricci-flow-geometry/SKILL.md) now derives the scaling of the Ricci tensor and its norm. A worked time change shows when a rescaled flow is missing the initial time required by an estimate.
 - The [Lean audit](skills/audit-lean-theorem-suite/references/witnesses.md) compares separate zeros with a common zero and gives a Lean proof of the implication used to recover a common witness. The [geometry audit](skills/ricci-flow-lean-audit/references/public-api-review.md) tests whether two estimates still hold at the smaller of two radii.

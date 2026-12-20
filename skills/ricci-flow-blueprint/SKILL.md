@@ -12,4 +12,6 @@ A theorem card records the mathematical statement, the proposed Lean declaration
 3. List the lemmas the mathematical proof uses, the definitions needed to express it in Lean, and the modules that provide them. Check for circular reasoning independently of module imports. Work on the most doubtful implication early.
 4. Compare the resulting Lean type with the source, including implicit arguments. If a library result has weaker conclusions, specify the remaining obligation. Change the target only for a stated mathematical reason and with the author's agreement.
 
+When the source specifies a function only on a time interval, try changing its values outside that interval. If the proposed statement changes truth value, check which extension it assumes. See [the derivative at the initial time](references/theorem-card-schema.md#the-derivative-at-the-initial-time).
+
 Use the [evidence guide](references/proof-status-and-dependencies.md) when reporting progress. A proposed declaration, a type accepted by Lean, a checked proof and a match with the intended theorem are distinct claims. Record the evidence available for each. If an assumption changes, revisit only those statements and proofs that used it.
