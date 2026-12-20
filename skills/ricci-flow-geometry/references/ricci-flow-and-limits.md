@@ -24,10 +24,23 @@ bundle isometry, pullback convention, and evolution equation that relates fixed 
 
 ## Scaling and normalization
 
-Derive parabolic scaling for space, time, metric, curvature, derivatives, volume, injectivity radius,
-and noncollapsing constants. Distinguish normalized and unnormalized flows and state the exact pullback
-and time-reparametrization maps. Verify soliton sign and normalization identities on Gaussian, spherical,
-and cylindrical models.
+Suppose $g(t)$ solves the unnormalized Ricci flow $\partial_t g=-2\operatorname{Ric}(g)$ for $t\in I$. Fix a time $t_0\in I$ and a length $r>0$. To make $r$ a unit distance and $t_0$ the new time zero, put
+
+$$
+t=t_0+r^2s,\qquad \tilde g(s)=r^{-2}g(t_0+r^2s).
+$$
+
+Under this parabolic rescaling, the factor $dt/ds=r^2$ cancels the metric multiplier. Since the [covariant Ricci tensor is unchanged](geometric-conventions.md#scaling-table) at corresponding times,
+
+$$
+\partial_s\tilde g=r^{-2}r^2\partial_t g=-2\operatorname{Ric}(g(t))=-2\operatorname{Ric}(\tilde g(s)).
+$$
+
+**Is the flow defined on the whole interval $[-1,0]$?** Substitute both endpoints. The original interval $I$ must contain $[t_0-r^2,t_0]$.
+
+For example, take $I=[0,1)$, $t_0=1/4$ and $r=1/2$. Solving for $s$ gives $s=4t-1$, so the new interval is $[-1,3)$. If $I=(0,1)$ instead, the new interval is $(-1,3)$. A lemma requiring data at $s=-1$ now lacks an input, even though the evolution equation is the same.
+
+For estimates involving derivatives or volume ratios, track each factor and translate the result back to the original units. For a normalized flow or a soliton, write the actual time change and pullback and check the extra terms in the evolution equation on a Gaussian, spherical or cylindrical model.
 
 ## Compactness and passage to limits
 

@@ -54,7 +54,30 @@ stable interface.
 
 ## Scaling table
 
-Before using rescaling, derive how each object transforms: distance, time, metric, inverse metric,
-volume, connection, curvature operator, `(0,4)` curvature, Ricci in the chosen variance, scalar
-curvature, tensor norms, derivatives, injectivity radius, and model parameters. Confirm formulas on a
-constant rescaling rather than relying on memory.
+Let $g$ be a Riemannian metric in dimension $n$. To make a distance $r>0$ into a unit distance, set $\tilde g=r^{-2}g$. For a tangent vector $v$, we have $\tilde g(v,v)=r^{-2}g(v,v)$. Taking square roots and integrating along a curve divides its length by $r$. Taking the infimum over curves divides distance by the same factor.
+
+| Quantity | Factor under this change of metric |
+| --- | --- |
+| Distance and injectivity radius | $r^{-1}$ |
+| Volume of a fixed region | $r^{-n}$ |
+| Inverse metric | $r^2$ |
+| Ricci tensor with both indices down | $1$ |
+| Scalar curvature and norm of the Ricci tensor | $r^2$ |
+
+The volume factor follows by taking the square root of $\det(\tilde g_{ij})=r^{-2n}\det(g_{ij})$.
+
+**Why does the Ricci tensor keep its components while its norm changes?** Use the same coordinates for both metrics. In the Christoffel symbols the factor $r^2$ from the inverse metric cancels the factor $r^{-2}$ from the spatial derivatives of the metric. The connection and its curvature with one index up are unchanged. The trace defining the Ricci tensor therefore stays the same. Lowering the upper curvature index with $\tilde g$ instead of $g$ multiplies the fully covariant curvature tensor by $r^{-2}$.
+
+The unchanged connection gives the same exponential map on the tangent space. A ball of radius $a$ there for $g$ has radius $a/r$ for $\tilde g$, which explains the factor for the injectivity radius.
+
+The scalar curvature is a trace, so it uses one inverse metric. The squared norm of the Ricci tensor uses two. Writing $R$ for scalar curvature, we obtain
+
+$$
+\tilde R=\tilde g^{ij}\operatorname{Ric}_{ij}=r^2 R,
+\qquad
+\lVert\operatorname{Ric}\rVert_{\tilde g}^2
+=\tilde g^{ik}\tilde g^{j\ell}\operatorname{Ric}_{ij}\operatorname{Ric}_{k\ell}
+=r^4\lVert\operatorname{Ric}\rVert_g^2.
+$$
+
+For a flow, [check the time interval too](ricci-flow-and-limits.md#scaling-and-normalization). For the rescaling convention with metric multiplier $\lambda=r^{-2}$, see Danny Calegari, [*Ricci Flow*, pp. 2–3](https://math.uchicago.edu/~dannyc/courses/ricci_2019/ricci_flow.pdf#page=2).

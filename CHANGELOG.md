@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [geometry skill](skills/ricci-flow-geometry/SKILL.md) now derives the scaling of the Ricci tensor and its norm. A worked time change shows when a rescaled flow is missing the initial time required by an estimate.
 - The [Lean audit](skills/audit-lean-theorem-suite/references/witnesses.md) compares separate zeros with a common zero and gives a Lean proof of the implication used to recover a common witness. The [geometry audit](skills/ricci-flow-lean-audit/references/public-api-review.md) tests whether two estimates still hold at the smaller of two radii.
 - The [writing guide](WRITING.md) now specifies an interior spatial maximum. A boundary maximum on an interval shows why the qualification matters.
 

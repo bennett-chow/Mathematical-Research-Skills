@@ -7,7 +7,7 @@ description: "Resolve geometric conventions, scaling or domain questions in Ricc
 
 Write the equation in the notation of the current problem. Pin down the dimension, boundary, completeness and regularity actually used. State what varies with time. Identify whether the reasoning uses only distances, smooth tensors, a measure, or a time-dependent metric.
 
-Read [geometric conventions](references/geometric-conventions.md) when translating between sources. Specify the contraction or model computation that fixes a sign. For a constant rescaling, derive how both sides transform. Test a familiar model before using the formula on an arbitrary manifold.
+Read [geometric conventions](references/geometric-conventions.md) when translating between sources. Specify the contraction or model computation that fixes a sign. For a constant rescaling, [compare the tensor with its norm](references/geometric-conventions.md#scaling-table). For a flow, [translate both endpoints](references/ricci-flow-and-limits.md#scaling-and-normalization) of the time interval before applying an estimate. Test the formula on a familiar model.
 
 ## Choose the relevant questions
 
