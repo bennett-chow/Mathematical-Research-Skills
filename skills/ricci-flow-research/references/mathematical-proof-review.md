@@ -57,6 +57,27 @@ the smallest clarification that makes the inference checkable.
 Check that no conclusion is used upstream of its proof and that a later application does not silently
 require a stronger variant.
 
+## Does the equation force radial symmetry?
+
+A function on the plane is radial about the origin if it has the same value at all points of each circle centered there. Let $u$ be a smooth real function on the plane with $u(0,0)=0$. For a unit vector $v$, write $w_v(r)=u(rv)$. Assume that on every ray
+
+$$
+r w_v'(r)=2w_v(r) \qquad (r>0).
+$$
+
+Does $w_v(0)=0$ force the same solution on every ray? Try $u(x,y)=x^2$. For $v=(a,b)$ we have $w_v(r)=a^2r^2$, so $r w_v'(r)=2a^2r^2$. Yet $u(1,0)=1$ and $u(0,1)=0$.
+
+**Where uniqueness fails.** The coefficient of $w_v'$ vanishes at $r=0$. For fixed $v$ and $r>0$, the quotient rule gives
+
+$$
+\frac{d}{dr}\left(\frac{w_v(r)}{r^2}\right)
+=\frac{r w_v'(r)-2w_v(r)}{r^3}=0.
+$$
+
+By the mean value theorem the quotient is constant on $(0,\infty)$ for this $v$. Evaluating it at $r=1$ gives $u(rv)=r^2u(v)$. As $r$ decreases to zero, $r^2u(v)$ tends to zero for every value of $u(v)$. Thus the condition at the origin leaves the constant on each ray undetermined.
+
+**What would suffice?** If $u=1$ on the unit circle, then $u(rv)=r^2$ in every direction. If the proof only needs an upper bound for $|u(rv)|$, take $M$ to be the maximum of $|u|$ on the compact unit circle. Then $|u(rv)|\le Mr^2$ in every direction. For $u(x,y)=x^2$ this estimate holds with $M=1$.
+
 ## Finding classes
 
 Use precise labels:

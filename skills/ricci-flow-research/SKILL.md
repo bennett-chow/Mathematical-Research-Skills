@@ -13,6 +13,8 @@ Distinguish the stated hypotheses, established results, provisional claims and n
 
 Read [how to check an argument](references/mathematical-proof-review.md) when assessing a proof or a proposed extension. Test the most doubtful assertion first. Try a stationary flat solution, a round shrinking sphere, a product, a rescaling or a limiting case as appropriate. Compute the example in the same conventions. If the proposed argument fails, identify exactly which implication fails and test the statement independently.
 
+To test a claim of radial symmetry, compare two points at the same distance from the center. Do the equation and the data determine the same solution in both directions? See [an equation along rays](references/mathematical-proof-review.md#does-the-equation-force-radial-symmetry).
+
 ## Explain what survives
 
 Give the strongest claim justified by the argument. Mark any new assumption or unresolved step. Name the function attaining an extremum, the quantity being bounded and the set on which the bound holds. Display the computation that fixes the sign or gives the constant. When an argument changes, recheck the conclusions that used it.
