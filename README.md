@@ -6,7 +6,7 @@ A skill here is a short set of instructions for a mathematical task, with exampl
 
 [Read the guide](USAGE.md) · [Download all current skills](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) · [Get the writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) · [Individual downloads](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.0.0)
 
-**Writing for the Differential Geometry Stacks Project?** Start with the [collaborator’s guide](WRITING.md) and [a proof before and after revision](skills/mathematical-exposition/references/maximum-principle.md). All you need is a passage to work on.
+**Writing for The Geometry and Topology Stacks Project (GT Stacks)?** Start with the [collaborator’s guide](WRITING.md) and [a proof before and after revision](skills/mathematical-exposition/references/maximum-principle.md). All you need is a passage to work on.
 
 We are especially grateful to our teammate **Ziyang Qin** for the early Lean skills on which we have built. We have substantially revised and extended them. The editors of this edition take responsibility for the changes and any mistakes. [Acknowledgments and history](CREDITS.md)
 

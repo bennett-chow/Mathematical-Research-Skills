@@ -6,4 +6,4 @@ We have revised those instructions, combined them with later work on the Poincar
 
 **The editors of this edition take responsibility for the present text, including our changes and any mistakes.** Our thanks to Ziyang do not imply that he has reviewed or endorsed these revisions.
 
-Bennett Chow developed the editorial principles for this collection in the course of work on the Differential Geometry Stacks Project. AI assistants helped prepare and check these materials. We welcome corrections to the mathematics, the instructions and the attribution.
+Bennett Chow developed the editorial principles for this collection in the course of work on The Geometry and Topology Stacks Project. AI assistants helped prepare and check these materials. We welcome corrections to the mathematics, the instructions and the attribution.

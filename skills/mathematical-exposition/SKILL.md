@@ -1,11 +1,13 @@
 ---
 name: mathematical-exposition
-description: "Write, revise or review a mathematical passage in clear, standard language for a student working alone. Use for DG Stacks lessons, proofs, exercises, captions and explanations of formal results."
+description: "Write, revise or review a mathematical passage in clear, standard language for a student working alone. Use for GT Stacks lessons, proofs, exercises, captions and explanations of formal results."
 ---
 
 # Writing mathematics for a reader working alone
 
 Read [Let the mathematics speak for itself](references/manifesto.md) and [Taking care of the mathematics](references/stewardship.md). Keep the author’s voice, notation and intended level. A request for comments calls for a precise suggestion at the point of difficulty. Edit the text only when asked.
+
+For **The Geometry and Topology Stacks Project** (**GT Stacks**), use the current name in new work. Preserve earlier citations, links, passage identifiers, dated editions and authorship credits.
 
 ## Before the first sentence
 

@@ -12,7 +12,7 @@ First decide whether the constant you obtained can depend on the index. Then com
 
 ## Download the files
 
-- [DG Stacks writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) contains the writing guide, two skills and their examples from the first release. Unzip it and open `WRITING.md`.
+- [GT Stacks writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) contains the writing guide, two skills and their examples from the first release. Unzip it and open `WRITING.md`.
 - [Latest collection](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) contains every current skill. Unzip it and open `README.md`. The [index](README.md) matches questions to folders.
 - [Numbered downloads](https://github.com/bennett-chow/Mathematical-Research-Skills/releases) include individual skills. A numbered version is useful when several authors want to work from the same text.
 
