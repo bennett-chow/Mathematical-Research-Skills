@@ -25,6 +25,8 @@ If the proof changes the measure in an average, identify the measure under which
 
 ## Report the first consequential issue
 
+When a new proof is proposed for a known theorem, give the source or argument that already establishes the theorem. Identify any additional claim made by the proposal. If you find a counterexample, say exactly which claim it refutes and which later uses can still rely on the theorem. Try [a unique zero that Newton’s method misses](references/newton-iteration.md).
+
 Quote or locate the step. Say what follows, what is missing and how the difference affects later conclusions. Supply the calculation for a valid compressed step. Give a counterexample for a false assertion when available. For a gap, name the missing lemma or propose a repair with its assumptions visible. Label any weaker conclusion explicitly.
 
 Check a proposed repair against the original examples and every affected use in scope. Credit the source of a correction. Preserve uncertain attribution and unresolved questions. A review that found no issue should say which steps and external inputs were actually checked.
