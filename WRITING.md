@@ -17,6 +17,14 @@ At a spatial maximum of which function? Which term has which sign? What conventi
 
 The word “interior” matters. On $[0,1]$ the function $x\mapsto x^2$ has a maximum at $1$, where its second derivative is $2$. To see why the time derivative needs a separate argument, read [a maximum principle, before and after revision](skills/mathematical-exposition/references/maximum-principle.md).
 
+## What can the reader see beside a result?
+
+Near the start, state the main results with their hypotheses. Give the statement and its proof separate permanent links. Link directly to the proof from the statement. With the details closed, can a reader tell whose result this is, what we prove here and what remains conditional, under review or open? Credit the original theorem and any refinement separately.
+
+For a Lean link, say whether the declaration proves the whole assertion or [one step of the argument](skills/mathematical-exposition/references/reading-an-estimate.md#which-step-did-lean-check). Name that step and any remaining argument. If there is no link, “No Lean proof is linked here” describes the page. Whether someone has formalized the result elsewhere is a separate question.
+
+On GAT Stacks, keep the reading footer. A page may be older than a result it contains. Check that the archived copy includes the exact statement and hypotheses. Beside the result, link the UTC date of that successful site build to the archived passage. Keep the date small, group long lists of dates in an expandable note and date corrections separately. Preserve earlier versions. The date records when readers could see the text. It establishes neither priority nor correctness.
+
 ## As you draft
 
 1. **Name the object.** Give the definition and equation the reader needs. For example, if $r$ is the average scalar curvature and $R$ the scalar curvature, introduce $u=R-r$ as the curvature error.

@@ -34,6 +34,37 @@ example {X : Type} (P Q : X → Prop) (h : ∃ x, P x)
 
 The line `step x hx` gives the proof of `Q x` at the very point where `hx` proves `P x`. Lean takes `step` as a hypothesis. In a review, find the argument that supplies `step` or another reason the two conditions hold together. If the application only needs two separate zeros, the first statement suffices.
 
+## Does the proof still cover the revised statement?
+
+Suppose the first version of a theorem says that a map $f\colon X\to X$ with a left inverse is injective. A left inverse is a map $g\colon X\to X$ with $g(f(x))=x$ for every $x$. If $f(a)=f(b)$, applying $g$ gives
+
+$$
+a=g(f(a))=g(f(b))=b.
+$$
+
+Here is the full implication in Lean. The line `congrArg g h` applies $g$ to both sides of the equality `h`.
+
+```lean
+theorem injectiveOfLeftInverse {X : Type} (f g : X → X)
+    (left : ∀ x, g (f x) = x) (a b : X) (h : f a = f b) : a = b := by
+  calc
+    a = g (f a) := (left a).symm
+    _ = g (f b) := congrArg g h
+    _ = b := left b
+```
+
+Suppose the next version says that **if $X$ is finite**, a map $f\colon X\to X$ with a left inverse is **bijective**. The same Lean proof still compiles. Which part of the new result does it establish?
+
+A short note beside the theorem can answer that question.
+
+> The Lean proof above establishes injectivity for any $X$. Surjectivity follows by counting. If $X$ has $n$ elements, their images are $n$ distinct elements of $X$, so every element occurs.
+
+**Where does finiteness enter?** On the natural numbers starting at zero, take $f(n)=n+1$ and $g(n)=\max(n-1,0)$. Then $g(f(n))=n$, but $0$ has no preimage under $f$. This rules out deriving surjectivity from the original hypotheses alone. The revised theorem uses finiteness precisely in the counting argument.
+
+When a claim changes, compare the current hypotheses and conclusion with the declaration again. A dated copy of the first statement documents the injectivity claim. To cite the bijectivity claim, find a version that includes both finiteness and the new conclusion.
+
+We checked the proof of `injectiveOfLeftInverse` with Lean 4.29.0 and 4.33.1 using only the core library.
+
 ## What else can go wrong?
 
 - Try a zero function, a constant sequence, an empty set or an identity map. Does the result become automatic because a needed condition disappeared?
