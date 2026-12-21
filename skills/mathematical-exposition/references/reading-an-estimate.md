@@ -47,3 +47,42 @@ A reader who already knows the linearity of the Laplacian may need only one sent
 > Thus $w$ is a subsolution of the heat equation for the prescribed family of metrics $g(t)$.
 
 Choose the shorter explanation when the reader can reproduce the calculation. Keep the calculation nearby when the dependence on the unknown is the point at issue.
+
+## Which step did Lean check?
+
+A fixed point of a map $f:X\to X$ is a point $a$ with $f(a)=a$. Here is a misleading description of a proof.
+
+> The map $f(x)=x/2$ on $[0,1]$ has exactly one fixed point. Lean verifies this.
+
+The mathematical claim is true. Does the Lean proof below establish existence as well as uniqueness? Remove $0$ from the interval. The same formula still maps $(0,1]$ into itself and still halves every distance. But $x/2=x$ forces $x=0$, so now there is no fixed point.
+
+**A revision.** Put the link at the inference that survives the change of domain.
+
+> On $[0,1]$, the map $f(x)=x/2$ fixes $0$. For distinct $x,y$ we have
+> $|f(x)-f(y)|=|x-y|/2<|x-y|$. Under this hypothesis [Lean proves that any two fixed points agree](#any-two-fixed-points-agree). Hence $0$ is the only fixed point.
+
+The opening sentence gives existence. The calculation supplies the strict inequality. Lean proves that this inequality implies there is **at most one** fixed point.
+
+### Any two fixed points agree
+
+Let $f$ map a metric space $X$ into itself. Write $d$ for the distance on $X$ and suppose $f$ strictly decreases the distance between every pair of distinct points. If $a$ and $b$ were distinct fixed points, we would have
+
+$$
+d(a,b)=d(f(a),f(b))<d(a,b).
+$$
+
+Once we have the strict inequality, the only fact about the order we need is that no value is strictly less than itself. In Lean, $D$ is the type of these values, `irrefl` states this property of $<$, and `shrinks` supplies the strict inequality. The hypotheses `ha` and `hb` say that the two given points are fixed.
+
+```lean
+theorem fixedPointsAgree {X D : Type} [LT D] (d : X → X → D) (f : X → X)
+    (irrefl : ∀ r : D, ¬ r < r)
+    (shrinks : ∀ x y, x ≠ y → d (f x) (f y) < d x y)
+    {a b : X} (ha : f a = a) (hb : f b = b) : a = b := by
+  apply Classical.byContradiction
+  intro h
+  have smaller := shrinks a b h
+  rw [ha, hb] at smaller
+  exact irrefl (d a b) smaller
+```
+
+This proof uses only Lean’s core library. We checked it with Lean 4.29.0 and 4.33.1.

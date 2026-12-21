@@ -23,6 +23,8 @@ When a proof differentiates in time at a spatial maximum, say whether it differe
 
 After an important display, say what it establishes. Check whether the proof uses an identity or a one-sided bound. If the coefficients vary, identify the unknown and what is held fixed when describing a linear equation. See [what the estimate proves](references/reading-an-estimate.md).
 
+When linking a Lean proof, name the exact inference at the link. Which hypotheses does the surrounding argument supply? Try changing the example so that the lemma still applies but the larger claim fails. See [what survives when we remove a fixed point](references/reading-an-estimate.md#which-step-did-lean-check).
+
 ## Learning from feedback
 
 When asked to learn a writing preference from a discussion, [distill the reader's question](references/learning-from-readers.md). Try the proposed advice on a fresh example and on a case where it would mislead. Keep the preference within the scope the author intended. Preserve the privacy of the discussion.

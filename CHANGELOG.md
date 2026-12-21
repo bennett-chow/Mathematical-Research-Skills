@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [exposition guide](skills/mathematical-exposition/references/reading-an-estimate.md#which-step-did-lean-check) shows where to link a Lean proof of uniqueness. Removing one endpoint preserves the distance estimate and eliminates the fixed point. The example separates the implication checked in Lean from the existence argument in the text.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/proof-state-methods.md#does-the-formula-depend-on-the-representative) tests a rewrite on two Lean versions. Translating two points on a line preserves their signed displacement and changes their individual coordinates. The example shows when expanding a goal helps and when the formula itself fails.
 - A [proof review example](skills/mathematical-proof-review/references/changing-weights.md) compares two ways to change the weights in an average. It shows how to use a mean square bound and why agreement in the limit on every event can still leave an error of one.
 - The [guide to proving related theorems](skills/prove-theorem-suite/references/statement-audit.md#what-survives-when-we-add-the-equations) follows the number of people in two rooms. Two short Lean proofs separate the formula for the total change from the condition for conservation.
