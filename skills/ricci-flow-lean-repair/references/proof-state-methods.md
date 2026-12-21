@@ -29,6 +29,57 @@ Write down:
 For dependent geometry, inspect basepoints, tangent-space fibers, pullbacks, and transports before using
 rewriting. Two expressions that look identical on paper may inhabit different fibers.
 
+## Does the formula depend on the representative?
+
+Suppose we record two integer positions $x,y$ on a line and forget the choice of origin. The pairs $(x,y)$ and $(x+d,y+d)$ represent the same configuration for any integer $d$. In Lean, `Shift` relates these pairs and `Quot Shift` is the type of configurations.
+
+The signed displacement $y-x$ is well defined because
+
+$$
+(y+d)-(x+d)=y-x.
+$$
+
+For a pair `p`, write `Quot.mk Shift p` for its class. The two projections `p.1` and `p.2` are also called `p.fst` and `p.snd`. To define `displacement` on classes, `Quot.lift` asks for a proof that related pairs give equal values.
+
+```lean
+def Shift (p q : Int × Int) : Prop :=
+  ∃ d : Int, q.1 = p.1 + d ∧ q.2 = p.2 + d
+
+def displacement : Quot Shift → Int :=
+  Quot.lift (fun p => p.2 - p.1) (by
+    intro p q h
+    obtain ⟨d, hx, hy⟩ := h
+    change p.2 - p.1 = q.2 - q.1
+    rw [hx, hy, Int.add_sub_add_right])
+
+theorem displacement_mk (p : Int × Int) :
+    displacement (Quot.mk Shift p) = p.2 - p.1 := rfl
+```
+
+**Why can the rewrite fail?** In a scratch copy, omit the `change` line. With no imports, Lean 4.29.0 reported that `rw` could not find `q.fst` while applying `hx` in the goal
+
+```text
+(fun p => p.snd - p.fst) p = (fun p => p.snd - p.fst) q
+```
+
+Applying the function on the right to `q` exposes `q.snd - q.fst`. The `change` line asks Lean to check that the expanded goal is definitionally equal to the original one. Now `hx` and `hy` replace the two coordinates of `q`, and the common translation cancels. The direct rewrite succeeded on Lean 4.33.1. The displayed proof worked on both versions.
+
+**When would the definition itself fail?** The first coordinate takes different values on $(0,2)$ and $(1,3)$, which represent the same configuration. No function on configurations can return the first coordinate of every representative.
+
+```lean
+theorem noFirstCoordinate :
+    ¬ ∃ f : Quot Shift → Int, ∀ p, f (Quot.mk Shift p) = p.1 := by
+  intro h
+  obtain ⟨f, hf⟩ := h
+  have same : Quot.mk Shift (0, 2) = Quot.mk Shift (1, 3) :=
+    Quot.sound ⟨1, rfl, rfl⟩
+  have eq := congrArg f same
+  rw [hf, hf] at eq
+  exact (by decide : (0 : Int) ≠ 1) eq
+```
+
+Here `Quot.sound` identifies the two configurations. Applying `f` to that equality and using its proposed formula gives $0=1$. This contradiction rules out the proposed function even before we try to define it with `Quot.lift`.
+
 ## Stability checks
 
 - Prefer qualified names when ambiguity is likely, without needlessly hardcoding internal namespaces.

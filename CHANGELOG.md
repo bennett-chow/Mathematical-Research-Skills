@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [Lean repair guide](skills/ricci-flow-lean-repair/references/proof-state-methods.md#does-the-formula-depend-on-the-representative) tests a rewrite on two Lean versions. Translating two points on a line preserves their signed displacement and changes their individual coordinates. The example shows when expanding a goal helps and when the formula itself fails.
 - A [proof review example](skills/mathematical-proof-review/references/changing-weights.md) compares two ways to change the weights in an average. It shows how to use a mean square bound and why agreement in the limit on every event can still leave an error of one.
 - The [guide to proving related theorems](skills/prove-theorem-suite/references/statement-audit.md#what-survives-when-we-add-the-equations) follows the number of people in two rooms. Two short Lean proofs separate the formula for the total change from the condition for conservation.
 - The [geometry guide](skills/ricci-flow-geometry/references/geometric-conventions.md#which-curves-may-join-the-points) computes the distance across a slit in the plane. Shrinking the slit to a single missing point shows why equality of distances alone does not give a minimizing curve.

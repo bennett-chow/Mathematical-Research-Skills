@@ -9,6 +9,8 @@ Start with the existing declaration, intended mathematical assertion, imports, p
 
 Use [diagnosing the first error](references/lean-error-diagnosis.md) to separate a missing import, a type mismatch, a failing tactic and a mathematical problem. Inspect the actual types and local hypotheses. When the displayed goal conceals a coercion or instance, use the [proof state guide](references/proof-state-methods.md) in a temporary probe.
 
+If a rewrite fails while defining a function on a quotient, [compare two representatives](references/proof-state-methods.md#does-the-formula-depend-on-the-representative). A function application can hide the term you need. Different values on equivalent inputs disprove the proposed formula.
+
 Prefer a proof that preserves the statement. If a genuinely missing lemma is needed, state it at the natural level and test the application. If a changed sign or domain makes the goal false, show the discrepancy and explain the mathematical choice before changing the target. Never hide the error with an extra axiom or a suppressed diagnostic.
 
 After a repair, rerun the original failing command, test the affected uses and check the theorem's type and axioms again. Report the original cause, why the repair works and what you verified in the actual checkout.
