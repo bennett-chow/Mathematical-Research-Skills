@@ -1,6 +1,7 @@
+<a id="writing-for-the-geometry-and-topology-stacks-project-gt-stacks"></a>
 <a id="writing-for-the-differential-geometry-stacks-project"></a>
 
-# Writing for The Geometry and Topology Stacks Project (GT Stacks)
+# Writing for The Geometry, Analysis, and Topology Stacks Project (GAT Stacks)
 
 Imagine a graduate student who has the stated prerequisites and a pencil, but no one nearby to ask. Our aim is for that reader to be able to check the proof and use it. Write in your own voice.
 
