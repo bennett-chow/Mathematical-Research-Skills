@@ -49,6 +49,29 @@ Audit compatibility conditions jointly: individually satisfiable conjuncts may t
 - State cut-locus, exceptional-set, endpoint, boundary, and completeness conditions.
 - Do not cross topological, PL, smooth, and Riemannian categories without a named bridge.
 
+## Which matrix are we tracing?
+
+Let $H$ be the Hessian of a smooth function $u$ at a point of a Riemannian manifold with metric $g$. Use the convention $\Delta u=\operatorname{tr}_g H$. In a basis $(v_i)$, write $B_{ij}=H(v_i,v_j)$ and $G_{ij}=g(v_i,v_j)$. Define the linear map $A$ by $g(v,Aw)=H(v,w)$. If $M$ is its matrix, then $Av_j=\sum_k M_{kj}v_k$. Substitution gives
+
+$$
+B_{ij}=g(v_i,Av_j)=\sum_k G_{ik}M_{kj},
+\qquad M=G^{-1}B.
+$$
+
+Thus $\Delta u=\operatorname{tr} A=\operatorname{tr}(G^{-1}B)$. In an orthonormal basis $G$ is the identity, so summing the diagonal of $B$ gives the Laplacian.
+
+**Change the basis and keep the metric fixed.** On the Euclidean plane take $u(x,y)=x^2/2-y^2$ at the origin. In the standard basis $(e_1,e_2)$ the second derivatives give $B=\operatorname{diag}(1,-2)$, so $\Delta u=-1$. In the basis $(2e_1,e_2)$, bilinearity multiplies the first diagonal entries of $B$ and $G$ by four. Now $B=\operatorname{diag}(4,-2)$ and $G=\operatorname{diag}(4,1)$. Omitting the inverse metric reverses the sign.
+
+$$
+\operatorname{tr} B=4-2=2,
+\qquad
+\operatorname{tr}(G^{-1}B)=\tfrac14\cdot 4-2=-1.
+$$
+
+**Why might a test at a maximum miss the error?** At an interior maximum, $H(v,v)\leq 0$ for every vector $v$, so the diagonal sum is nonpositive in every basis. Taking an orthonormal basis gives $\Delta u\leq 0$. For $u(x,y)=-x^2/2-y^2$ at the origin, the same rescaled basis gives $-4-2=-6$ for the diagonal sum and $-1-2=-3$ for the Laplacian.
+
+Before applying a matrix trace lemma in Lean, check which matrix the declaration uses. If it sums the diagonal of $B$, supply the orthonormality proof or justify that sum separately. If it takes the trace of $A$, the inverse metric has already entered the calculation. Record where the proof identifies that trace with $\Delta u$.
+
 ## Evidence limits
 
 A theorem name, source hit, numerical example, compiled parent, or clean axiom list cannot by itself

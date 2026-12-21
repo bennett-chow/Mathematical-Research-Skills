@@ -9,6 +9,8 @@ Compare the source statement with its proposed type, including the metric used f
 
 Search the pinned checkout for existing representations, formulas and theorems. Prove reusable facts at the level of generality they need. For instance, separate a pointwise tensor identity from the flow equation that supplies one of its terms. Give each public lemma a standard mathematical name. Keep a helper local when it only rearranges this proof.
 
+If a trace formula is meant to hold in any basis, try doubling one basis vector while keeping the metric fixed. [A Hessian on the plane](references/theorem-statement-review.md#which-matrix-are-we-tracing) shows why checking the sign at a maximum can fail to detect an omitted inverse metric.
+
 Try the crucial geometric implication early. Show that its witnesses have the required relation to the given metric or flow. Verify that the intended lemma actually fits the next step. A missing library lemma is a remaining task. Do not weaken the conclusion or assume it to make the file compile.
 
 Use [the verification guide](references/lean-verification.md) after the last edit. Rebuild affected modules, check the actual type and inspect all axioms used through dependencies. Compare the final theorem with the source again. Report precisely which analytic or geometric inputs remain assumptions and which conclusions Lean has established.
