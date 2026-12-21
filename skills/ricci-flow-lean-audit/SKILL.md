@@ -11,6 +11,8 @@ Identify the exact source passage, the intended theorem and the Lean revision un
 
 Use the [comparison table](references/research-lean-correspondence.md). Place implicit assumptions beside explicit ones. Compare dimension, boundary conditions, sign conventions, metrics, normalization, time range and quantifiers. Expand a definition where it hides a geometric condition. Test whether constant, empty or arbitrary objects would satisfy the formal conclusion while missing an intended condition.
 
+For a stationarity claim, identify which curves the declaration allows. If the proof tests only a few velocities, what justifies passing to all admissible variations? See [the two axes and the diagonal](references/research-lean-correspondence.md#which-variations-did-the-proof-test).
+
 If later arguments need a particular map, check the equation identifying it in the conclusion. Use [checking public declarations](references/public-api-review.md) for related maps, compositions, natural hypotheses and naming questions. Record the first place where a difference matters.
 
 ## What was checked?
