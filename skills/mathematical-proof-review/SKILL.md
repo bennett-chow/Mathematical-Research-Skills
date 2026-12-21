@@ -21,6 +21,8 @@ Test a boundary value, a constant example or the simplest model to which the sta
 
 When the proof claims a supremum tends to zero, let the point or pair being tested depend on the index. Does the estimate still tend to zero? See [a Hölder seminorm on an interval](references/holder-seminorm.md).
 
+If the proof changes the measure in an average, identify the measure under which the error is small. Test the set where the error is largest. See [which weight goes in the denominator](references/changing-weights.md).
+
 ## Report the first consequential issue
 
 Quote or locate the step. Say what follows, what is missing and how the difference affects later conclusions. Supply the calculation for a valid compressed step. Give a counterexample for a false assertion when available. For a gap, name the missing lemma or propose a repair with its assumptions visible. Label any weaker conclusion explicitly.
