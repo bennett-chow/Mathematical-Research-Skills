@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [Ricci flow research guide](skills/ricci-flow-research/references/mathematical-proof-review.md#does-a-unique-subsequential-limit-imply-convergence) gives a sequence of flat tori with just one subsequential limit among Riemannian metrics. The full sequence fails to converge. Keeping the varying circle’s length between two positive constants supplies the missing compactness.
 - The [Lean audit guide](skills/audit-lean-theorem-suite/references/witnesses.md#does-the-proof-still-cover-the-revised-statement) follows a theorem as its conclusion changes from injectivity to bijectivity. The [collaborator’s guide](WRITING.md#what-can-the-reader-see-beside-a-result) explains how to show what the linked proof covers and which version of the result an archive date supports.
 - The [guide to proving geometric results in Lean](skills/ricci-flow-lean-proving/references/theorem-statement-review.md#which-matrix-are-we-tracing) tests a formula for the Laplacian by doubling one basis vector. A saddle point exposes a sign error that a test at a maximum can miss.
 - The [geometry audit](skills/ricci-flow-lean-audit/references/research-lean-correspondence.md#which-variations-did-the-proof-test) shows when two coordinate derivatives suffice to prove stationarity. A continuous function varies along the diagonal despite vanishing on both axes. The same example explains why a zero value of Mathlib’s `fderiv` needs a differentiability check.

@@ -78,6 +78,28 @@ By the mean value theorem the quotient is constant on $(0,\infty)$ for this $v$.
 
 **What would suffice?** If $u=1$ on the unit circle, then $u(rv)=r^2$ in every direction. If the proof only needs an upper bound for $|u(rv)|$, take $M$ to be the maximum of $|u|$ on the compact unit circle. Then $|u(rv)|\le Mr^2$ in every direction. For $u(x,y)=x^2$ this estimate holds with $M=1$.
 
+## Does a unique subsequential limit imply convergence?
+
+On the torus $\mathbb R^2/\mathbb Z^2$ with coordinates $x,y$ of period one, consider the metrics
+
+$$
+g_a=a^2\,dx^2+dy^2,\qquad a>0.
+$$
+
+The circle with $y$ fixed has length $\int_0^1 a\,dx=a$. The metric is flat because its coefficients are constant. Holding it fixed in time gives a solution of $\partial_t g=-2\operatorname{Ric}(g)$ since both sides vanish. Compare these solutions on the fixed torus, with no changes of coordinates. Smooth convergence to $g_b$ amounts to $a\to b$ for $b>0$, since the only varying coefficient is $a^2$ and all its spatial derivatives vanish.
+
+**What if the circle lengths tend to zero along a subsequence?** For integers $k\geq 1$, set
+
+$$
+a_{2k}=1,\qquad a_{2k-1}=1/k.
+$$
+
+The even terms of the sequence $g_{a_n}$ equal $g_1$. In the odd terms the first coefficient is $1/k^2$, so the tensors converge along the odd indices to $dy^2$. This tensor gives the nonzero vector $\partial_x$ length zero. Thus any subsequence converging to a Riemannian metric contains only finitely many odd terms. Its limit must be $g_1$, yet the full sequence fails to converge.
+
+**What makes the inference valid?** Suppose instead that $1/2\leq a_n\leq 1$ and every subsequence converging to a Riemannian metric has limit $g_1$. If $a_n$ failed to tend to $1$, some subsequence would satisfy $a_n\leq 1-\varepsilon$ for a fixed $\varepsilon>0$. By compactness of $[1/2,1-\varepsilon]$, a further subsequence would converge to some $b$ in that interval. Now $b>0$, so $g_b$ is a Riemannian limit distinct from $g_1$, a contradiction.
+
+When a lemma identifies the limit of a convergent subsequence, ask what lets you extract one from **every** subsequence in the same space. Here the lower bound keeps the limiting tensor positive definite. It does not ensure uniqueness. Alternating between $a_n=1/2$ and $a_n=1$ gives two distinct Riemannian limits even though every metric is flat.
+
 ## Finding classes
 
 Use precise labels:
