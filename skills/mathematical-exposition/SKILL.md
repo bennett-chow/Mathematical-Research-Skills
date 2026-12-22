@@ -13,6 +13,8 @@ For **The Geometry, Analysis, and Topology Stacks Project** (**GAT Stacks**), us
 
 Identify the question, the intended reader and the prerequisites the author can assume. State the mathematical object, its defining equation and the hypotheses beside the result. Preserve the scope of the claim, including dependence on constants, exceptional sets and endpoint conventions. If a revision would change the mathematics, point out the issue and justify any proposed change.
 
+When a lesson includes a proposed proof, say up front what is under review. Can a student skip that section and still justify every result used later? Link each established theorem to its proof. If a later conclusion needs an unproved step, state that dependence beside the conclusion. See [a theorem and a proposed shortcut](references/learning-from-readers.md#what-is-under-review).
+
 ## At the difficult step
 
 Read the passage with all links closed. When you see “the estimate,” write down which quantity it bounds, in which direction and on which set. Name a quantity when you introduce its symbol. Introduce unfamiliar language by describing the construction first.
