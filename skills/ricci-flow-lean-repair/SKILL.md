@@ -13,4 +13,6 @@ If a rewrite fails while defining a function on a quotient, [compare two represe
 
 Prefer a proof that preserves the statement. If a genuinely missing lemma is needed, state it at the natural level and test the application. If a changed sign or domain makes the goal false, show the discrepancy and explain the mathematical choice before changing the target. Never hide the error with an extra axiom or a suppressed diagnostic.
 
+When a corrected lemma needs a new hypothesis, check each use before passing that hypothesis on. Can you prove the later result directly under its original assumptions? See [a proof that survives a change of cutoff](references/lean-error-diagnosis.md#which-results-need-the-new-hypotheses).
+
 After a repair, rerun the original failing command, test the affected uses and check the theorem's type and axioms again. Report the original cause, why the repair works and what you verified in the actual checkout.

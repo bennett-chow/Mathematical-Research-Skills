@@ -41,9 +41,43 @@ than escalating resource limits blindly.
 
 ## Mathematical or API failure
 
-The desired lemma may be absent, the proposed adapter may need stronger hypotheses, or the statement may
-be false. Test standard models and special cases. Return the issue to blueprint review when the public
-contract must change.
+The library may lack a lemma, an application may need stronger hypotheses, or the statement may be false. Test standard models and special cases. If the statement must change, explain why and revisit the proof plan.
+
+## Which results need the new hypotheses?
+
+For natural numbers $a$ and $L$, cutting off $a$ at height $L$ gives $\min(a,L)$. Suppose two values $a,b$ agree after this operation. Can we conclude that $a=b$? At height $4$, both $5$ and $7$ give $4$. The corrected lemma `recoverBelow` gives $a=b$ if $a\le L$ and $b\le L$, since then neither value changes.
+
+Now suppose a later proof used $a=b$ to deduce $\min(a,K)=\min(b,K)$ for $K\le L$. Let `h` denote the hypothesis $\min(a,L)=\min(b,L)$. The line `have eq : a = b := recoverBelow a b L h` fails because `recoverBelow a b L h` still expects two proofs. Lean reports its type as
+
+```text
+a ≤ L → b ≤ L → a = b
+```
+
+The later result needs neither new bound. Apply $t\mapsto\min(t,K)$ to both sides of `h`. On the left we get
+
+$$
+\min(\min(a,L),K)=\min(a,\min(L,K))=\min(a,K)
+$$
+
+because $\min(L,K)=K$. The same calculation with $b$ gives the right side. In `lowerCutoff`, `congrArg` applies this operation to both sides and `simpa` performs the two simplifications.
+
+```lean
+theorem recoverBelow (a b L : Nat) (h : min a L = min b L)
+    (ha : a ≤ L) (hb : b ≤ L) : a = b := by
+  rw [Nat.min_eq_left ha, Nat.min_eq_left hb] at h
+  exact h
+
+theorem lowerCutoff (a b L K : Nat) (h : min a L = min b L)
+    (hK : K ≤ L) : min a K = min b K := by
+  have e := congrArg (fun t => min t K) h
+  simpa only [Nat.min_assoc, Nat.min_eq_right hK] using e
+
+example : min 5 4 = min 7 4 ∧ min 5 6 ≠ min 7 6 := by decide
+```
+
+**What if we raise the cutoff?** For any $K>L$, take $a=L$ and $b=K$. Both give $L$ at the original height, but at height $K$ we get $L$ and $K$. This disproves the general claim for a higher cutoff. The last Lean example checks a particular failure, where the original values $5$ and $7$ give $5$ and $6$ at height $6$.
+
+We reproduced the type mismatch and checked the repaired proofs with Lean 4.29.0 and 4.33.1 using only the core library.
 
 ## Performance failure
 
