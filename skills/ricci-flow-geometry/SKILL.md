@@ -11,6 +11,8 @@ Read [geometric conventions](references/geometric-conventions.md) when translati
 
 If a proof joins points inside a region, ask [which curves may join them](references/geometric-conventions.md#which-curves-may-join-the-points). Even when the intrinsic and ambient distances agree, the region may contain no minimizing curve between the points.
 
+If a proof uses convergence in a weighted norm on a noncompact end, ask [how far out the estimate holds](references/ricci-flow-and-limits.md#can-one-radius-work-for-the-whole-sequence). Can the radius be chosen independently of the sequence index?
+
 ## Choose the relevant questions
 
 - [Comparison and volume](references/comparison-and-volume.md) covers curvature bounds, minimizing segments, volume ratios and ends.

@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [geometry guide](skills/ricci-flow-geometry/references/ricci-flow-and-limits.md#can-one-radius-work-for-the-whole-sequence) tests a weighted estimate at a point moving out along a ray. One extra power of decay lets a single radius control the error for the whole sequence.
 - The [formalization guide](skills/ricci-flow-blueprint/references/proof-status-and-dependencies.md#what-can-an-empty-axiom-list-leave-to-prove) separates hypotheses supplied by the caller from the axioms Lean reports. Three short proofs show why the first projection is onto and why its right inverse misses a point.
 - A [proof review exercise](skills/mathematical-proof-review/references/newton-iteration.md) separates the existence of a unique zero from convergence of Newton’s method. Compare a cubic and a line with the same endpoint values and the same zero.
 - The [Ricci flow research guide](skills/ricci-flow-research/references/mathematical-proof-review.md#does-a-unique-subsequential-limit-imply-convergence) gives a sequence of flat tori with just one subsequential limit among Riemannian metrics. The full sequence fails to converge. Keeping the varying circle’s length between two positive constants supplies the missing compactness.

@@ -53,6 +53,40 @@ For reduced geometry or measure limits, separate pointwise convergence, local sm
 weak measure convergence, tightness/no loss of mass, cut-locus exceptional sets, and monotone quantities.
 Every limit interchange needs a named compactness, domination, semicontinuity, or convergence input.
 
+### Can one radius work for the whole sequence?
+
+Let $r\ge 0$ be the distance from the endpoint of a ray. For a real function $u$ with bounded weighted error $(1+r)|u(r)|$, define
+
+$$
+\|u\|_w=\sup_{r\ge 0}(1+r)|u(r)|.
+$$
+
+A draft argues that $u_j$ tends to zero in this norm because it tends to zero uniformly on every bounded interval and, for each $j$, the weighted error tends to zero as $r\to\infty$. Can you choose a single radius $R$ so that $(1+r)|u_j(r)|<1/2$ for every $r\ge R$ and all sufficiently large $j$?
+
+For positive integers $j$, try
+
+$$
+u_j(r)=\frac{1}{(1+r)(1+(r-j)^2)}.
+$$
+
+On $[0,R]$ with $j>R$, the inequality $j-r\ge j-R$ gives
+
+$$
+(1+r)u_j(r)\le \frac{1}{1+(j-R)^2}.
+$$
+
+For each fixed $j$, the weighted error $1/(1+(r-j)^2)$ also tends to zero as $r\to\infty$. Yet it attains its maximum of $1$ at $r=j$. For any fixed $R$, choose $j>R$ and evaluate at $r=j$. Thus $\|u_j\|_w=1$ for every $j$.
+
+**One extra power of decay.** Put $v_j(r)=u_j(r)/(1+r)$. Now for every $j$ and $r\ge R$,
+
+$$
+(1+r)v_j(r)=u_j(r)\le \frac{1}{1+r}\le \frac{1}{1+R}.
+$$
+
+Given $\varepsilon>0$, first choose $R$ so that $1/(1+R)<\varepsilon$. On $[0,R]$, use $(1+r)v_j(r)\le (1+r)u_j(r)$ and the earlier bound $1/(1+(j-R)^2)$ for $j>R$. With $R$ fixed, this bound is smaller than $\varepsilon$ for all sufficiently large $j$. Thus $\|v_j\|_w\to 0$. Since $(1+r)v_j(r)=u_j(r)$, even the original $u_j$ converge uniformly to zero on the whole ray in the ordinary supremum norm.
+
+In a geometric argument, first identify where the maps used to compare the metrics are defined. If they cover only larger and larger compact regions, explain how to compare the metrics farther out. Then give the uniform estimate there for each term of the norm, including any derivatives it measures.
+
 ## Surgery interfaces
 
 Treat a Ricci-flow-with-surgery history as structured data: regular time slabs, surgery times, pre- and
