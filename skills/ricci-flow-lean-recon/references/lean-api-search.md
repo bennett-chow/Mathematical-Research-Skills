@@ -42,6 +42,45 @@ What if $k$ varies with $n$? For $k=n+1$, subtraction gives zero, so adding $k$ 
 
 Both code blocks were checked with Lean 4.29.0 and 4.33.1 using only the core library. The argument for $k=n+1$ is given in words.
 
+## Which list must we recover?
+
+Let `ts` be a list of observation times and `rs` a list of radii. The operation `ts.zip rs` pairs entries in order and stops when either list runs out. Reading the first coordinate of each pair with `map Prod.fst` recovers the entire list of times **if and only if there are at least as many radii as times**.
+
+Suppose there are $m$ times and $n$ radii. The lemma `List.unzip_zip` assumes $m=n$ and recovers **both** lists by splitting the pairs. To recover just the times, search for `Prod.fst` and `zip` together. In `Init.Data.List.Zip`, the lemma `List.map_fst_zip` proves that $m\le n$ suffices.
+
+Why is $m\le n$ necessary? The list of pairs has length $\min(m,n)$. Taking first coordinates preserves that length. If we recover all $m$ times, then
+
+$$
+m=\min(m,n)\le n.
+$$
+
+Try the following in a fresh Lean file. The step `congrArg List.length h` takes lengths on both sides of the asserted list equality. After the two rewrites, `lengths` says $\min(m,n)=m$. The substitution `lengths ▸` replaces $\min(m,n)$ by $m$ in the inequality $\min(m,n)\le n$.
+
+```lean
+import Init.Data.List.Zip
+
+#check List.unzip_zip
+#check List.map_fst_zip
+
+theorem recoverTimes {T R : Type} (ts : List T) (rs : List R) :
+    (ts.zip rs).map Prod.fst = ts ↔ ts.length ≤ rs.length := by
+  constructor
+  · intro h
+    have lengths := congrArg List.length h
+    rw [List.length_map, List.length_zip] at lengths
+    exact lengths ▸ Nat.min_le_right ts.length rs.length
+  · exact List.map_fst_zip
+
+#print axioms recoverTimes
+
+example : ([0, 1].zip [5, 4, 3]).map Prod.fst = [0, 1] := rfl
+example : ([0, 1].zip [5]).map Prod.fst ≠ [0, 1] := by decide
+```
+
+With times `[0, 1]` and radii `[5, 4, 3]`, the last radius is unused. With just `[5]`, the second time disappears. Even equal lengths would tell us only that each time has a partner. Whether the radius was measured at that time requires separate evidence.
+
+We checked this block with Lean 4.29.0 and 4.33.1 using the core library. Both versions report only propositional extensionality (`propext`) for `recoverTimes`.
+
 ## Type-shape checks
 
 Compare:

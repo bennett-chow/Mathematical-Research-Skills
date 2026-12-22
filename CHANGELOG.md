@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#which-list-must-we-recover) shows how asking for just one coordinate weakens a length hypothesis. A library lemma gives one direction of the equivalence. Counting pairs gives the converse.
 - The [exposition guide](skills/mathematical-exposition/references/learning-from-readers.md#what-is-under-review) separates a theorem about matrix products from an optional exercise on a proposed shortcut. The exercise shows why the shortcut fails for square matrices and why the theorem itself can fail for rectangular matrices.
 - The [geometry guide](skills/ricci-flow-geometry/references/ricci-flow-and-limits.md#can-one-radius-work-for-the-whole-sequence) tests a weighted estimate at a point moving out along a ray. One extra power of decay lets a single radius control the error for the whole sequence.
 - The [formalization guide](skills/ricci-flow-blueprint/references/proof-status-and-dependencies.md#what-can-an-empty-axiom-list-leave-to-prove) separates hypotheses supplied by the caller from the axioms Lean reports. Three short proofs show why the first projection is onto and why its right inverse misses a point.
