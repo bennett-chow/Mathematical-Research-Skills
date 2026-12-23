@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [comparison guide](skills/ricci-flow-geometry/references/comparison-and-volume.md#does-a-line-force-a-product) now states the nonnegative Ricci curvature hypothesis in the Cheeger–Gromoll splitting theorem. A family of complete cylinders shows why even a small negative lower bound leaves room for a line without an isometric splitting.
 - The [guide to proving geometric results in Lean](skills/ricci-flow-lean-proving/references/theorem-statement-review.md#is-the-point-fixed-or-the-label) compares time derivatives at a fixed point and at a fixed label. A Lean lemma shows how to recover the function of time at the original point.
 - The [exposition guide](skills/mathematical-exposition/references/reading-an-estimate.md#where-does-the-exponent-end) compares a displayed formula with the one a reader copies. Two tests for the heat equation catch different mistakes in the exponent.
 - The [geometry audit](skills/ricci-flow-lean-audit/references/research-lean-correspondence.md#which-contraction-did-lean-bound) compares the trace of a matrix square with the squared norm of a bilinear form. A Lean example shows how symmetry lets us transfer an upper bound and what fails when one entry changes sign.

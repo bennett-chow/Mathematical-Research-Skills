@@ -68,10 +68,53 @@ not treat that identification as definitional.
 
 ## Splitting, lines, and ends
 
-Fix the Busemann sign convention before proving any inequality. Distinguish a ray, a line, an asymptotic
-ray, and a globally minimizing segment. The Cheeger--Gromoll splitting route needs completeness,
-connectedness, a Ricci lower bound, a line, weak/support Laplacian comparison, a maximum principle, and
-the passage from an affine function to a global isometric product.
+A **line** in a Riemannian manifold $M$ is a geodesic $\gamma\colon\mathbb R\to M$ with $d(\gamma(s),\gamma(t))=|s-t|$ for all $s,t$, where $d$ denotes Riemannian distance. A ray has the same property on $[0,\infty)$. When a proof constructs a minimizing segment or an asymptotic ray, check what extends the distance equality to the whole real line.
+
+**Cheeger–Gromoll splitting theorem.** If a complete connected Riemannian manifold without boundary has **nonnegative Ricci curvature** and contains a line, it is isometric to a Riemannian product $\mathbb R\times N$. See Xianzhe Dai and Guofang Wei, [*Comparison Geometry for Ricci Curvature*, Theorem 2.1.5](https://web.math.ucsb.edu/~dai/Ricci-book.pdf#page=28).
+
+When checking the proof, fix the Busemann sign convention. Identify the weak or barrier Laplacian comparison and the maximum principle used. Show how the resulting affine function gives a global isometry.
+
+### Does a line force a product?
+
+Suppose we replace $\operatorname{Ric}\ge 0$ by $\operatorname{Ric}\ge -c^2g$ for a small $c>0$. On the cylinder $\mathbb R\times S^1$, let $r$ denote position on the real line and $\theta$ the angle on the circle. To include the case $c=0$ for comparison, consider the family
+
+$$
+g_c=dr^2+f(r)^2\,d\theta^2,\qquad f(r)=\cosh(cr).
+$$
+
+**What stays the same?** A piecewise smooth curve has speed $\sqrt{\dot r^2+f(r)^2\dot\theta^2}\ge |\dot r|$, so its length is at least the absolute change in $r$. For any fixed angle $\theta_0$, the curve $\gamma(s)=(s,\theta_0)$ has unit speed and realizes that bound on every interval. Thus it is a line.
+
+Each metric is complete. Since $f\ge 1$, every $g_c$-Cauchy sequence is Cauchy for the complete product metric $g_0$. Its limit for $g_0$ is also its limit for $g_c$, since both metrics induce the cylinder's usual topology.
+
+**What changes?** For $c=0$ the metric is a product. For $c>0$ we can rule out every isometric splitting by computing the Gaussian curvature $K$. Write $E=\partial_r$, $F=\partial_\theta$ and use primes for derivatives in $r$. Only $g_c(F,F)=f^2$ varies, and its derivative is $2ff'$. The Christoffel formula for the Levi-Civita connection $\nabla$ gives
+
+$$
+\nabla_E E=0,\qquad
+\nabla_E F=\nabla_F E=\frac{f'}{f}F,\qquad
+\nabla_F F=-ff'E.
+$$
+
+Since $[E,F]=0$ and $F(f'/f)=0$, the curvature tensor $R$ satisfies
+
+$$
+\begin{aligned}
+R(E,F)F
+&=\nabla_E\nabla_F F-\nabla_F\nabla_E F\\
+&=-\big((f')^2+ff''\big)E+(f')^2 E=-ff''E.
+\end{aligned}
+$$
+
+The vectors $E$ and $F$ are orthogonal with lengths $1$ and $f$. Thus
+
+$$
+K=\frac{g_c(R(E,F)F,E)}{f^2}=-\frac{f''}{f}=-c^2.
+$$
+
+For each unit vector $v$, the Ricci curvature $\operatorname{Ric}_{g_c}(v,v)$ sums the sectional curvatures of the planes spanned by $v$ and the other vectors in an orthonormal basis. In dimension two there is just one term, so $\operatorname{Ric}_{g_c}=-c^2g_c$.
+
+A product of two one-dimensional Riemannian manifolds is locally Euclidean in arclength coordinates. Its curvature is zero. Thus for every $c>0$ the cylinder contains a line and satisfies the weaker bound, yet admits no isometric splitting. The number of ends also fails to distinguish these metrics. Removing $[-L,L]\times S^1$ leaves two unbounded components for every $L>0$, and each persists as $L$ increases.
+
+### Counting ends
 
 For ends, use an explicit exhaustion-independent predicate or prove invariance. “At least two ends
 produces a line” requires compact separating data and a limiting minimizing-geodesic argument. For

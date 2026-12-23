@@ -15,7 +15,7 @@ If a proof uses convergence in a weighted norm on a noncompact end, ask [how far
 
 ## Choose the relevant questions
 
-- [Comparison and volume](references/comparison-and-volume.md) covers curvature bounds, minimizing segments, volume ratios and ends.
+- [Comparison and volume](references/comparison-and-volume.md) covers curvature bounds, minimizing segments, volume ratios and ends. For a splitting argument, [check the Ricci bound separately from the existence of a line](references/comparison-and-volume.md#does-a-line-force-a-product).
 - [Flow and limits](references/ricci-flow-and-limits.md) covers evolution estimates, solitons, time intervals and compactness.
 - [Surgery and three-manifolds](references/surgery-and-three-manifolds.md) tracks the topology of cutting, capping and reconstruction.
 - [Long-time behavior](references/long-time-flow-and-geometric-decomposition.md) addresses collapse, thick and thin regions and the decomposition along tori.
