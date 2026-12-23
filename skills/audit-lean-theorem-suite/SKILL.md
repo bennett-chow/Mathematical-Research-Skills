@@ -13,6 +13,8 @@ Establish the exact intended results and the source revision. Read the final Lea
 2. Compare the translation with the requested result. Use the [tests for witnesses and hypotheses](references/witnesses.md) to try a constant, identity or unrelated witness. If two properties must hold together, does the statement give a single witness for both? Does a structure field already supply the conclusion?
 3. Read the proof. If the construction uses the right object, make sure the final statement lets the next theorem recover the relevant property. Check that each advertised specialization actually follows.
 
+When a hypothesis compares two inputs, try setting them equal. Can you [satisfy the hypotheses together](references/witnesses.md#can-any-function-meet-the-hypothesis), or do they already imply `False`?
+
 When a statement has changed, check which parts the linked declaration still proves. See [from injectivity to bijectivity](references/witnesses.md#does-the-proof-still-cover-the-revised-statement).
 
 ## What supports the proof?

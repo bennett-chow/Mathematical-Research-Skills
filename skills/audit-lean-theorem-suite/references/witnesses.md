@@ -65,6 +65,48 @@ When a claim changes, compare the current hypotheses and conclusion with the dec
 
 We checked the proof of `injectiveOfLeftInverse` with Lean 4.29.0 and 4.33.1 using only the core library.
 
+## Can any function meet the hypothesis?
+
+A function $f\colon\mathbb N\to\mathbb N$ is **strictly increasing** if $m<n$ implies $f(m)<f(n)$. Here $\mathbb N$ includes zero. We want to prove that $f$ is injective, meaning that $f(m)=f(n)$ implies $m=n$.
+
+Suppose the Lean proof compiles with the hypothesis `h : ∀ m n, m ≤ n → f m < f n`. Can we apply the theorem to the identity function?
+
+Set $m=n=0$. The premise $0\le 0$ holds, so `h` gives $f(0)<f(0)$. No function satisfies this hypothesis. An implication with this hypothesis is true even if we replace its conclusion by `False`.
+
+**Which inequality should change?**
+
+| Hypothesis for all natural numbers $m,n$ | What happens? |
+| --- | --- |
+| $m\le n\implies f(m)<f(n)$ | The case $m=n$ gives a contradiction. |
+| $m<n\implies f(m)<f(n)$ | This is strict increase. The identity function satisfies it. |
+| $m\le n\implies f(m)\le f(n)$ | A constant function satisfies this but takes the same value at $0$ and $1$. |
+
+For the middle row, suppose $f(m)=f(n)$. If $m<n$, strict increase gives $f(m)<f(n)$, contradicting equality. If $n<m$, we get $f(n)<f(m)$ instead. This leaves $m=n$.
+
+The first Lean proof uses `Nat.le_refl 0` to supply $0\le 0$. The second proves injectivity under strict increase. `Nat.lt_trichotomy` gives the three cases above, and `Nat.ne_of_lt` turns a strict inequality into a proof that the two values differ. The last proof takes $f$ identically zero.
+
+```lean
+theorem impossiblePremise (f : Nat → Nat)
+    (h : ∀ m n, m ≤ n → f m < f n) : False :=
+  Nat.lt_irrefl (f 0) (h 0 0 (Nat.le_refl 0))
+
+theorem injectiveOfStrictIncrease (f : Nat → Nat)
+    (h : ∀ m n, m < n → f m < f n)
+    {m n : Nat} (same : f m = f n) : m = n := by
+  rcases Nat.lt_trichotomy m n with lt | eq | gt
+  · exact (Nat.ne_of_lt (h m n lt) same).elim
+  · exact eq
+  · exact (Nat.ne_of_lt (h n m gt) same.symm).elim
+
+theorem nondecreasingWithEqualValues :
+    ∃ f : Nat → Nat, (∀ m n, m ≤ n → f m ≤ f n) ∧ f 0 = f 1 :=
+  ⟨fun _ => 0, fun _ _ _ => Nat.le_refl 0, rfl⟩
+```
+
+All three proofs use only Lean’s core library. We checked them with Lean 4.29.0 and 4.33.1. Each axiom report is empty. In `impossiblePremise`, the contradiction comes from the argument `h` supplied by the caller.
+
+**If the hypotheses look inconsistent**, try to derive `False` from them alone in a scratch file. Leave out any negation of the goal introduced for a proof by contradiction. A failed attempt leaves the question open. A single example satisfying all the hypotheses settles it. Check separately that the intended application supplies those hypotheses.
+
 ## What else can go wrong?
 
 - Try a zero function, a constant sequence, an empty set or an identity map. Does the result become automatic because a needed condition disappeared?
