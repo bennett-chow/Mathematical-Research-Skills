@@ -72,6 +72,49 @@ $$
 
 Before applying a matrix trace lemma in Lean, check which matrix the declaration uses. If it sums the diagonal of $B$, supply the orthonormality proof or justify that sum separately. If it takes the trace of $A$, the inverse metric has already entered the calculation. Record where the proof identifies that trace with $\Delta u$.
 
+## Is the point fixed or the label?
+
+At time $s$, a mark with label $a$ lies at the point $x=a+s$ on the real line. Let $u(s,x)$ be a smooth real function on $\mathbb R^2$ with time variable $s$ and position $x$. In terms of the labels, its value is $v(s,a)=u(s,a+s)$. Which function of time should we differentiate to find $\partial_s u(t,x)$ at time $t$ and fixed position $x$?
+
+The label of $x$ at time $t$ is $x-t$. Keeping that label gives the right value at $t$, but at time $t+h$ we get
+
+$$
+v(t+h,x-t)=u(t+h,x+h).
+$$
+
+To keep the point fixed, change the label with time. Since $(x-s)+s=x$, we have $v(s,x-s)=u(s,x)$. The chain rule at $s=t$ gives
+
+$$
+\partial_s u(t,x)
+=\partial_s v(t,x-t)-\partial_a v(t,x-t).
+$$
+
+The minus sign comes from the derivative of $x-s$.
+
+- For $u(s,x)=x$, we have $v(s,a)=a+s$. At a fixed label the derivative is $1$. At a fixed point it is $1-1=0$.
+- For $u(s,x)=x-s$, we have $v(s,a)=a$. At a fixed label the derivative is $0$. At a fixed point it is $0-1=-1$.
+
+**In Lean, compare the functions before differentiating.** Write `label s` for the label of the fixed point at time `s`. Compare `fun s => v s (label s)` with `fun s => v s (label t)`. Both give `v t (label t)` at `t`, yet their derivatives differ in both examples. To transfer a derivative from one function to another, equality on a neighborhood of `t` suffices. The difference quotients then agree for all sufficiently small nonzero increments.
+
+Let `T`, `X`, `A` and `Y` be the types of times, positions, labels and values. The value `p s b` is the position of label `b` at time `s`, and `inLabels u p` plays the role of `v`. The hypothesis `h` says that the chosen labels track the same point `x`.
+
+```lean
+def inLabels {T X A Y : Type} (u : T → X → Y) (p : T → A → X)
+    (s : T) (b : A) : Y :=
+  u s (p s b)
+
+theorem inLabelsAtFixedPosition {T X A Y : Type} (u : T → X → Y) (p : T → A → X)
+    (x : X) (label : T → A) (h : ∀ s, p s (label s) = x) :
+    (fun s => inLabels u p s (label s)) = (fun s => u s x) := by
+  funext s
+  unfold inLabels
+  rw [h s]
+```
+
+The step `funext s` reduces equality of functions to equality at an arbitrary time `s`. After expanding `inLabels`, the proof replaces `p s (label s)` by `x` using `h s`.
+
+For the translation, `h` is the identity $(x-s)+s=x$. Given this hypothesis, the lemma identifies $s\mapsto v(s,x-s)$ with $s\mapsto u(s,x)$. Differentiability and the chain rule are separate steps. We tested the lemma with the core library of Lean 4.29.0 and 4.33.1.
+
 ## Evidence limits
 
 A theorem name, source hit, numerical example, compiled parent, or clean axiom list cannot by itself
