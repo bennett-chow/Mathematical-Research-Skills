@@ -19,6 +19,8 @@ Write down exactly what each application needs. Check the type of every intermed
 
 When several local identities imply a global formula, [write out the sum](references/statement-audit.md#what-survives-when-we-add-the-equations). Check that the terms you cancel refer to the same quantity. State what remains before imposing any boundary condition.
 
+For a claimed maximum, prove the upper bound and exhibit an admissible point attaining it. An equality criterion may have no solution in the stated domain. Compare [two intervals of integers](references/statement-audit.md#does-the-equality-case-give-a-maximum).
+
 Use the project toolchain. Build the changed modules and affected dependents, run the required checks and inspect each final type and its transitive axioms. A proof over an unfinished lemma remains conditional. Do not introduce placeholders or assume the conclusion to close an obligation.
 
 Give the evidence for each requested theorem, including what remains open. Preserve the scope of the assignment. A request for a plan calls for the mathematical dependencies and risks only.

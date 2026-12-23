@@ -52,6 +52,45 @@ theorem conservedIff (a b u v w : Int)
 
 Lean proves the formula and the equivalence assuming the two balance equations. A model of individual crossings still has to supply those equations with the same count at the shared doorway. If two local lemmas use different counts there, prove that they agree before canceling them.
 
+## Does the equality case give a maximum?
+
+Fix a nonnegative integer $n$. Among the integers $k$ from $0$ to $n$, how far can $k$ be from the nearer endpoint? Write $d(k)=\min(k,n-k)$ for this distance. Its maximum is $\lfloor n/2\rfloor$, the greatest integer at most $n/2$.
+
+**Try the review.** A proof gives $2d(k)\le n$ with equality exactly when $2k=n$. Does that settle the maximum for every $n$? Compare $n=6$ and $n=7$.
+
+The two distances add to $n$. Twice the smaller is at most their sum, with equality exactly when the distances agree. This proves the inequality and the equality criterion. For $n=6$, the point $k=3$ gives equality. For $n=7$, the even integer $2d(k)$ cannot equal $7$, so $d(k)\le 3$. Both $d(3)$ and $d(4)$ equal $3$.
+
+To finish for every $n$, put $m=\lfloor n/2\rfloor$. Since $d(k)$ is an integer, the bound gives $d(k)\le m$. Now take $k=m$. The inequality $2m\le n$ gives $n-m\ge m$, so $d(m)=m$.
+
+In Lean, `n / 2` for `n : Nat` already denotes this integer quotient. Use `2 * nearEnd n k = n` to ask about equality before rounding. Save the following block as `Distance.lean` and run `lean Distance.lean`. It uses only Lean’s core library and was checked with Lean 4.29.0 and 4.33.1.
+
+```lean
+def nearEnd (n k : Nat) : Nat := min k (n - k)
+
+theorem doubleBound (n k : Nat) (hk : k ≤ n) :
+    2 * nearEnd n k ≤ n := by
+  unfold nearEnd
+  omega
+
+theorem doubleEq (n k : Nat) (hk : k ≤ n) :
+    2 * nearEnd n k = n ↔ 2 * k = n := by
+  unfold nearEnd
+  omega
+
+theorem greatestDistance (n : Nat) :
+    (∀ k : Nat, k ≤ n → nearEnd n k ≤ n / 2) ∧
+    (∃ k : Nat, k ≤ n ∧ nearEnd n k = n / 2) := by
+  constructor
+  · intro k hk
+    have h := doubleBound n k hk
+    omega
+  · refine ⟨n / 2, by omega, ?_⟩
+    unfold nearEnd
+    omega
+```
+
+The first half of `greatestDistance` uses `doubleBound`. The second half exhibits a maximizer for every $n$. The separate theorem `doubleEq` characterizes equality in the doubled bound. For odd $n$ that equality is impossible.
+
 ## What is the evidence?
 
 Try applying each lemma to the intended goal before building further results on it. Inspect its type, its proof and the transitive axioms separately. An unfinished supporting lemma leaves the application conditional.

@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [guide to proving related theorems](skills/prove-theorem-suite/references/statement-audit.md#does-the-equality-case-give-a-maximum) separates an upper bound, an equality criterion and the construction of a maximizer. Three Lean proofs treat the distance to the nearer endpoint of an integer interval.
 - A [proof review exercise](skills/mathematical-proof-review/references/rounded-difference.md) gives two pairs of numbers that round to the same hundredths. Their differences fall on opposite sides of the proposed lower bound. The exercise shows which later estimate still follows.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/lean-error-diagnosis.md#which-results-need-the-new-hypotheses) follows a corrected lemma through a later proof. Lowering a cutoff preserves equality without the new bounds. Raising it can reveal a difference.
 - The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#which-list-must-we-recover) shows how asking for just one coordinate weakens a length hypothesis. A library lemma gives one direction of the equivalence. Counting pairs gives the converse.
