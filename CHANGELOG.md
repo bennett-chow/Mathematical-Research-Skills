@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [exposition guide](skills/mathematical-exposition/references/reading-an-estimate.md#where-does-the-exponent-end) compares a displayed formula with the one a reader copies. Two tests for the heat equation catch different mistakes in the exponent.
 - The [geometry audit](skills/ricci-flow-lean-audit/references/research-lean-correspondence.md#which-contraction-did-lean-bound) compares the trace of a matrix square with the squared norm of a bilinear form. A Lean example shows how symmetry lets us transfer an upper bound and what fails when one entry changes sign.
 - The [Ricci flow research guide](skills/ricci-flow-research/references/mathematical-proof-review.md#which-function-inherits-the-maximum) uses distance on a circle to show how a decreasing weight and the sign of a multiplier determine which smooth functions inherit a local maximum.
 - The [guide to proving related theorems](skills/prove-theorem-suite/references/statement-audit.md#does-the-equality-case-give-a-maximum) separates an upper bound, an equality criterion and the construction of a maximizer. Three Lean proofs treat the distance to the nearer endpoint of an integer interval.

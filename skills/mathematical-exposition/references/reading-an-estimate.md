@@ -48,6 +48,26 @@ A reader who already knows the linearity of the Laplacian may need only one sent
 
 Choose the shorter explanation when the reader can reproduce the calculation. Keep the calculation nearby when the dependence on the unknown is the point at issue.
 
+## Where does the exponent end?
+
+A lesson asks for a solution of the heat equation $u_t=u_{xx}$ for real $x$ and $t>0$, with initial value $u(x,0)=\cos x$. The page displays the first formula below, but copying it gives the second. Which one solves the stated problem?
+
+$$
+u(x,t)=e^{-t}\cos x,\qquad v(x,t)=e^{-t\cos x}.
+$$
+
+Both formulas are valid TeX. Both give $e^{-t}$ at $x=0$. To see whether the cosine belongs in the exponent, take $x=\pi/2$ instead. The initial value must be zero, but $v(\pi/2,0)=e^0=1$.
+
+The first formula gives $u(x,0)=e^0\cos x=\cos x$. Differentiating once in $t$ and twice in $x$ gives
+
+$$
+u_t=-e^{-t}\cos x=u_{xx}.
+$$
+
+**Would checking the initial value alone suffice?** The function $w(x,t)=e^{-2t}\cos x$ has the same initial value as $u$. Yet $w_t=-2w$ and $w_{xx}=-w$, which differ at $x=0$ for every $t>0$.
+
+When two versions disagree, use the defining equation and the data to decide which to correct. Then read the display again and copy the formula from the revised page. In this example the closing brace in `e^{-t}\cos x` belongs immediately after `t`.
+
 ## Which step did Lean check?
 
 A fixed point of a map $f:X\to X$ is a point $a$ with $f(a)=a$. Here is a misleading description of a proof.

@@ -35,5 +35,6 @@ When asked to learn a writing preference from a discussion, [distill the reader'
 
 - Can the reader see the main idea and the decisive computation without opening another page? Place longer calculations beside their first use. In a linked text, give frequently used statements and their proofs stable destinations. Preserve existing links.
 - Read the proof from its own heading. Recall enough notation there for a reader arriving directly. If a figure moves, say which quantities change and which stay fixed.
+- If readers can copy a formula or read an alternative version, compare it with the displayed mathematics. Check the scope of fractions, exponents and sums. Try [a value that distinguishes two readings](references/reading-an-estimate.md#where-does-the-exponent-end).
 - Distinguish a missing explanation, a gap and a false assertion. Give credit for the argument and for any correction. Say exactly what a formal verification covers.
 - Read once more with a pencil. At the first unsupported inference, supply the smallest explanation that lets the reader continue.
