@@ -13,6 +13,8 @@ Distinguish the stated hypotheses, established results, provisional claims and n
 
 Read [how to check an argument](references/mathematical-proof-review.md) when assessing a proof or a proposed extension. Test the most doubtful assertion first. Try a stationary flat solution, a round shrinking sphere, a product, a rescaling or a limiting case as appropriate. Compute the example in the same conventions. If the proposed argument fails, identify exactly which implication fails and test the statement independently.
 
+When replacing a distance by a smooth function at a spatial maximum, compare the full expressions after applying the cutoff and multiplying by any other factors. Does the replacement touch the quantity being maximized from below? See [the two arcs of a circle](references/mathematical-proof-review.md#which-function-inherits-the-maximum).
+
 To test a claim of radial symmetry, compare two points at the same distance from the center. Do the equation and the data determine the same solution in both directions? See [an equation along rays](references/mathematical-proof-review.md#does-the-equation-force-radial-symmetry).
 
 When a proof identifies every possible limit, suppose a subsequence stays away from that limit. Can you still extract a convergent subsequence in the required topology? See [a sequence of flat tori](references/mathematical-proof-review.md#does-a-unique-subsequential-limit-imply-convergence).

@@ -57,6 +57,42 @@ the smallest clarification that makes the inference checkable.
 Check that no conclusion is used upstream of its proof and that a later application does not silently
 require a stronger variant.
 
+## Which function inherits the maximum?
+
+Suppose a real function $F$ has a local maximum at an interior point $p$. To apply the derivative test to a smooth function $G$ instead, it suffices to have $G\le F$ near $p$ and $G(p)=F(p)$. Indeed, for nearby $x$,
+
+$$
+G(x)\le F(x)\le F(p)=G(p).
+$$
+
+We call $G$ a lower support for $F$ at $p$. At a local minimum the inequalities reverse.
+
+**Try the distance function.** On a circle of circumference $2$, let $r$ be the distance from a fixed point. Use signed arclength $s$ measured from its antipode. The two arcs from the fixed point have lengths $1+s$ and $1-s$ for $|s|<1$. Thus
+
+$$
+r(s)=\min(1+s,1-s)=1-|s|.
+$$
+
+The distance has a maximum at $s=0$. Both arc lengths are at least $r(s)$ and agree with it at zero. These are smooth upper supports. Their derivatives are $1$ and $-1$, so neither inherits the maximum.
+
+**Now change the function being maximized.** Let $u$ be smooth near zero with $u(0)>0$. Can $F(s)=(2-r(s))u(s)$ have a local maximum at zero?
+
+Subtracting either arc length from $2$ reverses the inequality, giving $1\pm s\le 2-r(s)$. Since $u$ stays positive near zero, the smooth functions
+
+$$
+G_+(s)=(1+s)u(s),\qquad G_-(s)=(1-s)u(s)
+$$
+
+are lower supports for $F(s)=(1+|s|)u(s)$ at zero. If $F$ had a local maximum there, both derivatives would vanish. But
+
+$$
+G_+'(0)=u'(0)+u(0),\qquad G_-'(0)=u'(0)-u(0).
+$$
+
+Their difference is $2u(0)>0$. Thus a maximum at the antipode is impossible.
+
+For comparison, take $u\equiv -1$. Now $F(s)=-1-|s|$ has a strict local maximum at zero. Multiplication by $-1$ turned both lower supports into upper supports.
+
 ## Does the equation force radial symmetry?
 
 A function on the plane is radial about the origin if it has the same value at all points of each circle centered there. Let $u$ be a smooth real function on the plane with $u(0,0)=0$. For a unit vector $v$, write $w_v(r)=u(rv)$. Assume that on every ray
