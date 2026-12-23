@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- A [proof review exercise](skills/mathematical-proof-review/references/rounded-difference.md) gives two pairs of numbers that round to the same hundredths. Their differences fall on opposite sides of the proposed lower bound. The exercise shows which later estimate still follows.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/lean-error-diagnosis.md#which-results-need-the-new-hypotheses) follows a corrected lemma through a later proof. Lowering a cutoff preserves equality without the new bounds. Raising it can reveal a difference.
 - The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#which-list-must-we-recover) shows how asking for just one coordinate weakens a length hypothesis. A library lemma gives one direction of the equivalence. Counting pairs gives the converse.
 - The [exposition guide](skills/mathematical-exposition/references/learning-from-readers.md#what-is-under-review) separates a theorem about matrix products from an optional exercise on a proposed shortcut. The exercise shows why the shortcut fails for square matrices and why the theorem itself can fail for rectangular matrices.

@@ -19,6 +19,8 @@ Test a boundary value, a constant example or the simplest model to which the sta
 4. If a lemma bridges the two, state the part used. Identify the source and version and check the hypotheses here. Mark an unavailable passage as unverified.
 5. If a step fails, try to disprove the conclusion independently. See [a bound that depends on the point](references/uniform-bound.md).
 
+When a proof uses a rounded value as a bound, write the interval justified by the calculation. Which endpoint does the next inequality need? For a lower bound on a difference, subtract an upper bound for the second term from a lower bound for the first. Try [two differences with the same rounded inputs](references/rounded-difference.md).
+
 When the proof claims a supremum tends to zero, let the point or pair being tested depend on the index. Does the estimate still tend to zero? See [a Hölder seminorm on an interval](references/holder-seminorm.md).
 
 If the proof changes the measure in an average, identify the measure under which the error is small. Test the set where the error is largest. See [which weight goes in the denominator](references/changing-weights.md).
