@@ -13,6 +13,8 @@ Use the [comparison table](references/research-lean-correspondence.md). Place im
 
 For a stationarity claim, identify which curves the declaration allows. If the proof tests only a few velocities, what justifies passing to all admissible variations? See [the two axes and the diagonal](references/research-lean-correspondence.md#which-variations-did-the-proof-test).
 
+For a tensor estimate, expand both contractions in the same frame. If an index pair is reversed, does symmetry justify the change, or does the proof need a separate estimate? Check [the direction of the bound](references/research-lean-correspondence.md#which-contraction-did-lean-bound) on a matrix with unequal mixed entries.
+
 If later arguments need a particular map, check the equation identifying it in the conclusion. Use [checking public declarations](references/public-api-review.md) for related maps, compositions, natural hypotheses and naming questions. Record the first place where a difference matters.
 
 ## What was checked?
