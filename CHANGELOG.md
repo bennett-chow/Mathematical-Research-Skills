@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [formalization guide](skills/ricci-flow-blueprint/references/proof-status-and-dependencies.md#does-symmetry-put-a-minimizer-on-the-diagonal) shows how a proof plan can be circular even when both implications are correct. Two Lean lemmas show where uniqueness enters the argument for a symmetric function.
 - The [Lean audit guide](skills/audit-lean-theorem-suite/references/witnesses.md#can-any-function-meet-the-hypothesis) tests a proposed injectivity theorem on equal inputs. Three Lean proofs distinguish an impossible hypothesis, strict increase and a weaker condition that permits constant functions.
 - The [comparison guide](skills/ricci-flow-geometry/references/comparison-and-volume.md#does-a-line-force-a-product) now states the nonnegative Ricci curvature hypothesis in the Cheeger–Gromoll splitting theorem. A family of complete cylinders shows why even a small negative lower bound leaves room for a line without an isometric splitting.
 - The [guide to proving geometric results in Lean](skills/ricci-flow-lean-proving/references/theorem-statement-review.md#is-the-point-fixed-or-the-label) compares time derivatives at a fixed point and at a fixed label. A Lean lemma shows how to recover the function of time at the original point.

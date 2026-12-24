@@ -9,7 +9,7 @@ A theorem card records the mathematical statement, the proposed Lean declaration
 
 1. Locate the authoritative statement. Write the hypotheses and conclusion in full. State the convention for curvature, normalization, metric and time range wherever it first matters.
 2. Follow the [theorem card guide](references/theorem-card-schema.md) for an agreed statement. List the quantities that can depend on a point, scale or time. Specify which equations connect a witness to the initial data. Label a proposed type explicitly.
-3. List the lemmas the mathematical proof uses, the definitions needed to express it in Lean, and the modules that provide them. Check for circular reasoning independently of module imports. Work on the most doubtful implication early.
+3. List the lemmas the mathematical proof uses, the definitions needed to express it in Lean, and the modules that provide them. Check for circular reasoning independently of module imports. If two claims imply each other, [what proves either one in this application](references/proof-status-and-dependencies.md#does-symmetry-put-a-minimizer-on-the-diagonal)? Work on the most doubtful implication early.
 4. Compare the resulting Lean type with the source, including implicit arguments. If a library result has weaker conclusions, specify the remaining obligation. Change the target only for a stated mathematical reason and with the author's agreement.
 
 When the source specifies a function only on a time interval, try changing its values outside that interval. If the proposed statement changes truth value, check which extension it assumes. See [the derivative at the initial time](references/theorem-card-schema.md#the-derivative-at-the-initial-time).

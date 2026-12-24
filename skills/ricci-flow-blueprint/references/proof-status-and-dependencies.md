@@ -55,6 +55,45 @@ With Lean 4.29.0 and 4.33.1, all three axiom reports are empty. Compare the firs
 
 When only the general lemma is available, name the missing input beside the link. For example, “Lean checked that a map with a right inverse is onto. To apply this lemma we still need to construct a right inverse for our map.”
 
+## Does symmetry put a minimizer on the diagonal?
+
+Let $F\colon\mathbb R^2\to\mathbb R$ be symmetric, meaning $F(x,y)=F(y,x)$. A minimizer is a point $p$ with $F(p)\le F(q)$ for every point $q$. If $p=(x,y)$ is the **unique** minimizer, it lies on the diagonal, meaning $x=y$.
+
+Consider this proof plan. Show $x=y$ by proving that swapping the coordinates fixes $p$. Prove that the swap fixes $p$ by using $x=y$. Both implications are correct.
+
+$$
+(y,x)=(x,y)\quad\Longleftrightarrow\quad x=y.
+$$
+
+The forward implication follows by comparing second coordinates. The reverse follows by substitution. The equivalence holds even at $(0,1)$, where both sides are false. Using each implication to supply the hypothesis of the other would be circular.
+
+**Where does the proof start?** Write $s(x,y)=(y,x)$. Symmetry gives $F(s(p))=F(p)$, so $s(p)$ is also a minimizer. Uniqueness gives $s(p)=p$. Now the forward implication gives $x=y$.
+
+- For $F(x,y)=x^2+y^2$, both squares are nonnegative and their sum vanishes only at $(0,0)$. This supplies uniqueness.
+- For $F(x,y)=(x+y-1)^2$, the distinct points $(0,1)$ and $(1,0)$ both attain the minimum zero. The midpoint $(1/2,1/2)$ also minimizes $F$. This example refutes the claim that **every** minimizer lies on the diagonal.
+
+**What does Lean check?** Let `X` be the type of each coordinate and `P` a property of pairs. In the application, `P q` means that `q` minimizes $F$.
+
+```lean
+theorem swapFixedIff {X : Type} (p : X × X) :
+    p.swap = p ↔ p.1 = p.2 := by
+  constructor
+  · intro fixed
+    exact congrArg Prod.snd fixed
+  · intro equal
+    exact Prod.ext equal.symm equal
+
+theorem uniqueOnDiagonal {X : Type} (P : X × X → Prop) (p : X × X)
+    (hp : P p) (swap : ∀ q, P q → P q.swap)
+    (unique : ∀ q, P q → q = p) : p.1 = p.2 := by
+  have fixed : p.swap = p := unique p.swap (swap p hp)
+  exact (swapFixedIff p).mp fixed
+```
+
+In `swapFixedIff`, `congrArg Prod.snd` compares second coordinates and `Prod.ext` combines the two coordinate equalities. In `uniqueOnDiagonal`, `swap p hp` supplies the property at the swapped pair. Applying `unique` gives `p.swap = p`. The final `.mp` uses just the forward implication.
+
+We checked both lemmas with Lean 4.29.0 and 4.33.1 using only the core library. The caller must show that the chosen point has the property, that swapping preserves the property and that only the chosen point has it. The calculations for the two functions above are ordinary mathematical proofs.
+
 ## How does a change affect later results?
 
 Separate the following three questions.
