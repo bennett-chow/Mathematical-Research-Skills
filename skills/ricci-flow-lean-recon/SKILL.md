@@ -9,7 +9,7 @@ Identify the project revision, local changes, Lean toolchain, pinned dependencie
 
 Write the type you need in ordinary mathematics. Include the domain, assumptions, regularity, map laws and returned witnesses. Search by mathematical operation, type and related names. Use [the search guide](references/lean-api-search.md) for precise probes.
 
-Check promising candidates in the selected environment. A temporary file with the intended imports and `#check` can reveal missing arguments. Inspect definitions and typeclasses when notation hides a convention. Try a small example that applies the declaration to the desired goal. Check its axioms if the result will be used as a proved dependency.
+Check promising candidates in the selected environment. Use `#check` in a temporary file with the intended imports. A text search can miss a [lemma generated from a structure attribute](references/lean-api-search.md#does-the-first-entry-determine-the-pair). Inspect definitions and typeclasses when notation hides a convention. Try a small example that applies the declaration to the desired goal. Check its axioms if the result will be used as a proved dependency.
 
 If a lemma asks for more than the application supplies, check whether it also proves more than you need. Search for the [part of the conclusion you use](references/lean-api-search.md#which-list-must-we-recover) before adding a hypothesis. For an equivalence, say which direction the library lemma proves.
 

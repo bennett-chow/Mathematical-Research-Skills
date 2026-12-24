@@ -81,6 +81,39 @@ With times `[0, 1]` and radii `[5, 4, 3]`, the last radius is unused. With just 
 
 We checked this block with Lean 4.29.0 and 4.33.1 using the core library. Both versions report only propositional extensionality (`propext`) for `recoverTimes`.
 
+## Does the first entry determine the pair?
+
+Let $n$ be the number of seats in a row. In each of the following Lean types, the first entry of a pair `⟨n, b⟩` is the number of seats. What does the second entry record?
+
+- In `{n : Nat // 0 < n}`, `b` is a proof that $0<n$. Two such pairs with the same $n$ are equal because Lean treats any two proofs of the same proposition as equal.
+- In `Sigma Fin`, `b` is a seat index of type `Fin n`, a natural number less than $n$. A row with two seats allows the distinct indices $0$ and $1$.
+
+An **extensionality lemma** tells us which equalities of parts suffice for equality of the whole object. In a fresh Lean file, compare the types of `Subtype.ext` and `Sigma.ext` and try applying them.
+
+```lean
+#check @Subtype.ext
+#check @Sigma.ext
+
+theorem sameSize (a b : {n : Nat // 0 < n}) (h : a.val = b.val) : a = b :=
+  Subtype.ext h
+
+theorem sameMarkedIndex {n : Nat} (i j : Fin n) (h : i.val = j.val) :
+    (⟨n, i⟩ : Sigma Fin) = ⟨n, j⟩ :=
+  Sigma.ext rfl (heq_of_eq (Fin.ext h))
+
+theorem marksDiffer : (⟨2, 0⟩ : Sigma Fin) ≠ ⟨2, 1⟩ := by
+  intro h
+  exact Nat.zero_ne_one (congrArg (fun p : Sigma Fin => p.2.val) h)
+```
+
+Prefixing a name with `@` in `#check` exposes the implicit parameters. `Subtype.ext` asks only for equality of the values. For pairs `a b : Sigma Fin`, `Sigma.ext` asks for `a.1 = b.1` and `a.2 ≍ b.2`. Here `≍` denotes **heterogeneous equality**. It lets us compare the indices even before Lean knows whether their types `Fin a.1` and `Fin b.1` agree.
+
+In `sameMarkedIndex`, both sizes are already $n$, so `rfl` proves their equality. The lemma `Fin.ext` turns equality of the index values into `i = j`. Then `heq_of_eq` supplies the heterogeneous equality. In `marksDiffer`, `congrArg` reads the seat index on both sides of the proposed equality. This would give $0=1$.
+
+**Why can a search for the theorem name fail?** In Lean 4.33.1, [`Init.Core`](https://github.com/leanprover/lean4/blob/v4.33.1/src/Init/Core.lean#L1364) proves `ext` inside the `Subtype` namespace. In [`Init.Ext`](https://github.com/leanprover/lean4/blob/v4.33.1/src/Init/Ext.lean#L82), applying the `ext` attribute to `Sigma` generates `Sigma.ext`. Search for the structure and its attributes as well as the full theorem name.
+
+We checked the block with the core library of Lean 4.29.0 and 4.33.1. Both report no axioms for `sameSize` and `sameMarkedIndex` and only propositional extensionality (`propext`) for `marksDiffer`.
+
 ## Type-shape checks
 
 Compare:

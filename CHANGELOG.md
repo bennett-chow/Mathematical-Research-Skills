@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#does-the-first-entry-determine-the-pair) distinguishes proving that a row has seats from choosing a seat. The example shows where to find a generated equality lemma and how to check which fields it needs.
 - The [proof review guide](skills/mathematical-proof-review/references/changing-weights.md#what-if-a-weight-is-zero) tests a change of weights on a single outcome and derives the best constant when some weights vanish. The download links now identify the first-edition writing kit and individual skills.
 - The [formalization guide](skills/ricci-flow-blueprint/references/proof-status-and-dependencies.md#does-symmetry-put-a-minimizer-on-the-diagonal) shows how a proof plan can be circular even when both implications are correct. Two Lean lemmas show where uniqueness enters the argument for a symmetric function.
 - The [Lean audit guide](skills/audit-lean-theorem-suite/references/witnesses.md#can-any-function-meet-the-hypothesis) tests a proposed injectivity theorem on equal inputs. Three Lean proofs distinguish an impossible hypothesis, strict increase and a weaker condition that permits constant functions.
