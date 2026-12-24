@@ -44,4 +44,34 @@ Thus $(E_{q_n}(|f_n|))^2\le 2/n^2$.
 
 For $r_n$ the term at $A$ alone is $(1/n)^2/(1/n^4)=n^2$. Multiplying by the mean square $1/n^2$ leaves an upper bound of at least one. This alone leaves the question open. The counterexample comes from the exact average $E_{r_n}(|f_n|)=1$ in the table.
 
-When reviewing a change of weights, check whether the product on the right tends to zero. A uniform bound on $\sum_x s_n(x)^2/p_n(x)$ suffices when the mean square tends to zero. To check the direction of the ratio, take $f(x)=q(x)/p(x)$. Then $E_q(|f|)$ and $E_p(f^2)$ both equal $\sum_x q(x)^2/p(x)$, so equality holds in the estimate.
+When reviewing a change of weights, check whether the product on the right tends to zero. For positive $p_n(x)$, a uniform bound on $\sum_x s_n(x)^2/p_n(x)$ suffices when the mean square tends to zero.
+
+## What if a weight is zero?
+
+Let $p$ and $q$ be probability distributions on the same finite set $X$. Write $E_p f=\sum_{x\in X}p(x)f(x)$ for the average under $p$. The **support** of $p$ is the set $S$ of outcomes $x$ with $p(x)>0$. For which $q$ is there a finite constant $C$ such that
+
+$$
+(E_q(|f|))^2\le C E_p(f^2)
+$$
+
+for **every** real function $f$ on $X$?
+
+The estimate holds exactly when $q$ gives no mass outside $S$. In that case the smallest possible constant is
+
+$$
+C_{\min}=\sum_{x\in S}\frac{q(x)^2}{p(x)}.
+$$
+
+**Test one outcome.** If $p(a)=0$, take $f(a)=1$ and $f(x)=0$ elsewhere. The estimate would give $q(a)^2\le C\cdot 0$. Thus $q(a)=0$ is necessary. When both weights vanish, omit the term before dividing by $p(a)$.
+
+**Check the constant.** Suppose $q$ vanishes outside $S$. The [Cauchy–Schwarz calculation](#what-would-justify-the-inference) applies on $S$ and gives the estimate with $C_{\min}$. To check both the direction of the ratio and the sharpness of the bound, take $f(x)=q(x)/p(x)$ on $S$ and zero elsewhere. Then
+
+$$
+E_q(|f|)=E_p(f^2)=C_{\min}.
+$$
+
+Since $q$ has total mass one, $C_{\min}>0$. Substitution gives $C_{\min}^2\le C C_{\min}$, hence $C\ge C_{\min}$.
+
+**Try three outcomes.** Take $p=(1/2,1/2,0)$ and $q=(1,0,0)$. The best constant is $1^2/(1/2)=2$. Move a mass $\varepsilon$ from the first outcome to the third, with $0<\varepsilon<1$. For the new weights $(1-\varepsilon,0,\varepsilon)$, the function with values $(0,0,1)$ gives $\varepsilon^2$ on the left and zero on the right. No finite constant works, however small $\varepsilon$ is.
+
+**What if we only need convergence for a given sequence?** With $\varepsilon=1/n$ for $n\ge 2$, the new average of $(0,0,1)$ tends to zero. For $(0,0,n)$ it stays equal to one. Both mean squares under $p$ are zero. Estimate the contribution from outside the support separately before applying Cauchy–Schwarz on $S$.

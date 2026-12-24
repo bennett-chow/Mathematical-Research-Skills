@@ -4,7 +4,7 @@ Where would a graduate student working alone put down the pencil and ask, *“Wh
 
 A skill here is a short set of instructions for a mathematical task, with examples or checklists where they help. We developed this collection while writing about differential geometry and formalizing proofs in Lean. You can read it as a handbook or use individual folders with an AI assistant.
 
-[Read the guide](USAGE.md) · [Download all current skills](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) · [Get the writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) · [Individual downloads](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.0.0)
+[Read the guide](USAGE.md) · [Download all current skills](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) · [Writing kit (v1.0.0)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) · [Individual skills (v1.0.0)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.0.0)
 
 **Writing for The Geometry, Analysis, and Topology Stacks Project (GAT Stacks)?** Start with the [collaborator’s guide](WRITING.md) and [a proof before and after revision](skills/mathematical-exposition/references/maximum-principle.md). All you need is a passage to work on.
 

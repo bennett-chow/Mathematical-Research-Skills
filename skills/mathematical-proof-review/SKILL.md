@@ -23,7 +23,7 @@ When a proof uses a rounded value as a bound, write the interval justified by th
 
 When the proof claims a supremum tends to zero, let the point or pair being tested depend on the index. Does the estimate still tend to zero? See [a Hölder seminorm on an interval](references/holder-seminorm.md).
 
-If the proof changes the measure in an average, identify the measure under which the error is small. Test the set where the error is largest. See [which weight goes in the denominator](references/changing-weights.md).
+If a proof changes the measure in an average, identify the measure under which the error is small. Test the set where the error is largest. Check [which weight goes in the denominator](references/changing-weights.md) and [what happens where it vanishes](references/changing-weights.md#what-if-a-weight-is-zero).
 
 ## Report the first consequential issue
 
