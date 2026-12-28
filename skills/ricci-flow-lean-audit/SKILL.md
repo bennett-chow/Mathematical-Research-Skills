@@ -15,6 +15,8 @@ For a stationarity claim, identify which curves the declaration allows. If the p
 
 For a tensor estimate, expand both contractions in the same frame. If an index pair is reversed, does symmetry justify the change, or does the proof need a separate estimate? Check [the direction of the bound](references/research-lean-correspondence.md#which-contraction-did-lean-bound) on a matrix with unequal mixed entries.
 
+When a proof shrinks a ball, check which estimates persist by inclusion. For a lower bound on mass, look for [the comparison between the two radii](references/public-api-review.md#does-a-lower-bound-proportional-to-the-radius-persist) and check whether Lean proves it or takes it as a hypothesis.
+
 If later arguments need a particular map, check the equation identifying it in the conclusion. Use [checking public declarations](references/public-api-review.md) for related maps, compositions, natural hypotheses and naming questions. Record the first place where a difference matters.
 
 ## What was checked?

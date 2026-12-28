@@ -20,6 +20,43 @@ For example, an upper bound on a function throughout a ball persists on a smalle
 
 Look for a conclusion valid at every sufficiently small radius, or a lemma that gives the required estimate after shrinking. Record any change in the constant before using the two estimates together.
 
+### Does a lower bound proportional to the radius persist?
+
+For $r>0$ let $V(r)=\int_{-r}^r w(x)\,dx$ be the mass of the ball $(-r,r)$ for a continuous nonnegative density $w$ on the real line. If $V(1)\ge 4$, must $V(r)\ge 4r$ for $0<r<1$?
+
+- For $w(x)=2$ we have $V(r)=4r$ at every radius.
+- For $w(x)=1+3x^2$ we have $V(r)=[x+x^3]_{-r}^r=2r+2r^3$. Again $V(1)=4$, but $V(1/2)=1+1/4=5/4<2$.
+
+**Which estimate would suffice?** For $0<r<R$, inclusion gives $V(r)\le V(R)$. Suppose $V(R)\ge KR$ for a constant $K$. To obtain $V(r)\ge Kr$, it suffices to know that $V(R)/R\le V(r)/r$. Multiplying by $rR>0$ gives the last inequality in
+
+$$
+(Kr)R=(KR)r\le V(R)r\le V(r)R.
+$$
+
+Divide by $R>0$ to get $Kr\le V(r)$. For the second density, the needed comparison fails because $V(r)/r=2+2r^2$ increases with $r$.
+
+**What did Lean check?** Save this block as `Radius.lean` and run `lean Radius.lean`. It uses only Lean’s core library and was checked with Lean 4.29.0 and 4.33.1.
+
+```lean
+theorem transferBound (V : Rat → Rat) (r R K : Rat)
+    (hr : 0 ≤ r) (hR : 0 < R)
+    (large : K * R ≤ V R) (compare : V R * r ≤ V r * R) :
+    K * r ≤ V r := by
+  apply Rat.le_of_mul_le_mul_right _ hR
+  calc
+    K * r * R = K * R * r := by
+      rw [Rat.mul_assoc, Rat.mul_comm r R, ← Rat.mul_assoc]
+    _ ≤ V R * r := Rat.mul_le_mul_of_nonneg_right large hr
+    _ ≤ V r * R := compare
+
+def mass (r : Rat) := 2 * r + 2 * r * r * r
+
+theorem massAtTwoRadii : 4 * 1 ≤ mass 1 ∧ mass (1 / 2) < 4 * (1 / 2) := by
+  decide +kernel
+```
+
+For rational inputs, `transferBound` assumes the lower bound `large` and the comparison `compare`. The only restrictions on the radii needed for the algebra are $r\ge 0$ and $R>0$. The theorem `massAtTwoRadii` checks the two values against the proposed bound using the polynomial formula. The integral was evaluated on paper. In a geometric application, find the proof of `compare` for the actual measure and normalization before using the bound at the smaller radius.
+
 ## Check maps together
 
 List the inclusions, projections, restrictions, identifications and inverses that appear in the proof. Write the two composites in each required commutative diagram. Verify the equality, including on boundaries and in degenerate dimensions. Check the direction of each inverse law.
