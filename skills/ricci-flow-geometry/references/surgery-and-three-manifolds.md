@@ -3,9 +3,7 @@
 ## Which category are we working in?
 
 At every step record whether objects and maps are topological, piecewise-linear, smooth, or Riemannian.
-A homeomorphism is not a diffeomorphism, an isotopy is not merely a homotopy, and a same-carrier
-smoothability theorem is stronger than existence of an unrelated smooth manifold. Name every bridge,
-including Moise-type smoothing and forgetting smooth structure.
+For a diffeomorphism, check smoothness of the map and its inverse. For an isotopy of embeddings, check that each intermediate map is an embedding. When smoothing a topological manifold, specify how the smooth manifold is identified with the given one. State where you use a smoothing theorem such as Moise’s or forget the smooth structure.
 
 Keep dimension, boundary, compactness, connectedness, orientability, and nonemptiness separate. Track
 locally flat, bicollared, two-sided, embedded, and separating hypotheses for spheres and surfaces.
@@ -17,8 +15,22 @@ avoid arbitrary basepoint choices, but the classical based theorem needs explici
 transport. For covering spaces, distinguish deck transformations, quotient equivalence, universal-cover
 existence, proper discontinuity, freeness, and orientation behavior.
 
-Do not derive finiteness of a deck group solely from compactness of the quotient without the appropriate
-properness/covering input. Treat potential orientation-reversing quotient actions explicitly.
+Check separately whether the action preserves orientation.
+
+### Does a compact quotient force a finite deck group?
+
+Let $p:X\to B$ be a covering map with $X$ nonempty and connected. A **deck transformation** is a homeomorphism $h:X\to X$ with $p\circ h=p$. These maps form a group under composition. Even when $B$ is compact, the deck group can be infinite. If one fiber $p^{-1}(b)$ has $m\ge 1$ points, the group has at most $m$ elements.
+
+**Why one fiber suffices.** Fix $x\in p^{-1}(b)$. Every deck transformation sends $x$ into that same fiber since $p(h(x))=p(x)=b$. Two deck transformations are lifts of the same map $p$. If they agree at $x$, connectedness of $X$ gives equality everywhere by [uniqueness of lifts](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf#page=71) (Allen Hatcher, *Algebraic Topology*, Proposition 1.34). Thus $h\mapsto h(x)$ is injective. Connectedness matters. A discrete space of three points covering a single point has all $3!=6$ permutations as deck transformations.
+
+**Which map is proper?** A covering map is **proper** if inverse images of compact sets are compact. Each fiber of a proper covering map is compact as the inverse image of a singleton. It is also discrete since each sheet over an evenly covered neighborhood isolates a single point of the fiber. The singletons cover the fiber, so compactness makes it finite.
+
+**Two coverings of the same compact three-manifold.** Take $B=S^2\times S^1$, with $S^1$ the unit circle in the complex plane.
+
+- For $p:S^2\times\mathbb R\to B$ given by $p(x,t)=(x,e^{2\pi i t})$, each integer translation $T_n(x,t)=(x,t+n)$ is a deck transformation. For any deck transformation $h$, the image of $(x,0)$ is $(x,n)$ for some integer $n$. Thus $h$ agrees with $T_n$ at one point and hence everywhere. The action is properly discontinuous. Given a compact set $K$, choose $A>0$ with $K\subset S^2\times[-A,A]$. Then $T_n(K)$ can meet $K$ only for $|n|\le 2A$. Yet $p$ is not proper since its fibers are infinite.
+- For $q:B\to B$ given by $q(x,z)=(x,z^2)$, the fiber over $(x,1)$ consists of $(x,1)$ and $(x,-1)$. The identity and $(x,z)\mapsto(x,-z)$ are deck transformations, so the bound of two is attained. Here $q$ is proper because its domain is compact and its target is Hausdorff.
+
+In both cases the covering property follows by taking a short open arc in the circle. Its inverse image in the second factor consists of disjoint intervals or arcs, each mapped homeomorphically onto the chosen arc. In each example the deck transformations act transitively on every fiber, so the fibers are the orbits. Since covering maps are open, the quotient is homeomorphic to $B$.
 
 ## Cutting, capping, and reconstruction
 

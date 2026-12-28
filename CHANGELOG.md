@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [three-manifold guide](skills/ricci-flow-geometry/references/surgery-and-three-manifolds.md#does-a-compact-quotient-force-a-finite-deck-group) distinguishes a properly discontinuous action from a proper covering map. Two coverings of the same compact base have different deck groups, one infinite and one of order two.
 - The [geometry audit](skills/ricci-flow-lean-audit/references/public-api-review.md#does-a-lower-bound-proportional-to-the-radius-persist) compares two densities with the same mass on the unit ball. A Lean example shows which additional inequality lets a lower bound pass to a smaller ball.
 - The [maximum principle example](skills/mathematical-exposition/references/maximum-principle.md#which-maximum-is-nonincreasing) shows why a bound by the initial value alone does not prove monotonicity. Applying the bound from any starting time proves that the spatial maximum multiplied by the integrating factor is nonincreasing.
 - The [guide to proving related theorems](skills/prove-theorem-suite/references/statement-audit.md#when-do-two-formulas-define-one-function) separates existence and uniqueness for a function given by two formulas. Two Lean lemmas show why we check the overlap for existence and the union for uniqueness. The absolute value function illustrates why differentiability needs a separate proof.
