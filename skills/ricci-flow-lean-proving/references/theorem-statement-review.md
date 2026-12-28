@@ -115,6 +115,46 @@ The step `funext s` reduces equality of functions to equality at an arbitrary ti
 
 For the translation, `h` is the identity $(x-s)+s=x$. Given this hypothesis, the lemma identifies $s\mapsto v(s,x-s)$ with $s\mapsto u(s,x)$. Differentiability and the chain rule are separate steps. We tested the lemma with the core library of Lean 4.29.0 and 4.33.1.
 
+## Does the upper bound hold at the final time?
+
+At a fixed spatial point, let $u(t)$ be a real quantity defined for $t\in[0,T]$, with $T>0$. Suppose $u(t)\le K$ for a constant $K$ and all $0\le t<T$. To conclude $u(T)\le K$, it suffices that $u$ be **lower semicontinuous from the left** at $T$. This means that for each $b<u(T)$ there is an $a<T$ such that $u(t)>b$ whenever $0\le t<T$ and $a<t$.
+
+**Proof.** If $K<u(T)$, take $b=K$. Since $0<T$ and $a<T$, we can choose a time
+
+$$
+t=\frac{\max(0,a)+T}{2},\qquad \max(0,a)<t<T.
+$$
+
+Then $u(t)>K$ by lower semicontinuity and $u(t)\le K$ by the earlier bound.
+
+**Check the direction and the endpoint.**
+
+- Upper semicontinuity from the left says that for every $b>u(T)$ the earlier values sufficiently near $T$ are below $b$. Take $u(t)=0$ for $t<1$ and $u(1)=1$. This condition holds, yet the upper bound $0$ fails at $1$.
+- A strict inequality can become equality even for a continuous function. On $[0,1]$ take $u(t)=t$. Then $u(t)<1$ before time $1$ and $u(1)=1$.
+- If $T=0$, there is no earlier time to test. For $u(0)=1$ and $K=0$, the bound holds on the empty interval $[0,0)$ but fails at $0$.
+
+**In Lean, find the earlier time.** Save this block as `Endpoint.lean` and run `lean Endpoint.lean`. It uses only Lean’s core library and was checked with Lean 4.29.0 and 4.33.1.
+
+```lean
+theorem boundAtEnd (u : Rat → Rat) (T K : Rat) (pos : 0 < T)
+    (before : ∀ t, 0 ≤ t → t < T → u t ≤ K)
+    (lower : ∀ b, b < u T → ∃ a, a < T ∧
+      ∀ t, 0 ≤ t → a < t → t < T → b < u t) :
+    u T ≤ K := by
+  apply Classical.byContradiction
+  intro bad
+  obtain ⟨a, ha, near⟩ := lower K (by grind)
+  let t := (max 0 a + T) / 2
+  obtain ⟨h0, hat, ht⟩ : 0 ≤ t ∧ a < t ∧ t < T := by
+    unfold t
+    grind
+  have small := before t h0 ht
+  have big := near t h0 hat ht
+  grind
+```
+
+The hypothesis `lower` supplies `a` and the estimate `near`. The proof uses `pos` and `ha` to place the midpoint in the required interval, then applies `before` and `near` at that same time. Lean checks the implication for rational times and values. For Ricci flow, look for the real version and a proof of lower semicontinuity for the quantity being bounded.
+
 ## Evidence limits
 
 A theorem name, source hit, numerical example, compiled parent, or clean axiom list cannot by itself
