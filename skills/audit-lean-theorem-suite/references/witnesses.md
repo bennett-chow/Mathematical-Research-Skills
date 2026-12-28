@@ -34,6 +34,38 @@ example {X : Type} (P Q : X → Prop) (h : ∃ x, P x)
 
 The line `step x hx` gives the proof of `Q x` at the very point where `hx` proves `P x`. Lean takes `step` as a hypothesis. In a review, find the argument that supplies `step` or another reason the two conditions hold together. If the application only needs two separate zeros, the first statement suffices.
 
+## Must the witness be positive?
+
+Given a natural number $k$, we want a positive integer $n$ with $2n=k$. In Lean, `Nat` includes zero. Compare the two conclusions.
+
+| Lean | What must the proof supply? |
+| --- | --- |
+| `∃ n : Nat, 0 < n → 2 * n = k` | A number $n$ and a proof that if $n>0$, then $2n=k$. |
+| `∃ n : Nat, 0 < n ∧ 2 * n = k` | A number $n$, a proof that $n>0$ and a proof that $2n=k$. |
+
+**Try a value outside the intended domain.** In the first row choose $n=0$. The premise $0<0$ is false, so the implication holds for every $k$. The second row fails for $k=1$ since $n>0$ gives $2n\ge 2$. Testing only $k=6$ would miss the error since $n=3$ works in both rows.
+
+Save this block as `Positive.lean` and run `lean Positive.lean`. It uses only Lean’s core library and was checked with Lean 4.29.0 and 4.33.1.
+
+```lean
+theorem conditionalDouble (k : Nat) :
+    ∃ n : Nat, 0 < n → 2 * n = k :=
+  ⟨0, fun h => (Nat.lt_irrefl 0 h).elim⟩
+
+theorem noPositiveHalfOfOne :
+    ¬ (∃ n : Nat, 0 < n ∧ 2 * n = 1) := by
+  rintro ⟨n, hn, eq⟩
+  omega
+
+theorem positiveHalfOfSix :
+    ∃ n : Nat, 0 < n ∧ 2 * n = 6 :=
+  ⟨3, by decide, rfl⟩
+```
+
+Add `#print axioms conditionalDouble` below the proof. Lean reports no axioms. In `fun h => ...`, the proof assumes $0<0$ temporarily to prove the implication. The term `Nat.lt_irrefl 0 h` yields a contradiction, from which `.elim` gives the equation. No proof of $0<0$ is supplied.
+
+**When is the arrow appropriate?** To prove `∀ n : Nat, 0 < n → 2 ≤ 2 * n`, we may assume the given $n$ is positive. Then $n\ge 1$, so $2n\ge 2$. When we choose a positive witness ourselves, we must prove its positivity.
+
 ## Does the proof still cover the revised statement?
 
 Suppose the first version of a theorem says that a map $f\colon X\to X$ with a left inverse is injective. A left inverse is a map $g\colon X\to X$ with $g(f(x))=x$ for every $x$. If $f(a)=f(b)$, applying $g$ gives
