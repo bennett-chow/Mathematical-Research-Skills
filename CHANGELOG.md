@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [maximum principle example](skills/mathematical-exposition/references/maximum-principle.md#which-maximum-is-nonincreasing) shows why a bound by the initial value alone does not prove monotonicity. Applying the bound from any starting time proves that the spatial maximum multiplied by the integrating factor is nonincreasing.
 - The [guide to proving related theorems](skills/prove-theorem-suite/references/statement-audit.md#when-do-two-formulas-define-one-function) separates existence and uniqueness for a function given by two formulas. Two Lean lemmas show why we check the overlap for existence and the union for uniqueness. The absolute value function illustrates why differentiability needs a separate proof.
 - The [LaTeX checklist](skills/ricci-flow-research/references/latex-integration.md#is-the-bracket-part-of-a-line-break) uses the heat equation to separate a typesetting error from a sign error. The fragment checker now recognizes row breaks with optional spacing and escaped dollar signs.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/proof-state-methods.md#why-did-the-coordinate-proof-stop-working) shows why a coordinate proof can fail when an equality lemma is missing or when the points acquire labels. Only the second change requires more mathematical information.

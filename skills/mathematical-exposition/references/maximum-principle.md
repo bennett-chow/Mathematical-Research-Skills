@@ -22,11 +22,11 @@ $$
 u(x,t)\leq e^{ct} A \qquad (x\in M,\ 0\leq t\leq T).
 $$
 
-The spatially constant solution $u(x,t)=A e^{ct}$ gives equality. It suggests dividing by $e^{ct}$ to remove the term $cu$.
+[Proof of the upper bound](#proof-of-the-upper-bound) · [Which maximum is nonincreasing?](#which-maximum-is-nonincreasing)
 
 ### Proof of the upper bound
 
-Put $v(x,t)=e^{-ct}u(x,t)$. When we differentiate in time we hold $x$ fixed. The factor $e^{-ct}$ has no spatial derivatives, so
+Let $A$ be the initial maximum of $u$. The spatially constant solution $A e^{ct}$ gives equality in the [upper bound](#a-revision-for-the-reader). This suggests dividing $u$ by $e^{ct}$. Put $v(x,t)=e^{-ct}u(x,t)$. Hold $x$ fixed when differentiating in time. Since $\partial_t u\leq\Delta u+cu$ and $e^{-ct}$ is constant in space,
 
 $$
 \partial_t v=e^{-ct}(\partial_t u-cu)
@@ -51,6 +51,20 @@ e^{-ct}u(x,t)-\varepsilon t=w(x,t)\leq\max_{y\in M}w(y,0)=A.
 $$
 
 Let $\varepsilon$ decrease to zero and multiply by $e^{ct}>0$ to obtain the claimed bound.
+
+## Which maximum is nonincreasing?
+
+Under the [hypotheses of the upper bound](#a-revision-for-the-reader), write $B(t)=\max_{x\in M}u(x,t)$ for the spatial maximum. The quantity $e^{-ct}B(t)$ is nonincreasing. The maximum $B(t)$ itself can increase. For $c=-1$ take $u(x,t)=-e^{-t}$. Then $\Delta u=0$ and $\partial_t u=e^{-t}=-u$. Here $B(t)=-e^{-t}$ increases while $e^t B(t)=-1$ stays constant.
+
+**Why compare two arbitrary times?** A bound by the initial value alone allows a function to decrease and then increase. For example, $b(t)=(t-1)^2$ on $[0,2]$ satisfies $b(t)\le b(0)=1$, yet $b(1)=0$ and $b(2)=1$.
+
+Fix $0\le s<t\le T$. Set $q(x,\tau)=u(x,s+\tau)$ for $0\le\tau\le t-s$. At time $\tau$ the derivatives of $q$ are those of $u$ at time $s+\tau$, so $\partial_\tau q\le\Delta q+cq$. The initial maximum of $q$ is $B(s)$. Apply the [upper bound](#proof-of-the-upper-bound) at time $t-s$ and take the spatial maximum of $q(x,t-s)=u(x,t)$. We obtain
+
+$$
+B(t)\le e^{c(t-s)}B(s),\qquad e^{-ct}B(t)\le e^{-cs}B(s).
+$$
+
+The second inequality follows by multiplying the first by $e^{-ct}>0$. We never had to differentiate $B$.
 
 ## Why hold the point fixed?
 
@@ -86,4 +100,4 @@ Where could the proof fail in the presence of a spatial boundary? On $[0,1]$ wit
 
 ## What the revision supplied
 
-The key choice is a single maximum of $w$ in space and time. It avoids differentiating a moving maximum. The term $-\varepsilon t$ gives the strict sign needed for a contradiction. The final line returns to the quantity we set out to bound.
+The key choice is a single maximum of $w$ in space and time. It avoids differentiating a moving maximum. The term $-\varepsilon t$ gives the strict sign needed for a contradiction. Applying the bound again from time $s$ tells us exactly which maximum is nonincreasing.
