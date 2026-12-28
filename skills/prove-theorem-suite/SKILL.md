@@ -17,6 +17,8 @@ List the main results by their usual mathematical names. Give the hypotheses, qu
 
 Write down exactly what each application needs. Check the type of every intermediate lemma before building the next step on it. When a construction supplies a specific map, expose the equation a later reader needs to identify it. Keep proof-specific rearrangements local.
 
+For a function defined by cases, check [where the formulas agree and which points they cover](references/statement-audit.md#when-do-two-formulas-define-one-function). Separate existence and uniqueness from any claim of smoothness.
+
 When several local identities imply a global formula, [write out the sum](references/statement-audit.md#what-survives-when-we-add-the-equations). Check that the terms you cancel refer to the same quantity. State what remains before imposing any boundary condition.
 
 For a claimed maximum, prove the upper bound and exhibit an admissible point attaining it. An equality criterion may have no solution in the stated domain. Compare [two intervals of integers](references/statement-audit.md#does-the-equality-case-give-a-maximum).

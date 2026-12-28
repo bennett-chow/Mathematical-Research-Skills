@@ -91,6 +91,52 @@ theorem greatestDistance (n : Nat) :
 
 The first half of `greatestDistance` uses `doubleBound`. The second half exhibits a maximizer for every $n$. The separate theorem `doubleEq` characterizes equality in the doubled bound. For odd $n$ that equality is impossible.
 
+## When do two formulas define one function?
+
+Let $U,V$ be subsets of a set $X$ and let $f,g:X\to Y$ be functions. We want a single function $h:X\to Y$ equal to $f$ on $U$ and to $g$ on $V$. Does defining $h$ by cases settle the question?
+
+**Existence.** Such a function exists exactly when $f=g$ on $U\cap V$. Indeed, on the overlap we need $f(x)=h(x)=g(x)$. Conversely, put $h(x)=f(x)$ for $x\in U$ and $h(x)=g(x)$ elsewhere. If $x\in V$ also belongs to $U$, the first case gives $h(x)=f(x)$ and agreement on the overlap gives $f(x)=g(x)$.
+
+**Uniqueness.** If $U\cup V=X$, at most one function satisfies both requirements. At any point, two solutions agree because both equal $f$ there or both equal $g$ there.
+
+**Try changing one condition.** On the real line prescribe $-x$ for $x\le 0$ and $x$ for $x\ge 0$.
+
+- The two smooth formulas agree at zero and give the unique solution $h(x)=|x|$. Its difference quotient at zero is $(h(x)-h(0))/x=|x|/x$. This equals $-1$ for $x<0$ and $1$ for $x>0$, so $h$ is not differentiable at zero.
+- Replace the second formula by $x+1$. The sets still cover the line, but the two values at zero disagree. There is no solution.
+- Keep the original formulas and make both inequalities strict. The value at zero is now arbitrary. Choosing $0$ or $1$ gives different solutions.
+
+In Lean, `U x` means $x\in U$. Both formulas take inputs from all of $X$, so we can use $g$ even outside $U\cup V$. The assumption `[DecidablePred U]` lets the definition by cases test membership in $U$. Save this block as `Gluing.lean` and run `lean Gluing.lean`. It uses only Lean’s core library and was checked with Lean 4.29.0 and 4.33.1.
+
+```lean
+variable {X Y : Type} (U V : X → Prop) (f g : X → Y)
+
+def Fits (h : X → Y) : Prop :=
+  (∀ x, U x → h x = f x) ∧ (∀ x, V x → h x = g x)
+
+theorem fitsIff [DecidablePred U] :
+    (∃ h, Fits U V f g h) ↔ ∀ x, U x → V x → f x = g x := by
+  constructor
+  · rintro ⟨h, hu, hv⟩ x ux vx
+    exact (hu x ux).symm.trans (hv x vx)
+  · intro agree
+    refine ⟨fun x => if U x then f x else g x, ?_, ?_⟩
+    · intro x ux
+      exact if_pos ux
+    · intro x vx
+      by_cases ux : U x
+      · exact (if_pos ux).trans (agree x ux vx)
+      · exact if_neg ux
+
+theorem uniqueOnCover (cover : ∀ x, U x ∨ V x) (h k : X → Y)
+    (a : Fits U V f g h) (b : Fits U V f g k) : h = k := by
+  funext x
+  rcases cover x with ux | vx
+  · exact (a.1 x ux).trans (b.1 x ux).symm
+  · exact (a.2 x vx).trans (b.2 x vx).symm
+```
+
+`fitsIff` checks the existence criterion. `uniqueOnCover` starts with two solutions and proves they agree, without requiring a decision procedure for membership in $U$. Neither theorem asserts that the resulting function is differentiable.
+
 ## What is the evidence?
 
 Try applying each lemma to the intended goal before building further results on it. Inspect its type, its proof and the transitive axioms separately. An unfinished supporting lemma leaves the application conditional.
