@@ -24,6 +24,8 @@ LABEL_RE = re.compile(r"\\label\s*\{([^{}]+)\}")
 REF_RE = re.compile(r"\\(?:auto|page|eq|c|C)?ref\s*\{([^{}]+)\}")
 ENV_RE = re.compile(r"\\(begin|end)\s*\{([^{}]+)\}")
 TOKEN_RE = re.compile(
+    # Consume a line break or literal dollar sign before matching math delimiters.
+    r"\\[\\$]|"
     r"\\begin\s*\{([^{}]+)\}|\\end\s*\{([^{}]+)\}|"
     r"\\\(|\\\)|\\\[|\\\]|\$\$?|"
     r"\\(" + "|".join(sorted(MATH_ONLY_COMMANDS)) + r")\b"
@@ -178,6 +180,23 @@ def self_test() -> int:
 $\mathsf E_{\leq 2}(M)$.
 \begin{proof}See Theorem~\ref{thm:old}.\end{proof}
 """
+    spaced = r"""\begin{align*}
+u(x,t)&=x^3+6tx,\\[3pt]
+u_t&=6x=u_{xx}.
+\end{align*}
+A literal \$ followed by $\mathbb R$.
+"""
+    if analyze(spaced, None) != ([], []):
+        print("self-test failed on a line break or literal dollar sign", file=sys.stderr)
+        return 1
+    for prefix in (r"\\[3pt]", r"\$"):
+        errors, _ = analyze(prefix + "\n" + r"\mathbb R", None)
+        if errors != [r"line 2: \mathbb appears outside recognized math mode"]:
+            print("self-test failed on a math command in text", file=sys.stderr)
+            return 1
+    if not analyze(spaced.replace(r"\\[3pt]", r"\[3pt]"), None)[0]:
+        print("self-test missed a display opened inside a row", file=sys.stderr)
+        return 1
     errors, _ = analyze(bad, None)
     good_errors, good_warnings = analyze(good, r"\label{thm:old}")
     unclosed_errors, _ = analyze("Text $x.", None)

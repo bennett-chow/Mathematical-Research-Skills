@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [LaTeX checklist](skills/ricci-flow-research/references/latex-integration.md#is-the-bracket-part-of-a-line-break) uses the heat equation to separate a typesetting error from a sign error. The fragment checker now recognizes row breaks with optional spacing and escaped dollar signs.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/proof-state-methods.md#why-did-the-coordinate-proof-stop-working) shows why a coordinate proof can fail when an equality lemma is missing or when the points acquire labels. Only the second change requires more mathematical information.
 - The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#does-the-first-entry-determine-the-pair) distinguishes proving that a row has seats from choosing a seat. The example shows where to find a generated equality lemma and how to check which fields it needs.
 - The [proof review guide](skills/mathematical-proof-review/references/changing-weights.md#what-if-a-weight-is-zero) tests a change of weights on a single outcome and derives the best constant when some weights vanish. The download links now identify the first-edition writing kit and individual skills.

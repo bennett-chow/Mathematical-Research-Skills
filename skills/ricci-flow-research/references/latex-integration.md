@@ -30,6 +30,21 @@ intentionally conservative; inspect every report and still use the real TeX engi
 replacement, first compare against a target from which the replaced block has been removed; otherwise
 the preserved labels will correctly appear as collisions with the old block.
 
+## Is the bracket part of a line break?
+
+Consider the heat equation $u_t=u_{xx}$ for real $x$ and $t>0$. For $u(x,t)=x^3+6tx$, differentiating once in $x$ gives $u_x=3x^2+6t$. Differentiating again gives $6x$, which also equals $u_t$. Here is a two-line display using the `amsmath` package.
+
+```latex
+\begin{align*}
+u(x,t)&=x^3+6tx,\\[3pt]
+u_t&=6x=u_{xx}.
+\end{align*}
+```
+
+The command `\\[3pt]` ends the first row and adds three points of vertical space. In `\[u_t=u_{xx}\]`, a single backslash followed by the opening bracket starts a display. Removing a backslash from the row break would start a second display inside `align*`.
+
+**What can the checker miss?** Replace $+6tx$ by $-6tx$ in the first row alone. Both versions compile. The second spatial derivative is still $6x$, but the time derivative becomes $-6x$. At $x=0$ the two derivatives agree. At $x=1$ they differ. After a display edit, check the equation as well as the typesetting.
+
 ## Build checks
 
 Use the document’s own build instructions. Preserve the source if its compiler is unavailable.
