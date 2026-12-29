@@ -13,6 +13,8 @@ For **The Geometry, Analysis, and Topology Stacks Project** (**GAT Stacks**), us
 
 Identify the question, the intended reader and the prerequisites the author can assume. State the mathematical object, its defining equation and the hypotheses beside the result. Preserve the scope of the claim, including dependence on constants, exceptional sets and endpoint conventions. If a revision would change the mathematics, point out the issue and justify any proposed change.
 
+When a result holds almost everywhere, say which variables the exceptional set can depend on. If the next line sets $t=x$, [can we choose the time after the point?](references/learning-from-readers.md#can-we-choose-the-time-after-the-point)
+
 When a lesson includes a proposed proof, say up front what is under review. Can a student skip that section and still justify every result used later? Link each established theorem to its proof. If a later conclusion needs an unproved step, state that dependence beside the conclusion. See [a theorem and a proposed shortcut](references/learning-from-readers.md#what-is-under-review).
 
 ## At the difficult step

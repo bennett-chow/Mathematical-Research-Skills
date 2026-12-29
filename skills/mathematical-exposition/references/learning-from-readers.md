@@ -47,6 +47,33 @@ $$
 
 Now $AB$ sends $(0,1)$ to zero while $BA$ is the identity on the line. Only $AB$ has eigenvalue zero. The [argument for nonzero eigenvalues](#proof-for-square-matrices) still works because $ABv=\lambda v\ne 0$ forces $Bv\ne 0$.
 
+## Can we choose the time after the point?
+
+Let $u(x,t)$ be a real function of position $x$ and time $t$, both in $[0,1]$. Suppose a summary says “$u$ vanishes almost everywhere at every time.” The next line substitutes $t=x$. Can we conclude that $u(x,x)=0$ for almost every $x$?
+
+Compare these two statements. A null set is a set of Lebesgue measure zero.
+
+- **At each fixed time.** For every $t$ there is a null set $N_t$ such that $u(x,t)=0$ for all $x\notin N_t$.
+- **One set of exceptional points for all times.** There is a null set $N$ such that for each $x\notin N$ we have $u(x,t)=0$ for every $t$.
+
+The second statement lets us set $t=x$ once we have chosen $x\notin N$. The first alone does not. Take $u(x,t)=1$ when $x=t$ and $0$ otherwise. At each fixed time the only exception is $x=t$, yet $u(x,x)=1$ for every $x$.
+
+**A more precise summary.** Suppose that for each fixed time $t$, $u(x,t)=0$ for almost every $x$. If $t\mapsto u(x,t)$ is continuous for almost every $x$, then outside one null set of points $x$, $u(x,t)=0$ for every $t$. [Proof](#one-exceptional-set-for-all-times)
+
+### One exceptional set for all times
+
+Let $u$ be a real function on $[0,1]^2$. By the continuity hypothesis, we can discard a null set of points $x$ so that $t\mapsto u(x,t)$ is continuous on $[0,1]$ for each remaining $x$. By the hypothesis at each fixed time, for each rational $q\in[0,1]$ the set $N_q$ of points $x$ where $u(x,q)\ne 0$ is null. Discard all these sets as well. Their union is null by countable subadditivity, since there are only countably many rational times.
+
+Fix any remaining point $x$. For any $t\in[0,1]$, choose rational times $q_j$ in the interval tending to $t$. Continuity at this fixed $x$ gives
+
+$$
+u(x,t)=\lim_{j\to\infty}u(x,q_j)=0.
+$$
+
+In particular, $u(x,x)=0$ at every remaining point.
+
+**Can we keep every point?** Take $u(x,t)=1$ when $x=1/2$ and $0$ otherwise. Every function of time $t\mapsto u(x,t)$ is constant, hence continuous. This time the single point $1/2$ is exceptional at every time.
+
 ## Before sharing the lesson
 
 Preserve mathematical credit and respect confidentiality. Keep personal details, private examples, manuscript passages, correspondence, account information, identifying links and machine settings out of the guide. If the lesson depends on an unpublished discovery, leave it private. When in doubt, use a different elementary example.

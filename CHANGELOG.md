@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [exposition guide](skills/mathematical-exposition/references/learning-from-readers.md#can-we-choose-the-time-after-the-point) shows how the order of “for every time” and “for almost every point” affects a substitution. Continuity in time lets one exceptional set suffice.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/lean-error-diagnosis.md#when-does-subtraction-happen) shows what happens when a count decreases and proves exactly when converting to integers commutes with subtraction.
 - The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#did-the-import-make-the-declaration-available) tests two declarations with and without an import. The example shows why a successful dependency listing cannot establish that the proof compiles.
 - The [formalization guide](skills/ricci-flow-blueprint/references/theorem-card-schema.md#where-does-the-maximizing-point-come-from) shows how to recover a maximizing point from a greatest value in the image. A Lean proof isolates this step from the compactness argument.
