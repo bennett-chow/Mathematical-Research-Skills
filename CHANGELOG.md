@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [proof review guide](skills/mathematical-proof-review/references/uniform-bound.md#does-a-bound-at-each-point-suffice) distinguishes a bound for each function from a bound at each point. A moving maximum shows why a finite subcover argument needs control on whole neighborhoods.
 - The [Lean audit guide](skills/audit-lean-theorem-suite/references/witnesses.md#must-the-witness-be-positive) shows how a misplaced implication lets a proof choose zero when the intended witness must be positive. Testing a case with no solution exposes the difference.
 - The [geometric proof guide](skills/ricci-flow-lean-proving/references/theorem-statement-review.md#does-the-upper-bound-hold-at-the-final-time) explains why lower semicontinuity lets an upper bound pass to the final time. A Lean proof over the rationals exhibits the earlier time that would contradict a violation.
 - The [three-manifold guide](skills/ricci-flow-geometry/references/surgery-and-three-manifolds.md#does-a-compact-quotient-force-a-finite-deck-group) distinguishes a properly discontinuous action from a proper covering map. Two coverings of the same compact base have different deck groups, one infinite and one of order two.
