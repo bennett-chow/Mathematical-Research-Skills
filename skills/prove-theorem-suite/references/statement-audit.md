@@ -137,6 +137,49 @@ theorem uniqueOnCover (cover : ∀ x, U x ∨ V x) (h k : X → Y)
 
 `fitsIff` checks the existence criterion. `uniqueOnCover` starts with two solutions and proves they agree, without requiring a decision procedure for membership in $U$. Neither theorem asserts that the resulting function is differentiable.
 
+## Which inequalities should we prove together?
+
+Let $(a_n)_{n\ge 0}$ be a sequence of integers satisfying $a_{n+2}=a_n+a_{n+1}$. Then $a_n\le a_{n+1}$ for every $n$ if and only if $0\le a_0\le a_1$.
+
+**Try the induction step.** Suppose $a_n\le a_{n+1}$. To compare the next two terms, we need
+
+$$
+a_{n+1}\le a_{n+2}=a_n+a_{n+1}.
+$$
+
+Subtracting $a_{n+1}$ from both sides reduces this to $0\le a_n$. The hypothesis $a_n\le a_{n+1}$ alone allows $a_n=-1$ and $a_{n+1}=1$. Then $a_{n+2}=0<1$.
+
+**Prove both inequalities together.** Starting with $0\le a_n\le a_{n+1}$, transitivity gives $0\le a_{n+1}$. Adding $a_{n+1}$ to $0\le a_n$ gives the next comparison. Thus the pair of inequalities at $n=0$ suffices for induction. Conversely, the first two comparisons give $a_0\le a_1$ and $a_1\le a_0+a_1$, so both initial inequalities are necessary.
+
+The sequence starting with $0,1$ continues with $1,2,3$. Here $a_1=a_2$, so the increase need not be strict. Starting with $1,0$ violates the first comparison even though both terms are nonnegative.
+
+```lean
+theorem adjacentBounds (a : Nat → Int)
+    (step : ∀ n, a (n + 2) = a n + a (n + 1))
+    (h0 : 0 ≤ a 0) (h1 : a 0 ≤ a 1) (n : Nat) :
+    0 ≤ a n ∧ a n ≤ a (n + 1) := by
+  induction n with
+  | zero => exact ⟨h0, h1⟩
+  | succ n ih =>
+    change 0 ≤ a (n + 1) ∧ a (n + 1) ≤ a (n + 2)
+    rw [step n]
+    exact ⟨Int.le_trans ih.1 ih.2, Int.le_add_of_nonneg_left ih.1⟩
+
+theorem adjacentOrderIff (a : Nat → Int)
+    (step : ∀ n, a (n + 2) = a n + a (n + 1)) :
+    (∀ n, a n ≤ a (n + 1)) ↔ 0 ≤ a 0 ∧ a 0 ≤ a 1 := by
+  constructor
+  · intro h
+    have h12 : 0 + a 1 ≤ a 0 + a 1 := by
+      rw [Int.zero_add, ← step 0]
+      exact h 1
+    exact ⟨Int.le_of_add_le_add_right h12, h 0⟩
+  · rintro ⟨h0, h1⟩ n
+    exact (adjacentBounds a step h0 h1 n).2
+```
+
+In `adjacentBounds`, `ih.1` gives $0\le a_n$ and `ih.2` gives $a_n\le a_{n+1}$. The reverse implication of `adjacentOrderIff` uses just the second conclusion of that lemma. Both proofs take the recurrence as a hypothesis. The forward implication uses it only at $n=0$.
+
 ## What is the evidence?
 
 Try applying each lemma to the intended goal before building further results on it. Inspect its type, its proof and the transitive axioms separately. An unfinished supporting lemma leaves the application conditional.
