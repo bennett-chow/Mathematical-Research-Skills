@@ -57,6 +57,38 @@ the smallest clarification that makes the inference checkable.
 Check that no conclusion is used upstream of its proof and that a later application does not silently
 require a stronger variant.
 
+## Which heat integral stays constant?
+
+Let $g(t)$ solve $\partial_t g=-2\operatorname{Ric}$ smoothly on a compact manifold $M$ without boundary. Write $d\mu_t$, $R$ and $\Delta=\operatorname{div}\nabla$ for the volume measure, scalar curvature and Laplacian of $g(t)$. For a smooth solution $u$ of the heat equation $u_t=\Delta u$, the integral $\int_M u\,d\mu_t$ can change. Which weight $v$ makes $\int_M uv\,d\mu_t$ constant?
+
+**Test $u=1$.** The unweighted integral $\int_M u\,d\mu_t$ is the volume. On the unit round two-sphere with metric $g_0$, the Ricci flow is $g(t)=c(t)g_0$ with $c(t)=1-2t$ for $0\le t<1/2$. Constant rescaling preserves the connection and hence the covariant Ricci tensor. Since the initial Gaussian curvature is one, $\operatorname{Ric}(g(t))=\operatorname{Ric}(g_0)=g_0$, so $\partial_t g=-2g_0$ agrees with the flow equation. The area is $4\pi c(t)$ because scaling the metric by $c$ scales each length by $\sqrt c$. Thus the unweighted integral decreases even though $u_t=0$.
+
+**Where does the extra term enter?** In fixed coordinates write $G=(g_{ij})$ for the metric matrix. Its volume density is $\sqrt{\det G}$. By Jacobi’s formula, $\partial_t\det G=(\det G)\operatorname{tr}(G^{-1}\partial_t G)$. Differentiating the square root and substituting the flow equation gives
+
+$$
+\partial_t d\mu_t
+=\tfrac12 \operatorname{tr}_{g(t)}(\partial_t g)\,d\mu_t
+=-R\,d\mu_t.
+$$
+
+For a smooth heat solution $u$ and any smooth function $v$ of space and time, the product rule gives
+
+$$
+\begin{aligned}
+\frac{d}{dt}\int_M uv\,d\mu_t
+&=\int_M (v\Delta u+uv_t-Ruv)\,d\mu_t\\
+&=\int_M u(\Delta v+v_t-Rv)\,d\mu_t.
+\end{aligned}
+$$
+
+At fixed time, integration by parts gives the same integral $-\int_M\langle\nabla u,\nabla v\rangle\,d\mu_t$ for both Laplacian terms. There is no boundary term.
+
+Taking $v=1$ gives $-\int_M Ru\,d\mu_t$ for the derivative. Taking $v$ to solve the **conjugate heat equation** $v_t=-\Delta v+Rv$ makes the derivative zero.
+
+**Check the weight.** On the shrinking sphere, tracing $\operatorname{Ric}=g_0$ with respect to $cg_0$ gives $R=2/c$. The spatially constant function $v=1/c$ satisfies $v_t=2/c^2=Rv$ and $\Delta v=0$. With $u=1$, the weighted integral is $4\pi c/c=4\pi$.
+
+For the pairing formula under a general metric evolution, see Grisha Perelman, [*The entropy formula for the Ricci flow and its geometric applications*, Remark 9.6](https://arxiv.org/pdf/math/0211159v1#page=23).
+
 ## Which function inherits the maximum?
 
 Suppose a real function $F$ has a local maximum at an interior point $p$. To apply the derivative test to a smooth function $G$ instead, it suffices to have $G\le F$ near $p$ and $G(p)=F(p)$. Indeed, for nearby $x$,

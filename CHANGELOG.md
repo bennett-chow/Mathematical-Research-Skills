@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [Ricci flow research guide](skills/ricci-flow-research/references/mathematical-proof-review.md#which-heat-integral-stays-constant) uses a shrinking sphere to show why a heat solution can have a changing integral. It derives the conserved pairing with a conjugate heat solution.
 - The [exposition guide](skills/mathematical-exposition/references/learning-from-readers.md#can-we-choose-the-time-after-the-point) shows how the order of “for every time” and “for almost every point” affects a substitution. Continuity in time lets one exceptional set suffice.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/lean-error-diagnosis.md#when-does-subtraction-happen) shows what happens when a count decreases and proves exactly when converting to integers commutes with subtraction.
 - The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#did-the-import-make-the-declaration-available) tests two declarations with and without an import. The example shows why a successful dependency listing cannot establish that the proof compiles.
