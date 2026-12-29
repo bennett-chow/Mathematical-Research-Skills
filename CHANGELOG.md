@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#did-the-import-make-the-declaration-available) tests two declarations with and without an import. The example shows why a successful dependency listing cannot establish that the proof compiles.
 - The [formalization guide](skills/ricci-flow-blueprint/references/theorem-card-schema.md#where-does-the-maximizing-point-come-from) shows how to recover a maximizing point from a greatest value in the image. A Lean proof isolates this step from the compactness argument.
 - The [proof review guide](skills/mathematical-proof-review/references/uniform-bound.md#does-a-bound-at-each-point-suffice) distinguishes a bound for each function from a bound at each point. A moving maximum shows why a finite subcover argument needs control on whole neighborhoods.
 - The [Lean audit guide](skills/audit-lean-theorem-suite/references/witnesses.md#must-the-witness-be-positive) shows how a misplaced implication lets a proof choose zero when the intended witness must be positive. Testing a case with no solution exposes the difference.

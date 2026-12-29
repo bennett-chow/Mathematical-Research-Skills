@@ -11,6 +11,8 @@ Write the type you need in ordinary mathematics. Include the domain, assumptions
 
 Check promising candidates in the selected environment. Use `#check` in a temporary file with the intended imports. A text search can miss a [lemma generated from a structure attribute](references/lean-api-search.md#does-the-first-entry-determine-the-pair). Inspect definitions and typeclasses when notation hides a convention. Try a small example that applies the declaration to the desired goal. Check its axioms if the result will be used as a proved dependency.
 
+Before recommending a new import, [repeat the check without it](references/lean-api-search.md#did-the-import-make-the-declaration-available) in a temporary copy. The project’s existing imports may already supply the declaration.
+
 If a lemma asks for more than the application supplies, check whether it also proves more than you need. Search for the [part of the conclusion you use](references/lean-api-search.md#which-list-must-we-recover) before adding a hypothesis. For an equivalence, say which direction the library lemma proves.
 
 If a lemma requires an inequality, check where the application needs it. A proof about all sufficiently large indices may supply the inequality only after a threshold. [Two cancellation lemmas](references/lean-api-search.md#when-does-the-application-supply-the-hypothesis) illustrate how to test the actual use.

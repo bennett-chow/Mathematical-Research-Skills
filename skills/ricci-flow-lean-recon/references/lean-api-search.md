@@ -5,13 +5,13 @@ available until the pinned checkout confirms it.
 
 ## Search sequence
 
-1. Read the proposed mathematical contract and list its key types and operations.
+1. Read the intended theorem and list its key types and operations.
 2. Search project declarations and imports by several standard names.
 3. Search by distinctive type fragments, structures, namespaces, notation definitions, and consumer
    patterns.
 4. Inspect nearby source, module documentation, and actual definitions.
-5. Compile a minimal local probe that imports the narrow candidate module.
-6. Test whether a thin adapter elaborates; do not merely compare printed text.
+5. Try the declaration in a small file with the intended imports. If it is missing, add the candidate module and try again.
+6. Write a short proof that applies the lemma to the intended goal. Include any conversion it needs.
 7. Inspect axioms before treating a theorem as a closed dependency.
 
 Useful local tools may include fast text search, editor declaration search, generated docs for the exact
@@ -142,6 +142,24 @@ the repository. A syntactically minimal import is not automatically the best sta
 - transitive imports that hide an accidental dependency;
 - namespaces or scoped notation consumers must open;
 - whether a general lemma belongs in a lower topic module.
+
+### Did the import make the declaration available?
+
+Save this block as `Probe.lean`. The first `#check` displays the type of the [lemma about paired lists](#which-list-must-we-recover). The second asks whether Lean recognizes a table with natural numbers as keys and values.
+
+```lean
+import Std.Data.HashMap.Basic
+
+#check List.map_fst_zip
+#check Std.HashMap Nat Nat
+```
+
+Run `lean Probe.lean`. Both checks succeed. Remove the import in a copy called `Without.lean` and run `lean Without.lean`. Which check fails?
+
+- `List.map_fst_zip` still works. It is defined in `Init.Data.List.Zip`. An ordinary Lean file already imports `Init`, which makes this lemma available.
+- Lean reports an unknown identifier for `Std.HashMap`. Restoring `import Std.Data.HashMap.Basic` supplies it. The broader `import Std` also works.
+
+**Check the evidence.** On Lean 4.29.0 and 4.33.1, `lean --deps Without.lean` lists `Init.olean` and exits successfully even though `lean Without.lean` fails. The dependency listing tells us which modules the file imports. To test the proof itself, run the [full `recoverTimes` example](#which-list-must-we-recover) in a fresh file without its explicit import. It still compiles in both versions.
 
 ## Candidate record
 
