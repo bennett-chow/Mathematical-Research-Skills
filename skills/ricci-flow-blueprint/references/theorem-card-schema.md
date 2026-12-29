@@ -49,4 +49,33 @@ If a later lemma needs a two-sided derivative at the initial time, record the mi
 
 **Generality.** The proof only needs a continuous function on a nonempty compact topological space. Look for that statement before introducing the special case.
 
-**Open check.** The exact library declaration and Lean type still need to be identified in the selected checkout. This card gives an ordinary mathematical proof.
+**Open check.** The compactness argument above is a proof on paper. The exact library declaration for the extreme value theorem still needs to be identified in the selected checkout. [Lean checks the step from a greatest value in the image to a maximizing point](#where-does-the-maximizing-point-come-from).
+
+### Where does the maximizing point come from?
+
+The image of a function $f:X\to\mathbb R$ is the set of values $f(x)$ for $x\in X$. If $m$ is its greatest element, then $m$ belongs to the image and $f(y)\le m$ for every $y\in X$. Membership gives a point $x\in X$ with $f(x)=m$. Substituting gives $f(y)\le f(x)$ for every $y\in X$.
+
+**Is an upper bound enough?** Drop compactness and take $X=(0,1)$. Both functions below have upper bound $1$.
+
+- For $f(t)=t$, any $t$ can be replaced by $(1+t)/2$, which lies strictly between $t$ and $1$. There is no maximizing point.
+- For $g(t)=4t(1-t)=1-(2t-1)^2$, the value $1$ belongs to the image because $g(1/2)=1$. Thus $1/2$ is a maximizing point.
+
+**What Lean checks.** Save the block as `Maximum.lean` and run `lean Maximum.lean`. It uses only Lean’s core library and was checked with Lean 4.29.0 and 4.33.1.
+
+```lean
+theorem maximumIff {X Y : Type} [LE Y] (f : X → Y) :
+    (∃ x, ∀ y, f y ≤ f x) ↔
+    (∃ m, (∃ x, f x = m) ∧ ∀ y, f y ≤ m) := by
+  constructor
+  · rintro ⟨x, bound⟩
+    exact ⟨f x, ⟨x, rfl⟩, bound⟩
+  · rintro ⟨m, ⟨x, hx⟩, bound⟩
+    refine ⟨x, ?_⟩
+    intro y
+    rw [hx]
+    exact bound y
+```
+
+The notation `[LE Y]` supplies a relation $\le$ on the type of values. The first direction takes $m=f(x)$ and uses $x$ itself to show that $m$ belongs to the image. In the reverse direction `hx` gives the equation $f(x)=m$, so `rw [hx]` changes the goal to $f(y)\le m$. This is exactly `bound y`.
+
+**Status for the card.** Lean checks the equivalence of the two conclusions. To finish the compactness proof in Lean, we still need to show that the image has a greatest element.
