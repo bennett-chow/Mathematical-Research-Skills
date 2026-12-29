@@ -20,6 +20,30 @@ Expose implicit arguments, coercions, expected types, universe levels, and reduc
 the elaborated goal with the candidate theorem binder by binder. Avoid random type annotations; add only
 ones that resolve a demonstrated ambiguity.
 
+### When does subtraction happen?
+
+Let $b$ be the old count and $a$ the new count, both natural numbers. To measure the signed change, convert both counts to integers before subtracting. In Lean this gives `(a : Int) - (b : Int)`. In `((a - b : Nat) : Int)`, subtraction takes place in the natural numbers, where every decrease gives zero. A rise from $2$ to $5$ gives $3$ either way. A fall from $5$ to $2$ gives $-3$ in the first expression and $0$ in the second.
+
+If you try to prove the two expressions equal by `rw [Int.ofNat_sub]`, Lean leaves the goal `b ≤ a`. Why is this hypothesis necessary? The natural number difference remains nonnegative after conversion. If it equals the signed change, then the signed change is nonnegative, so $b\le a$. Conversely, when $b\le a$, the subtraction in the natural numbers gives the full difference.
+
+```lean
+example : ((5 - 2 : Nat) : Int) = (5 : Int) - (2 : Int) := by decide
+example : ((2 - 5 : Nat) : Int) ≠ (2 : Int) - (5 : Int) := by decide
+
+theorem castDiffIff (a b : Nat) :
+    ((a - b : Nat) : Int) = (a : Int) - (b : Int) ↔ b ≤ a := by
+  constructor
+  · intro h
+    have hnonneg : 0 ≤ (a : Int) - (b : Int) := by
+      rw [← h]
+      exact Int.natCast_nonneg _
+    exact Int.ofNat_le.mp (Int.sub_nonneg.mp hnonneg)
+  · intro h
+    exact Int.ofNat_sub h
+```
+
+If the counts can decrease, check which quantity the statement calls for. Keep the natural number subtraction to count only the increase. For a signed change, explain the discrepancy before revising the formula and check each use that relied on nonnegativity.
+
 ## Typeclass synthesis
 
 Use a local synthesis probe and inspect competing or missing instances. Determine whether the required
