@@ -11,6 +11,8 @@ Identify the exact source passage, the intended theorem and the Lean revision un
 
 Use the [comparison table](references/research-lean-correspondence.md). Place implicit assumptions beside explicit ones. Compare dimension, boundary conditions, sign conventions, metrics, normalization, time range and quantifiers. Expand a definition where it hides a geometric condition. Test whether constant, empty or arbitrary objects would satisfy the formal conclusion while missing an intended condition.
 
+Check whether a witness can depend on the points already chosen. Does the Lean hypothesis require [one center for every pair](references/research-lean-correspondence.md#can-the-intermediate-point-depend-on-the-endpoints)?
+
 For a stationarity claim, identify which curves the declaration allows. If the proof tests only a few velocities, what justifies passing to all admissible variations? See [the two axes and the diagonal](references/research-lean-correspondence.md#which-variations-did-the-proof-test).
 
 For a tensor estimate, expand both contractions in the same frame. If an index pair is reversed, does symmetry justify the change, or does the proof need a separate estimate? Check [the direction of the bound](references/research-lean-correspondence.md#which-contraction-did-lean-bound) on a matrix with unequal mixed entries.

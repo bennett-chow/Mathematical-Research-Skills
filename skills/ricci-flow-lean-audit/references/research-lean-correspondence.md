@@ -25,6 +25,47 @@ Compare the main theorem and each essential supporting result in turn.
 Expand typeclass assumptions and implicit arguments in the Lean column. Record a mismatch even if the
 current proof compiles.
 
+## Can the intermediate point depend on the endpoints?
+
+Let $U$ be an open subset of the plane. Write $S(p,z)$ when the entire straight segment from $p$ to $z$ lies in $U$. Suppose $f:U\to\mathbb R$ is differentiable with $Df=0$ throughout $U$. To prove $f(p)=f(q)$, we would like to join $p$ and $q$ to a point $z$ by straight segments in $U$.
+
+Compare two hypotheses, with $p,q,z$ ranging over $U$.
+
+- **One center.** $\exists z\,\forall p,\ S(p,z)$. This says $U$ is star-shaped.
+- **A choice for each pair.** $\forall p,q\,\exists z,\ S(p,z)\land S(q,z)$. This suffices for the proof.
+
+The open unit disk has center $0$. Now remove the origin. Any proposed center $z$ fails for $p=-z$ because the segment between them passes through $0$.
+
+For any pair $p,q$ in the punctured disk, choose $z$ on the circle of radius $1/2$ about $0$, avoiding both the line through $0,p$ and the line through $0,q$. Each line excludes only two points on the circle. Convexity of the original disk keeps both segments inside it. If the segment from $p$ to $z$ contained $0$, then $z$ would lie on the excluded line through $0,p$. The same argument applies to $q$.
+
+**Why do two segments suffice?** If $S(p,z)$ holds, put $\gamma(t)=p+t(z-p)$ for $0\le t\le1$. The chain rule gives
+
+$$
+(f\circ\gamma)'(t)=Df(\gamma(t))(z-p)=0\qquad(0<t<1).
+$$
+
+The mean value theorem gives $f(p)=f(z)$. Applying the same argument from $q$ gives $f(q)=f(z)$, so $f(p)=f(q)$.
+
+In Lean, take `X` to be the type of points of $U$ and `S` the segment condition. The final inference works for any relation `S` and any target type `Y`.
+
+```lean
+theorem joinOfCenter {X : Type} (S : X → X → Prop)
+    (center : ∃ z, ∀ p, S p z) :
+    ∀ p q, ∃ z, S p z ∧ S q z := by
+  obtain ⟨z, h⟩ := center
+  exact fun p q => ⟨z, h p, h q⟩
+
+theorem equalViaTwoSegments {X Y : Type} (S : X → X → Prop)
+    (f : X → Y) (join : ∀ p q, ∃ z, S p z ∧ S q z)
+    (agree : ∀ p z, S p z → f p = f z) :
+    ∀ p q, f p = f q := by
+  intro p q
+  obtain ⟨z, hp, hq⟩ := join p q
+  exact (agree p z hp).trans (agree q z hq).symm
+```
+
+**What did Lean check?** `joinOfCenter` shows that a fixed center suffices. Requiring one would exclude the punctured disk. In `equalViaTwoSegments`, `join p q` supplies the point after both endpoints are given. Lean combines the two endpoint equalities. The construction of the segments and the calculus argument supply `join` and `agree` on paper.
+
 ## Which variations did the proof test?
 
 Let $F\colon \mathbb R^2\to\mathbb R$ and $p=(0,0)$. We call $F$ **stationary at $p$** if $(F\circ\gamma)'(0)=0$ for every curve $\gamma$ differentiable at $0$ with $\gamma(0)=p$.
