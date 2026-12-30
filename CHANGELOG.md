@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [long-time flow guide](skills/ricci-flow-geometry/references/long-time-flow-and-geometric-decomposition.md#at-which-radius-does-the-volume-ratio-tend-to-zero) computes ball volumes on flat three-tori at two scales. It also explains how to check that the same flow satisfies the estimates used in a decomposition.
 - The [geometric Lean audit](skills/ricci-flow-lean-audit/references/research-lean-correspondence.md#can-the-intermediate-point-depend-on-the-endpoints) compares a disk with a punctured disk. A proof can choose an intermediate point for each pair of endpoints even when no single center works.
 - The [guide to proving related theorems](skills/prove-theorem-suite/references/statement-audit.md#which-inequalities-should-we-prove-together) shows how to find a missing inequality in an induction step. Two Lean proofs give the exact initial conditions for a recurrence to produce a nondecreasing sequence.
 - The [Ricci flow research guide](skills/ricci-flow-research/references/mathematical-proof-review.md#which-heat-integral-stays-constant) uses a shrinking sphere to show why a heat solution can have a changing integral. It derives the conserved pairing with a conjugate heat solution.
