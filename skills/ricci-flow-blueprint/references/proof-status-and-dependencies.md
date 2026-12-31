@@ -105,3 +105,37 @@ Separate the following three questions.
 An import may be needed only for notation. Conversely, two proposed lemmas can rely on each other mathematically even if their files compile with unfinished proofs. Check logical circularity directly.
 
 When a statement changes, follow each affected use and repeat the relevant checks. A change to the written theorem can invalidate a claim of agreement even when the Lean code is unchanged.
+
+### What survives a change of interval?
+
+For real $t$, let $\gamma(t)=(t,0)$. On $[0,1]$ there is exactly one time when $\gamma(t)$ lies on the unit circle $x^2+y^2=1$. Indeed, substituting $(t,0)$ gives
+
+$$
+t^2=1 \quad\Longleftrightarrow\quad (t-1)(t+1)=0.
+$$
+
+Of the two roots $1$ and $-1$, only $1$ belongs to $[0,1]$. If we change the interval, which part of the proof can we keep?
+
+- **Enlarge to $[-1,1]$.** The old solution $t=1$ still proves existence. Now $t=-1$ is a second solution, so uniqueness fails.
+- **Restrict to $[0,1)$.** Any two solutions would also lie in $[0,1]$ and hence agree. This proves there is at most one solution. Neither root belongs to $[0,1)$, so existence fails.
+
+**What Lean checks.** Let $A\subseteq B$ be sets of possible times. Write `A t` and `B t` for membership and `P t` for the same condition on $t$ in both sets. For the circle, `P t` means $t^2=1$. Save the following as `Interval.lean` and run `lean Interval.lean`. Both proofs use only Lean’s core library.
+
+```lean
+theorem existsOnLarger {X : Type} {A B P : X → Prop}
+    (incl : ∀ t, A t → B t) (hit : ∃ t, A t ∧ P t) :
+    ∃ t, B t ∧ P t := by
+  obtain ⟨t, ha, hp⟩ := hit
+  exact ⟨t, incl t ha, hp⟩
+
+theorem atMostOneOnSmaller {X : Type} {A B P : X → Prop}
+    (incl : ∀ t, A t → B t)
+    (one : ∀ s t, B s → B t → P s → P t → s = t) :
+    ∀ s t, A s → A t → P s → P t → s = t := by
+  intro s t hs ht ps pt
+  exact one s t (incl s hs) (incl t ht) ps pt
+```
+
+`existsOnLarger` uses the inclusion once to keep the old solution. `atMostOneOnSmaller` uses it twice to compare two candidates in the larger set. We checked these implications with Lean 4.29.0 and 4.33.1. The calculation for the circle and the checks of which roots lie in each interval are separate arguments on paper.
+
+**Does the condition stay the same?** If the condition is “$t$ minimizes the function $f(s)=s$ on the chosen interval,” changing the interval also changes the condition. The minimizer $0$ on $[0,1]$ still belongs to $[-1,1]$, but $f(-1)<f(0)$. We cannot reuse the old minimizer by inclusion alone.

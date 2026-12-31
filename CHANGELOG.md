@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [formalization guide](skills/ricci-flow-blueprint/references/proof-status-and-dependencies.md#what-survives-a-change-of-interval) shows which part of an existence and uniqueness proof survives a change of interval. Two Lean lemmas explain why the direction of inclusion matters.
 - The [proof review guide](skills/mathematical-proof-review/references/holder-seminorm.md#can-the-exponent-vary-with-the-index) computes a Hölder seminorm for two sequences of exponents approaching the same limit. Only one choice gives convergence to zero.
 - The [Lean audit guide](skills/audit-lean-theorem-suite/references/witnesses.md#does-the-failure-of-one-map-rule-out-every-map) compares two maps that miss zero. Changing one value repairs the first. A Lean proof rules out every admissible surjection in the second case.
 - The [Lean verification guide](skills/ricci-flow-lean-proving/references/lean-verification.md#on-which-ball-is-the-comparison-known) tests a distance comparison on two points. It shows why both the direction of the inequality and the ball where it holds matter when transferring a bound.

@@ -17,3 +17,5 @@ If a lemma gives a value and the next step needs a point, check which part of th
 When the source specifies a function only on a time interval, try changing its values outside that interval. If the proposed statement changes truth value, check which extension it assumes. See [the derivative at the initial time](references/theorem-card-schema.md#the-derivative-at-the-initial-time).
 
 Use the [evidence guide](references/proof-status-and-dependencies.md) when reporting progress. A proposed declaration, a type accepted by Lean, a checked proof and a match with the intended theorem are distinct claims. Record the evidence available for each. Read the hypotheses in the type even when the [axiom list is empty](references/proof-status-and-dependencies.md#what-can-an-empty-axiom-list-leave-to-prove). If an assumption changes, revisit only those statements and proofs that used it.
+
+When the domain changes in a claim of unique solvability, [check existence and uniqueness separately](references/proof-status-and-dependencies.md#what-survives-a-change-of-interval). Does the condition defining a solution depend on the domain?
