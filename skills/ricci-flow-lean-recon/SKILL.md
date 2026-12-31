@@ -15,6 +15,8 @@ Before recommending a new import, [repeat the check without it](references/lean-
 
 If a lemma asks for more than the application supplies, check whether it also proves more than you need. Search for the [part of the conclusion you use](references/lean-api-search.md#which-list-must-we-recover) before adding a hypothesis. For an equivalence, say which direction the library lemma proves.
 
+When two candidate lemmas look alike, check which arguments have already been supplied. Compare [equality on one list with equality on all lists](references/lean-api-search.md#do-the-samples-determine-the-function).
+
 If a lemma requires an inequality, check where the application needs it. A proof about all sufficiently large indices may supply the inequality only after a threshold. [Two cancellation lemmas](references/lean-api-search.md#when-does-the-application-supply-the-hypothesis) illustrate how to test the actual use.
 
 For each useful candidate, give the fully qualified name, defining module, practical import, actual type and tested revision. Say whether it works as written, needs a short specialization, proves only part of the claim or differs in an essential way. If the search comes up empty, say where you looked and which exact lemma is still needed. Leave project sources unchanged during a search.

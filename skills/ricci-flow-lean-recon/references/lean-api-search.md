@@ -114,6 +114,40 @@ In `sameMarkedIndex`, both sizes are already $n$, so `rfl` proves their equality
 
 We checked the block with the core library of Lean 4.29.0 and 4.33.1. Both report no axioms for `sameSize` and `sameMarkedIndex` and only propositional extensionality (`propext`) for `marksDiffer`.
 
+## Do the samples determine the function?
+
+Let $T$ be a set of times and $V$ a set of values. Take two functions $f,g:T\to V$. For a list of times `ts`, Lean writes `ts.map f` for the list of values of $f$ in the same order. If `ts.map f = ts.map g`, we know $f(t)=g(t)$ at every listed time. What about a time missing from the list?
+
+Take $f(t)=t^2$ and $g(t)=t$ on the natural numbers. At times $0$ and $1$ the two lists of values are both `[0, 1]`. At $t=2$ the values are $4$ and $2$. If we restrict the domain to $T=\{0,1\}$, the same two samples establish equality everywhere on that domain.
+
+Search for `map_inj` in `Init.Data.List.Lemmas`. Compare the left sides of the two equivalences below, writing `ts` for the list called `l` in the first declaration.
+
+- `List.map_inj_left` starts with `List.map f ts = List.map g ts` for **one list**. If every time occurs in `ts`, this gives $f=g$.
+- `List.map_inj` starts with `List.map f = List.map g`. These are functions on lists. They agree on **every list**, so we can test the list `[t]` to obtain $f(t)=g(t)$ for any $t$.
+
+Save this block as `Samples.lean` and run `lean Samples.lean`. In the two examples `id` is the function $g(t)=t$.
+
+```lean
+#check @List.map_inj_left
+#check @List.map_inj
+
+theorem agreeOfCover {T V : Type} (ts : List T) (f g : T → V)
+    (h : ts.map f = ts.map g) (cover : ∀ t, t ∈ ts) : f = g := by
+  funext t
+  exact List.map_inj_left.mp h t (cover t)
+
+theorem agreeOfAllLists {T V : Type} (f g : T → V)
+    (h : ∀ ts : List T, ts.map f = ts.map g) : f = g :=
+  List.map_inj.mp (funext h)
+
+example : [0, 1].map (fun t : Nat => t * t) = [0, 1].map id := rfl
+example : [2].map (fun t : Nat => t * t) ≠ [2].map id := by decide
+```
+
+In both proofs `.mp` uses the forward implication. In `agreeOfCover`, `funext t` reduces the goal to equality at an arbitrary time $t$, and `cover t` shows that this time occurs in the list. In `agreeOfAllLists`, `funext h` converts agreement on every list into equality of the two functions on lists. Trying `List.map_inj.mp h` with the hypothesis from `agreeOfCover` fails because `h` still refers to a particular list.
+
+We checked the block with Lean 4.29.0 and 4.33.1 using only the core library. In both versions, `#print axioms` reports `propext` and `Quot.sound` for each theorem.
+
 ## Type-shape checks
 
 Compare:
