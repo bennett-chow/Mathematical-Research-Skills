@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [Lean audit guide](skills/audit-lean-theorem-suite/references/witnesses.md#does-the-failure-of-one-map-rule-out-every-map) compares two maps that miss zero. Changing one value repairs the first. A Lean proof rules out every admissible surjection in the second case.
 - The [Lean verification guide](skills/ricci-flow-lean-proving/references/lean-verification.md#on-which-ball-is-the-comparison-known) tests a distance comparison on two points. It shows why both the direction of the inequality and the ball where it holds matter when transferring a bound.
 - The [long-time flow guide](skills/ricci-flow-geometry/references/long-time-flow-and-geometric-decomposition.md#at-which-radius-does-the-volume-ratio-tend-to-zero) computes ball volumes on flat three-tori at two scales. It also explains how to check that the same flow satisfies the estimates used in a decomposition.
 - The [geometric Lean audit](skills/ricci-flow-lean-audit/references/research-lean-correspondence.md#can-the-intermediate-point-depend-on-the-endpoints) compares a disk with a punctured disk. A proof can choose an intermediate point for each pair of endpoints even when no single center works.

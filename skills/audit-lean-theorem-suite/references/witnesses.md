@@ -12,6 +12,32 @@ Take $A=X=Y=\{0,1\}$, let $i$ be the identity and let $j$ be constant. Then $e\c
 
 Check where Lean introduces $i$ and $j$ and which maps occur in the final equation. An equation established inside the proof is useful in a later theorem only if one can recover it from the stated conclusion and available definitions.
 
+### Does the failure of one map rule out every map?
+
+On the natural numbers starting at zero, prescribe $i(n)=n+1$ and $j(n)=n+k$, where $k$ is $1$ or $2$. We want a bijection $e$ of the natural numbers with $e\circ i=j$. This fixes $e(n+1)=n+k$ for every $n$ and leaves only $e(0)$ to choose.
+
+Try $e(0)=1$. In both cases the map misses $0$. Have we disproved existence?
+
+- **For $k=1$**, changing $e(0)$ to $0$ gives the identity map. Only the proposed choice failed.
+- **For $k=2$**, every positive input has image at least $2$. To be onto, the map would have to take both values $0$ and $1$ at the single input $0$. No choice works.
+
+```lean
+theorem noOntoExtension (e : Nat → Nat)
+    (agree : ∀ n, e (n + 1) = n + 2) :
+    ¬ (∀ y, ∃ x, e x = y) := by
+  intro onto
+  have small (y : Nat) (hy : y < 2) : e 0 = y := by
+    obtain ⟨x, hx⟩ := onto y
+    cases x with
+    | zero => exact hx
+    | succ n =>
+      rw [agree n] at hx
+      omega
+  exact Nat.zero_ne_one ((small 0 (by decide)).symm.trans (small 1 (by decide)))
+```
+
+The parameter `e` is arbitrary. For $y<2$, `onto y` gives a preimage $x$ with $e(x)=y$. If $x=n+1$, rewriting with `agree n` gives $n+2=y$, contradicting $y<2$. Thus $x=0$. Applying `small` to $0$ and $1$ gives $0=e(0)=1$. Lean rules out every surjection satisfying the equation for $k=2$ without using injectivity.
+
 ## Do the two equations hold at the same point?
 
 Suppose we need a common zero of two functions $f,g \colon \mathbb{R} \to \mathbb{R}$. Write $P(x)$ for $f(x)=0$ and $Q(x)$ for $g(x)=0$. Compare the two Lean statements.
