@@ -22,7 +22,7 @@ $$
 u(x,t)\leq e^{ct} A \qquad (x\in M,\ 0\leq t\leq T).
 $$
 
-[Proof of the upper bound](#proof-of-the-upper-bound) · [Which maximum is nonincreasing?](#which-maximum-is-nonincreasing)
+[Proof of the upper bound](#proof-of-the-upper-bound) · [Which maximum is nonincreasing?](#which-maximum-is-nonincreasing) · [Which bound on the coefficient do we use?](#which-bound-on-the-coefficient-do-we-use)
 
 ### Proof of the upper bound
 
@@ -93,6 +93,50 @@ $$
 At $t=1$ its left derivative is $-4$ and its right derivative is $-2$. The maximum decreases throughout the interval, even though $m'(1)$ does not exist.
 
 A moving maximizing point can also give a smooth maximum. On the same circle take $g(x,t)=\cos(x-t)-3t$. Again $\partial_t g-\partial_x^2g=\sin(x-t)+\cos(x-t)-3\le -1$. The maximum occurs at $x=t$ modulo $2\pi$, where $\cos(x-t)=1$. Its value is $1-3t$.
+
+## Which bound on the coefficient do we use?
+
+Let $T>0$ and let $u$ be smooth on $M\times[0,T]$, where $M$ is a nonempty compact Riemannian manifold without boundary, with a fixed metric. Write $\Delta=\operatorname{div}\nabla$ and let $A=\max_{x\in M}u(x,0)$ be the initial maximum. Suppose the coefficient $c(x,t)$ has a constant upper bound $C$ and
+
+$$
+\partial_t u\le\Delta u+c(x,t)u.
+$$
+
+Then $u(x,t)\le e^{Ct}\max\{A,0\}$. If $A<0$ and we also have a constant lower bound $m\le c(x,t)$, then $u(x,t)\le e^{mt}A$. [Proof of both bounds](#proof-for-a-variable-coefficient)
+
+**Why keep the zero?** The implication “$c\le C$, so $cu\le Cu$” requires a sign check. Multiplication by a negative $u$ reverses the inequality.
+
+For $0\le t\le 1$ take $c(x,t)=-2t$ and $C=0$. The two spatially constant functions $u_\pm(x,t)=\pm e^{-t^2}$ satisfy $\Delta u_\pm=0$ and $\partial_t u_\pm=-2t u_\pm$. For $t>0$,
+
+$$
+u_+(x,t)=e^{-t^2}<1,\qquad
+u_-(x,t)=-e^{-t^2}>-1.
+$$
+
+Thus $u_+$ stays below its initial maximum, while $u_-$ exceeds its own. For $u_-$, dropping the zero from the maximum would give the false bound $u_-\le -1$. The lower bound $m=-2$ gives $u_-\le -e^{-2t}$, which holds because $t^2\le 2t$ on $[0,1]$.
+
+### Proof for a variable coefficient
+
+Suppose $\partial_t u\le\Delta u+cu$ with $c\le C$ as in the [statement](#which-bound-on-the-coefficient-do-we-use). Let $A$ be the initial maximum of $u$. Put $v=e^{-Ct}u$ and $w=v-\varepsilon t$ for $\varepsilon>0$. Then
+
+$$
+\partial_t w-\Delta w
+=e^{-Ct}(\partial_t u-\Delta u-Cu)-\varepsilon
+\le (c-C)v-\varepsilon.
+$$
+
+Suppose $w$ exceeds $\max\{A,0\}$ somewhere. By compactness it attains its maximum on $M\times[0,T]$ at some $(p,s)$. Since $w(x,0)\le A$, we have $s>0$.
+
+At this maximum $v(p,s)=w(p,s)+\varepsilon s>0$, so $(c-C)v-\varepsilon\le-\varepsilon<0$. Yet $\Delta w(p,s)\le 0$ and [holding $p$ fixed](#why-hold-the-point-fixed) gives $\partial_t w(p,s)\ge 0$. This contradiction proves $w\le\max\{A,0\}$. Let $\varepsilon$ decrease to zero and multiply by $e^{Ct}$ to get the first bound.
+
+**If $A<0$ and $m\le c$**, compare $u$ with the negative function $\phi(t)=Ae^{mt}$. The difference $z=u-\phi$ has initial maximum zero. Since $\phi'=m\phi$ and $\Delta\phi=0$,
+
+$$
+\partial_t z-\Delta z\le cu-m\phi
+=cz+(c-m)\phi\le cz.
+$$
+
+Here the lower bound gives $c-m\ge 0$ and $\phi<0$. The first bound applied to $z$ gives $z\le 0$, so $u\le Ae^{mt}$.
 
 ## A question for the reader
 

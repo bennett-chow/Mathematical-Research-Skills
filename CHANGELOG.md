@@ -2,6 +2,7 @@
 
 ## Changes since 1.0.0
 
+- The [maximum principle example](skills/mathematical-exposition/references/maximum-principle.md#which-bound-on-the-coefficient-do-we-use) shows why the sign of the quantity being estimated matters when a coefficient varies. A lower bound on the coefficient can give an upper bound for a subsolution with negative initial maximum.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/proof-state-methods.md#why-does-rewriting-the-base-point-fail) explains why rewriting a base point can fail when the type of a vector depends on that point. The squared length of a vector illustrates when a separate proof is needed.
 - The [Lean search guide](skills/ricci-flow-lean-recon/references/lean-api-search.md#do-the-samples-determine-the-function) compares two lemmas about mapping a function over a list. The examples show when agreement at the listed times implies equality everywhere.
 - The [formalization guide](skills/ricci-flow-blueprint/references/proof-status-and-dependencies.md#what-survives-a-change-of-interval) shows which part of an existence and uniqueness proof survives a change of interval. Two Lean lemmas explain why the direction of inclusion matters.
