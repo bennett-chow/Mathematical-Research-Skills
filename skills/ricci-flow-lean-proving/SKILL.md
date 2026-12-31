@@ -17,4 +17,6 @@ When extending an estimate to the final time, check that the function is defined
 
 Try the crucial geometric implication early. Show that its witnesses have the required relation to the given metric or flow. Verify that the intended lemma actually fits the next step. A missing library lemma is a remaining task. Do not weaken the conclusion or assume it to make the file compile.
 
+To transfer a bound between metrics, start with a point in the ball where you need the bound. Can you [apply the distance comparison at that point](references/lean-verification.md#on-which-ball-is-the-comparison-known)?
+
 Use [the verification guide](references/lean-verification.md) after the last edit. Rebuild affected modules, check the actual type and inspect all axioms used through dependencies. Compare the final theorem with the source again. Report precisely which analytic or geometric inputs remain assumptions and which conclusions Lean has established.
