@@ -9,6 +9,8 @@ Start with the existing declaration, intended mathematical assertion, imports, p
 
 Use [diagnosing the first error](references/lean-error-diagnosis.md) to separate a missing import, a type mismatch, a failing tactic and a mathematical problem. Inspect the actual types and local hypotheses. When the displayed goal conceals a coercion or instance, use the [proof state guide](references/proof-state-methods.md) in a temporary probe.
 
+If a rewrite changes a point, [check which objects have types that depend on that point](references/proof-state-methods.md#why-does-rewriting-the-base-point-fail). Is the proof using equality of points or a map between their tangent spaces?
+
 If a rewrite moves a conversion across subtraction, [check which type Lean subtracts in](references/lean-error-diagnosis.md#when-does-subtraction-happen). Test a decrease as well as an increase.
 
 If an equality proof fails after a structure changes, [compare the fields and the type of its equality lemma](references/proof-state-methods.md#why-did-the-coordinate-proof-stop-working). A new field may require another hypothesis.

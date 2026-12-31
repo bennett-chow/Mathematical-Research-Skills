@@ -29,6 +29,37 @@ Write down:
 For dependent geometry, inspect basepoints, tangent-space fibers, pullbacks, and transports before using
 rewriting. Two expressions that look identical on paper may inhabit different fibers.
 
+## Why does rewriting the base point fail?
+
+Let $p$ and $q$ be points of a Riemannian manifold $M$ with metric $g$. The squared length of a tangent vector $v\in T_pM$ is $g_p(v,v)$. Suppose $p=q$. To evaluate the same expression at $q$, we must also regard $v$ as a vector in $T_qM$.
+
+In Lean, let `B` be the type of points and `E x` the type of objects at a point `x`. Let `F x` take an object of type `E x` and return a value of type `R`. For squared length, `E x` represents the tangent space $T_xM$ and `F x v` represents $g_x(v,v)$.
+
+For `h : p = q` and `v : E p`, the expression `h ▸ v` uses the equality to view `v` as an element of `E q`. This is called **transport along an equality**.
+
+```lean
+theorem evalAtEqualPoints {B R : Type} (E : B → Type)
+    (F : (x : B) → E x → R) {p q : B} (h : p = q) (v : E p) :
+    F p v = F q (h ▸ v) := by
+  cases h
+  rfl
+```
+
+**Reproduce the error.** In a scratch copy, replace the two lines after `by` with `rw [h]`. To rewrite `p`, the tactic tries to form a statement in a variable `x` with left side `F x v`. But `v` still has type `E p`, while `F x` expects an element of `E x`. Lean calls the proposed family of statements the *motive* and reports `motive is not type correct`.
+
+**Why does the repair work?** The line `cases h` reduces the proof to the case where `q` is `p` and `h` is the reflexive equality. Then `h ▸ v` reduces to `v`. Both sides are `F p v`, so `rfl` finishes the proof.
+
+**What if the proof uses a map?** For a specified linear map $A:T_pM\to T_qM$, the equation $g_q(Av,Av)=g_p(v,v)$ says that $A$ preserves the length of $v$. Even when $q=p$ this depends on the map. Multiplying both arguments of $g_p$ by a real number $a$ gives a factor of $a^2$ by bilinearity. For $a=-1$ and $a=2$ we get
+
+$$
+g_p(-v,-v)=g_p(v,v),\qquad
+g_p(2v,2v)=4g_p(v,v).
+$$
+
+Negation preserves length. Doubling changes it for every nonzero vector, since then $g_p(v,v)>0$.
+
+We reproduced the rewrite failure and checked `evalAtEqualPoints` using only the core library in Lean 4.29.0 and 4.33.1. The metric calculations are on paper.
+
 ## Does the formula depend on the representative?
 
 Suppose we record two integer positions $x,y$ on a line and forget the choice of origin. The pairs $(x,y)$ and $(x+d,y+d)$ represent the same configuration for any integer $d$. In Lean, `Shift` relates these pairs and `Quot Shift` is the type of configurations.
