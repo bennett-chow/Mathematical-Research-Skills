@@ -4,9 +4,9 @@ Where would a graduate student working alone put down the pencil and ask, *“Wh
 
 A skill here is a short set of instructions for a mathematical task, with examples or checklists where they help. We developed this collection while writing about differential geometry and formalizing proofs in Lean. You can read it as a handbook or use individual folders with an AI assistant.
 
-[Read the guide](USAGE.md) · [Download all current skills](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) · [Writing kit (v1.0.0)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) · [Individual skills (v1.0.0)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.0.0)
+[Read the guide](USAGE.md) · [Download all current skills](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) · [Writing kit (v1.1.0)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.0/DG-Stacks-Writing-Kit.zip) · [Individual skills (v1.1.0)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.1.0)
 
-**Writing for The Geometry, Analysis, and Topology Stacks Project (GAT Stacks)?** Start with the [collaborator’s guide](WRITING.md) and [a proof before and after revision](skills/mathematical-exposition/references/maximum-principle.md). All you need is a passage to work on.
+**Writing for The Geometry, Analysis, and Topology Stacks Project (GAT Stacks)?** Start with the [collaborator’s guide](WRITING.md). Compare [a proof before and after revision](skills/mathematical-exposition/references/maximum-principle.md) or [four decisions about organizing Ricci flow](skills/mathematical-subject-organization/references/organizing-ricci-flow.md). The writing kit includes the guides to subject organization, exposition and proof review.
 
 We are especially grateful to our teammate **Ziyang Qin** for the early Lean skills on which we have built. We have substantially revised and extended them. The editors of this edition take responsibility for the changes and any mistakes. [Acknowledgments and history](CREDITS.md)
 
@@ -14,6 +14,7 @@ We are especially grateful to our teammate **Ziyang Qin** for the early Lean ski
 
 | What do you want to do? | Start here |
 | --- | --- |
+| Decide what belongs in the overview, in what order and at what depth | [Organizing a mathematical subject](skills/mathematical-subject-organization/SKILL.md) |
 | Explain the calculation a reader is likely to miss | [Writing mathematics](skills/mathematical-exposition/SKILL.md) |
 | Check whether a proposed proof works | [Reading a proof](skills/mathematical-proof-review/SKILL.md) |
 | Test a conjecture against model solutions | [Ricci flow research](skills/ricci-flow-research/SKILL.md) |

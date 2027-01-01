@@ -7,6 +7,16 @@ Imagine a graduate student who has the stated prerequisites and a pencil, but no
 
 Two short readings describe the spirit of the project. [Let the mathematics speak for itself](skills/mathematical-exposition/references/manifesto.md) deals with exposition. [Taking care of the mathematics](skills/mathematical-exposition/references/stewardship.md) deals with evidence, credit and mistakes.
 
+## When the question concerns a whole subject
+
+Begin with the [organization skill](skills/mathematical-subject-organization/SKILL.md). Read just the major headings and their opening sentences. Can a student tell what the subject studies and choose where to start? Follow one argument down to its prerequisites. Then start in the middle, as a reader arriving from a citation would.
+
+“Definition and examples” once led straight to a calculation for Einstein metrics. Renaming the link would have described the calculation accurately. It would still have left the student looking for an introduction. Compare [the two destinations](skills/mathematical-subject-organization/references/organizing-ricci-flow.md#a-heading-that-exposed-a-missing-reading) and the [GAT Stacks conventions](skills/mathematical-subject-organization/references/gat-stacks.md).
+
+For a discussion, try asking for one choice at a time.
+
+> Use `$mathematical-subject-organization` to help me decide which topics belong at the same level. Begin with the choice that matters most to a first-time reader. Let's discuss it before editing.
+
 ## Start with one sentence
 
 > At a maximum, this has the right sign.
@@ -28,7 +38,7 @@ On GAT Stacks, keep the reading footer. A page may be older than a result it con
 ## As you draft
 
 1. **Name the object.** Give the definition and equation the reader needs. For example, if $r$ is the average scalar curvature and $R$ the scalar curvature, introduce $u=R-r$ as the curvature error.
-2. **Put the hypotheses beside the result.** What fails if one is dropped? Give a small example. Identify the difficult step early.
+2. **Put the hypotheses beside the result.** What fails if one is dropped? Give a small example. Identify the difficult step early. In a theorem box keep the full statement together and put discussion outside.
 3. **Show the decisive line.** Say what varies and what stays fixed. Write the substitution, cancellation or estimate. If the proof bounds an auxiliary quantity, show how this bounds the original one.
 4. **Help someone arriving halfway through.** Give the main definition, formula and proof descriptive headings. Preserve permanent links. Leave the main argument visible. Put a longer calculation within reach of the line that uses it. In a caption, tell the reader what to compare.
 5. **Give credit where it belongs.** Cite the exact result used. Say who found a correction when known and appropriate. Distinguish a proof, a conjecture and an assumption imported into Lean.
@@ -37,11 +47,15 @@ On GAT Stacks, keep the reading footer. A page may be older than a result it con
 
 A question about one line often points to a useful habit. For example, after a displayed inequality, say what has just been bounded. Before saying that two terms cancel, check whether their sum is zero or merely nonpositive. The [worked estimates](skills/mathematical-exposition/references/reading-an-estimate.md) show when that distinction affects the conclusion.
 
+If the student can check a clever choice but cannot see how to find it, cover the choice. What did the preceding argument leave us needing? Try [finding the time weight](skills/mathematical-exposition/references/reading-an-estimate.md#choosing-a-time-weight) before opening the calculation.
+
 When several readers pause at the same step, try [turning the question into a short teaching example](skills/mathematical-exposition/references/learning-from-readers.md). A fresh example can preserve the lesson while keeping the original discussion private.
 
 ## Before you send a draft
 
 Read the passage with links closed. Then begin again at the proof heading. Can you identify the function, the domain, the term with a sign, and the hypothesis used at each step? Ask another reader to mark the first line they cannot reproduce. If there is a gap, preserve the question until it is resolved.
+
+Set the prose aside and read the figures and captions alone. Can you tell what to compare and what it teaches? In a proof chart, try explaining each arrow.
 
 ## If you use an assistant
 

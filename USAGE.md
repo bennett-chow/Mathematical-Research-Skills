@@ -12,9 +12,11 @@ First decide whether the constant you obtained can depend on the index. Then com
 
 ## Download the files
 
-- [GAT Stacks writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.0.0/DG-Stacks-Writing-Kit.zip) contains the writing guide, two skills and their examples from the first release. Unzip it and open `WRITING.md`.
+- [GAT Stacks writing kit (v1.1.0)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.0/DG-Stacks-Writing-Kit.zip) contains the writing guide, three skills and their examples. Unzip it and open `WRITING.md`.
 - [Latest collection](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) contains every current skill. Unzip it and open `README.md`. The [index](README.md) matches questions to folders.
 - [Numbered downloads](https://github.com/bennett-chow/Mathematical-Research-Skills/releases) include individual skills. A numbered version is useful when several authors want to work from the same text.
+
+The [first edition](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.0.0) remains available for earlier citations. Version 1.1.0 adds [subject organization](skills/mathematical-subject-organization/SKILL.md) to the writing kit.
 
 Prefer Git? Run the following commands in a folder where you keep projects.
 
@@ -48,6 +50,12 @@ fi
 Open that project in Codex. Type `$` and select the skill, or ask directly.
 
 > Use `$mathematical-exposition` to revise the proof below. Keep my notation. State the result with its hypotheses, then show the exact step that gives the upper bound.
+
+For a chapter review, supply the outline, the introduction and at least one supporting argument if available. Include link destinations or page numbers. Try this request.
+
+> Use `$mathematical-subject-organization` to review these notes for someone who knows linear algebra. Which sections can a reader skip, and why? Follow one result from the overview into its proof. Recommend changes only where they would help. Leave the notes unchanged.
+
+The organization skill can be used alone. For a revision that also needs work on the explanations, use it to settle the order and then use `$mathematical-exposition` on the passages where the reasoning is hard to follow.
 
 If the skill is missing, check the folder structure, restart Codex and consult [OpenAI’s skill guide](https://developers.openai.com/codex/skills/). For another assistant, follow its instructions for skill folders or use the conversation method above.
 

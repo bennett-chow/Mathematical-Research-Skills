@@ -106,3 +106,52 @@ theorem fixedPointsAgree {X D : Type} [LT D] (d : X → X → D) (f : X → X)
 ```
 
 This proof uses only Lean’s core library. We checked it with Lean 4.29.0 and 4.33.1.
+
+## Choosing a time weight
+
+A thin circular wire starts at temperatures between $-1$ and $1$. Can we bound the slope at a positive time using just that information? On the unit circle the initial data $\sin(N\theta)$ have slope $N$ at zero for every positive integer $N$. Thus a bound that needs the initial slope will be of little use.
+
+Fix $T>0$. Let $u$ be a smooth solution of $u_t=u_{\theta\theta}$ on the unit circle for $0\le t\le T$ with $|u(\theta,0)|\le 1$. Write $L=\partial_t-\partial_{\theta}^2$. For a smooth function $v$ the product rule gives
+
+$$
+L(v^2)=2vLv-2v_\theta^2.
+$$
+
+Both $u$ and $u_\theta$ solve the heat equation. Thus
+
+$$
+L(u_\theta^2)=-2u_{\theta\theta}^2,\qquad L(u^2)=-2u_\theta^2.
+$$
+
+The [maximum principle](maximum-principle.md#proof-of-the-upper-bound) applied to the first identity bounds the slope by its initial maximum in absolute value. We need to make that initial contribution disappear. Try multiplying $u_\theta^2$ by a function $a(t)$ with $a(0)=0$. This costs us a term $a'(t)u_\theta^2$. The second identity supplies exactly the kind of term we need.
+
+$$
+L\big(u^2+a(t)u_\theta^2\big)
+=(a'(t)-2)u_\theta^2-2a(t)u_{\theta\theta}^2.
+$$
+
+Which nonnegative weight starting at zero cancels the first term?
+
+<details>
+<summary>The weight and the resulting bound</summary>
+
+Take $a'=2$, so $a(t)=2t$. The right side is nonpositive. At time zero the expression inside $L$ is just the initial temperature squared. The maximum principle therefore gives
+
+$$
+u^2+2t u_\theta^2\le 1,\qquad |u_\theta|\le \frac{1}{\sqrt{2t}}\quad (0<t\le T).
+$$
+
+The bound works for every frequency $N$.
+
+</details>
+
+**Try the method again.** On the same circle and time interval, let $E$ and $D$ be smooth nonnegative functions satisfying $LE\le -cD$ and $LD\le 0$ for a constant $c>0$. If initially only $E$ is controlled, what should multiply $D$?
+
+<details>
+<summary>Check a proposed weight</summary>
+
+For $a\ge 0$ we have $L(E+a(t)D)\le(a'-c)D$. The choice $a(t)=ct$ gives $E+ctD\le\max_\theta E(\theta,0)$. For $t>0$ we can drop $E$ and divide by $ct$ to bound $D$.
+
+</details>
+
+Compare the [circle experiment](https://ricciflow.org/threetheorems/geometric-analysis/harmonic-functions/slope.html#find) and the [argument on a manifold](https://ricciflow.org/threetheorems/geometric-analysis/harmonic-functions/bernstein.html#proof).

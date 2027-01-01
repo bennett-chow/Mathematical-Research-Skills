@@ -1,46 +1,48 @@
 ---
 name: mathematical-exposition
-description: "Write, revise or review a mathematical passage in clear, standard language for a student working alone. Use for GAT Stacks lessons, proofs, exercises, captions and explanations of formal results."
+description: "Write, revise or review a mathematical passage for a student working alone. Use for proofs, motivation, calculations, notation, theorem statements, figures, GAT Stacks lessons and explanations of formal results."
 ---
 
 # Writing mathematics for a reader working alone
 
-Read [Let the mathematics speak for itself](references/manifesto.md) and [Taking care of the mathematics](references/stewardship.md). Keep the author’s voice, notation and intended level. A request for comments calls for a precise suggestion at the point of difficulty. Edit the text only when asked.
+Read [Let the mathematics speak for itself](references/manifesto.md) and [Taking care of the mathematics](references/stewardship.md). Keep the author’s voice, notation and intended level. For comments, locate the first difficulty and suggest the smallest useful repair. Edit only when asked.
 
 For **The Geometry, Analysis, and Topology Stacks Project** (**GAT Stacks**), use the current name in new work. Preserve earlier citations, links, passage identifiers, dated editions and authorship credits.
 
 ## Before the first sentence
 
-Identify the question, the intended reader and the prerequisites the author can assume. State the mathematical object, its defining equation and the hypotheses beside the result. Preserve the scope of the claim, including dependence on constants, exceptional sets and endpoint conventions. If a revision would change the mathematics, point out the issue and justify any proposed change.
+Identify the question, reader and prerequisites. Give the object and its defining equation promptly. State hypotheses beside the conclusion. Preserve the scope of the claim, including dependence on constants, exceptional sets and endpoint conventions. Flag and justify any change to the mathematics.
 
-When a result holds almost everywhere, say which variables the exceptional set can depend on. If the next line sets $t=x$, [can we choose the time after the point?](references/learning-from-readers.md#can-we-choose-the-time-after-the-point)
+Could a student copy the theorem alone into a notebook? In a theorem box, keep the title, hypotheses and full conclusion together. Put commentary, examples and folded explanations outside. Give the statement and the proof separate stable destinations and link them.
 
-When a lesson includes a proposed proof, say up front what is under review. Can a student skip that section and still justify every result used later? Link each established theorem to its proof. If a later conclusion needs an unproved step, state that dependence beside the conclusion. See [a theorem and a proposed shortcut](references/learning-from-readers.md#what-is-under-review).
+Prefer headings that name a result, construction or obstacle. Save questions for places where the reader has a real chance to predict, calculate or investigate.
+
+## Let the reader find the idea
+
+Work back from the desired conclusion. Try the familiar argument far enough to expose the obstruction. Which term has the wrong sign? Which estimate is missing? Leave a choice open until the mathematics suggests it, then prove that it works. A possible discovery is distinct from a historical claim.
+
+Explain why an example is worth studying. What does it make accessible? What part of the method survives a change of setting? In [choosing a time weight](references/reading-an-estimate.md#choosing-a-time-weight), the initial data determine one condition and the unwanted term determines another.
 
 ## At the difficult step
 
-Read the passage with all links closed. When you see “the estimate,” write down which quantity it bounds, in which direction and on which set. Name a quantity when you introduce its symbol. Introduce unfamiliar language by describing the construction first.
+Read with the details closed. Keep the decisive idea and calculation visible. Name the quantity, direction of the bound and range of validity. Describe an unfamiliar construction before naming it. When choosing notation, keep expressions like $|\nabla u|^2$ visible if a letter merely saves space. Name a combination that the argument uses as a unit.
 
-Write the substitution, contraction or inequality the reader would have to reconstruct. Say what is fixed and which terms cancel. If a cited result does the work, give its relevant assertion and check the hypothesis that is easy to miss. Prefer a precise reference to an accessible proof. See [a maximum principle, before and after revision](references/maximum-principle.md).
+Show the substitution, contraction or inequality. Say what stays fixed. In a short summary, trade a promise to explain later for the one line that connects the hypothesis to the goal. For “by continuity,” write down what tends to what. For an estimate, show how the error you control bounds the error you need.
 
-When replacing one factor in a product by an upper bound, check the sign of the other factor where the estimate is used. In [a maximum principle with a variable coefficient](references/maximum-principle.md#which-bound-on-the-coefficient-do-we-use), the rescaled function may change sign. Explain why it is positive at the maximum used in the contradiction.
+After an important display, explain what follows, why it suffices and what remains. Distinguish alternatives from steps needed together. For a cited result, state the part used, check the relevant hypotheses and link to the exact passage of an accessible proof.
 
-When a proof claims monotonicity, name the quantity and compare its values at two arbitrary times. If the estimate starts at time zero, [check whether it still applies from a later time](references/maximum-principle.md#which-maximum-is-nonincreasing).
+Consult a worked example when the issue arises.
 
-When a proof differentiates in time at a spatial maximum, say whether it differentiates the function at a fixed point or the maximum value as a function of time. [Two examples on the circle](references/maximum-principle.md#why-hold-the-point-fixed) show when the distinction matters.
-
-After an important display, say what it establishes. Check whether the proof uses an identity or a one-sided bound. If the coefficients vary, identify the unknown and what is held fixed when describing a linear equation. See [what the estimate proves](references/reading-an-estimate.md).
-
-When linking a Lean proof, name the exact inference at the link. Which hypotheses does the surrounding argument supply? Try changing the example so that the lemma still applies but the larger claim fails. See [what survives when we remove a fixed point](references/reading-an-estimate.md#which-step-did-lean-check).
-
-## Learning from feedback
-
-When asked to learn a writing preference from a discussion, [distill the reader's question](references/learning-from-readers.md). Try the proposed advice on a fresh example and on a case where it would mislead. Keep the preference within the scope the author intended. Preserve the privacy of the discussion.
+- [Maximum principles](references/maximum-principle.md) — hold the point fixed when differentiating, check the sign before replacing a coefficient and compare two arbitrary times before claiming monotonicity.
+- [Reading an estimate](references/reading-an-estimate.md) — distinguish cancellation from a one-sided bound, identify the unknown in a linear equation and check what a copied formula says.
+- [Exceptional sets](references/learning-from-readers.md#can-we-choose-the-time-after-the-point) — can the exceptional set depend on the variable chosen next?
+- [A proposed proof](references/learning-from-readers.md#what-is-under-review) — identify what is under review and which later conclusions need it. Can readers skip it?
+- [A Lean link](references/reading-an-estimate.md#which-step-did-lean-check) — name the exact inference, inputs and remaining work. Can the lemma hold while the larger claim fails?
 
 ## On the last reading
 
-- Can the reader see the main idea and the decisive computation without opening another page? Place longer calculations beside their first use. In a linked text, give frequently used statements and their proofs stable destinations. Preserve existing links.
-- Read the proof from its own heading. Recall enough notation there for a reader arriving directly. If a figure moves, say which quantities change and which stay fixed.
-- If readers can copy a formula or read an alternative version, compare it with the displayed mathematics. Check the scope of fractions, exponents and sums. Try [a value that distinguishes two readings](references/reading-an-estimate.md#where-does-the-exponent-end).
-- Distinguish a missing explanation, a gap and a false assertion. Give credit for the argument and for any correction. Say exactly what a formal verification covers.
-- Read once more with a pencil. At the first unsupported inference, supply the smallest explanation that lets the reader continue.
+- **Text and formulas alone.** Cover the decisive choice. Does the preceding argument suggest it? Read on with a pencil. Supply the first missing explanation. Identify a gap or false assertion explicitly. Credit the argument and any correction.
+- **Figures and captions alone.** Can the reader identify the symbols, what to compare, what moves, what stays fixed and what the picture explains? In a proof chart, check each arrow. Distinguish an illustration or numerical observation from a proof.
+- **Direct entry.** Begin at the linked proof. Restore enough notation and hypotheses to follow the first inference. Place longer calculations at their point of use. Preserve existing links. When formulas can be copied, compare the copy with the display, especially exponents, fractions and sums.
+
+When asked to learn from feedback, [distill the reader’s question](references/learning-from-readers.md). Try a fresh example and a case where the advice would mislead. Respect the intended scope and keep the discussion private.

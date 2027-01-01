@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organizing a mathematical subject"
+  short_description: "Choose the reading order and depth of a mathematical topic"
+  default_prompt: "Use $mathematical-subject-organization to review this chapter for a student working alone. What should stay together, what can be skipped, and where would a change help most? Leave the draft unchanged."

@@ -10,7 +10,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent.parent
 PRIVACY = runpy.run_path(str(ROOT / "tools" / "privacy.py"))
 PAPERS = ["CREDITS.md", "NOTICE.md", "LICENSE"]
-WRITING = {"mathematical-exposition", "mathematical-proof-review"}
+WRITING = {"mathematical-exposition", "mathematical-proof-review", "mathematical-subject-organization"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\n]+)\)")
 
 

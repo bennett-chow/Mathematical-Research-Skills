@@ -1,7 +1,11 @@
 # Revision history
 
-## Changes since 1.0.0
+## 1.1.0 · Organizing a mathematical subject
 
+The [writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.0/DG-Stacks-Writing-Kit.zip) contains three skills for organizing a subject, writing a passage and checking a proof. The [full release](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.1.0) includes twelve skills.
+
+- The [subject organization skill](skills/mathematical-subject-organization/SKILL.md) joins the writing kit. [Four decisions in Ricci flow](skills/mathematical-subject-organization/references/organizing-ricci-flow.md) illustrate how to place examples, split a reading and preserve useful destinations.
+- The [exposition skill](skills/mathematical-exposition/SKILL.md) now asks readers to reconstruct the decisive choice and read a figure independently. [A time weight for the heat equation](skills/mathematical-exposition/references/reading-an-estimate.md#choosing-a-time-weight) lets the reader discover a multiplier and try the method again.
 - The [Ricci flow research guide](skills/ricci-flow-research/references/mathematical-proof-review.md#which-maps-compare-the-metrics) compares two sequences of flat tori. One becomes constant after pullback. For the other, the total area rules out smooth convergence to a Riemannian metric under any choice of diffeomorphisms.
 - The [maximum principle example](skills/mathematical-exposition/references/maximum-principle.md#which-bound-on-the-coefficient-do-we-use) shows why the sign of the quantity being estimated matters when a coefficient varies. A lower bound on the coefficient can give an upper bound for a subsolution with negative initial maximum.
 - The [Lean repair guide](skills/ricci-flow-lean-repair/references/proof-state-methods.md#why-does-rewriting-the-base-point-fail) explains why rewriting a base point can fail when the type of a vector depends on that point. The squared length of a vector illustrates when a separate proof is needed.
