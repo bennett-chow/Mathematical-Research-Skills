@@ -20,3 +20,9 @@ Try the crucial geometric implication early. Show that its witnesses have the re
 To transfer a bound between metrics, start with a point in the ball where you need the bound. Can you [apply the distance comparison at that point](references/lean-verification.md#on-which-ball-is-the-comparison-known)?
 
 Use [the verification guide](references/lean-verification.md) after the last edit. Rebuild affected modules, check the actual type and inspect all axioms used through dependencies. Compare the final theorem with the source again. Report precisely which analytic or geometric inputs remain assumptions and which conclusions Lean has established.
+
+## Generous attribution
+
+When adapting a geometric argument, credit the mathematical source, the original Lean authors and the people who ported the code. Give the declaration and revision. Explain what you reused and what you supplied, for instance a new proof of the endpoint case. Keep a short credit beside the result and fuller details in the project’s acknowledgments.
+
+Thank library communities and name contributors whose specific work you used. Preserve notices and licenses. A repository owner, copied header or commit alone cannot establish authorship. Check the original sources and flag uncertain roles for confirmation.

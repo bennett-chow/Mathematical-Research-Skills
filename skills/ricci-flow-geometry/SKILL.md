@@ -21,3 +21,5 @@ If a proof uses convergence in a weighted norm on a noncompact end, ask [how far
 - [Long-time behavior](references/long-time-flow-and-geometric-decomposition.md) addresses collapse, thick and thin regions and the decomposition along tori. When comparing ball volumes, [check whether the radius changes with the metric](references/long-time-flow-and-geometric-decomposition.md#at-which-radius-does-the-volume-ratio-tend-to-zero).
 
 State how a formula in one convention translates to the other. Identify the first line that would change if the conventions were confused. Mark the domain where a claim holds and the sense of each differential inequality. A formula away from the cut locus may require a separate argument at the cut locus. For a formalization, compare the underlying definitions before claiming equivalence.
+
+Practice generous attribution when translating geometry into Lean. Name the source of the convention or argument and the authors of the implementation you adapt. Give each contribution its own citation and flag uncertain credit.

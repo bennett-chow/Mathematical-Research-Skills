@@ -26,3 +26,9 @@ If later arguments need a particular map, check the equation identifying it in t
 Use the [verification checklist](references/acceptance-gate.md) for a full audit. Inspect proof dependencies, including imported assumptions, separately from the module imports. Check the requested builds, declaration types, axiom lists and applicable linters on the same revision. A proof with a delegated analytic estimate establishes the conclusion under that estimate.
 
 Report the mathematical correspondence, remaining assumptions, scope of verification and any project requirements that failed. Distinguish a false assertion, a missing proof and an unavailable check. After an authorized repair, rerun the affected checks on the changed source.
+
+## Generous attribution
+
+For a geometric claim, compare the credits in the source text, the Lean statement and the earlier code. Identify which proof, port or geometric construction each person supplied. Trace adaptations to the original revision. Report omissions separately from statement fidelity and mechanical verification. In review mode, report without editing.
+
+Thank library communities and name contributors whose specific work you used. Preserve notices and licenses. A repository owner, copied header or commit alone cannot establish authorship. Check the original sources and flag uncertain roles for confirmation.

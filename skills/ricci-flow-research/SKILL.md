@@ -27,6 +27,8 @@ Before using a divergent metric coefficient to rule out convergence, [write down
 
 Give the strongest claim justified by the argument. Mark any new assumption or unresolved step. Name the function attaining an extremum, the quantity being bounded and the set on which the bound holds. Display the computation that fixes the sign or gives the constant. When an argument changes, recheck the conclusions that used it.
 
+Practice generous attribution when passing a proof to Lean. Identify the mathematical authors and earlier formalizations separately. Say what each supplied and cite the original sources, marking uncertain credit for confirmation.
+
 For a [proof intended for formalization](references/formalization-ready-proofs.md), supply the definitions, precise witnesses, hypotheses and external inputs. A missing Lean lemma may call for more library work. A counterexample calls for a fresh look at the mathematical claim.
 
 When editing TeX, follow the [integration checklist](references/latex-integration.md). From this skill folder, the optional [fragment checker](scripts/check_tex_fragment.py) runs with `python3 scripts/check_tex_fragment.py FRAGMENT --target BOOK`. It checks a few common mistakes. For an error near a row break, [check the number of backslashes](references/latex-integration.md#is-the-bracket-part-of-a-line-break). Compile the actual document to check typesetting and cross-references.

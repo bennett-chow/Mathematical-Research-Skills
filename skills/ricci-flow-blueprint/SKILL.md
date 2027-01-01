@@ -19,3 +19,9 @@ When the source specifies a function only on a time interval, try changing its v
 Use the [evidence guide](references/proof-status-and-dependencies.md) when reporting progress. A proposed declaration, a type accepted by Lean, a checked proof and a match with the intended theorem are distinct claims. Record the evidence available for each. Read the hypotheses in the type even when the [axiom list is empty](references/proof-status-and-dependencies.md#what-can-an-empty-axiom-list-leave-to-prove). If an assumption changes, revisit only those statements and proofs that used it.
 
 When the domain changes in a claim of unique solvability, [check existence and uniqueness separately](references/proof-status-and-dependencies.md#what-survives-a-change-of-interval). Does the condition defining a solution depend on the domain?
+
+## Generous attribution
+
+On the theorem card, distinguish the authors of the mathematical result, the argument you plan to follow and any existing Lean implementation. For a proposed reuse, give the contributor, source revision and the step it might supply. Mark the reuse as provisional until the proof uses it.
+
+Thank library communities and name contributors whose specific work you used. Preserve notices and licenses. A repository owner, copied header or commit alone cannot establish authorship. Check the original sources and flag uncertain roles for confirmation.

@@ -22,3 +22,9 @@ Prefer a proof that preserves the statement. If a genuinely missing lemma is nee
 When a corrected lemma needs a new hypothesis, check each use before passing that hypothesis on. Can you prove the later result directly under its original assumptions? See [a proof that survives a change of cutoff](references/lean-error-diagnosis.md#which-results-need-the-new-hypotheses).
 
 After a repair, rerun the original failing command, test the affected uses and check the theorem's type and axioms again. Report the original cause, why the repair works and what you verified in the actual checkout.
+
+## Generous attribution
+
+When replacing an estimate or changing an import, retain the original proof credits. Identify the source revision and author of any replacement argument. Explain what was adapted and who made the repair. In diagnosis mode, report the credit with the proposed repair.
+
+Thank library communities and name contributors whose specific work you used. Preserve notices and licenses. A repository owner, copied header or commit alone cannot establish authorship. Check the original sources and flag uncertain roles for confirmation.

@@ -1,5 +1,17 @@
 # Revision history
 
+## 1.1.2 · Generous attribution in every Lean project
+
+Who should receive credit when a Lean proof adapts a port of an earlier proof? Name the authors of the mathematics, the original Lean implementation and the port. Say which step each supplied and what the present proof changes.
+
+The [full collection](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.2/Mathematical-Research-Skills.zip) carries this practice through all seven Lean guides and the two Ricci flow guides that prepare an argument for formalization.
+
+- During a search, follow a declaration back to its source. A candidate becomes part of the proof only when the proof uses it.
+- When [proving related theorems](https://github.com/bennett-chow/Mathematical-Research-Skills/blob/v1.1.2/skills/prove-theorem-suite/SKILL.md#generous-attribution), keep a short credit beside the result and fuller details in the project acknowledgments. Thank library communities and identify specific contributions.
+- During [review](https://github.com/bennett-chow/Mathematical-Research-Skills/blob/v1.1.2/skills/audit-lean-theorem-suite/SKILL.md#generous-attribution), flag uncertain roles for confirmation. A repository owner, a copied header or a commit alone cannot establish authorship.
+
+We thank Ziyang Qin for the early Lean skills on which this collection builds. The [GAT Stacks writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.2/DG-Stacks-Writing-Kit.zip) is unchanged from version 1.1.1.
+
 ## 1.1.1 · Generous attribution in GAT Stacks
 
 The [GAT Stacks writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.1/DG-Stacks-Writing-Kit.zip) now makes generous attribution part of both organizing a subject and writing a reading.

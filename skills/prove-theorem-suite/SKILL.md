@@ -29,6 +29,12 @@ Use the project toolchain. Build the changed modules and affected dependents, ru
 
 Give the evidence for each requested theorem, including what remains open. Preserve the scope of the assignment. A request for a plan calls for the mathematical dependencies and risks only.
 
+## Generous attribution
+
+Credit the mathematical argument and its Lean formalization separately. For each substantial reuse, give the contributor, the step and the original declaration and revision where available. If you adapt a port, credit both the original authors and the people who made the port. Keep this credit beside the result and in the project acknowledgments.
+
+Thank library communities and name contributors whose specific work you used. Preserve notices and licenses. A repository owner, copied header or commit alone cannot establish authorship. Check the original sources and flag uncertain roles for confirmation.
+
 ---
 
 We thank our teammate **Ziyang Qin** for the early Lean skills from which we adapted this guide. The editors take responsibility for this revision and any errors.

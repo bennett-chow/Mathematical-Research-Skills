@@ -20,3 +20,9 @@ When two candidate lemmas look alike, check which arguments have already been su
 If a lemma requires an inequality, check where the application needs it. A proof about all sufficiently large indices may supply the inequality only after a threshold. [Two cancellation lemmas](references/lean-api-search.md#when-does-the-application-supply-the-hypothesis) illustrate how to test the actual use.
 
 For each useful candidate, give the fully qualified name, defining module, practical import, actual type and tested revision. Say whether it works as written, needs a short specialization, proves only part of the claim or differs in an essential way. If the search comes up empty, say where you looked and which exact lemma is still needed. Leave project sources unchanged during a search.
+
+## Generous attribution
+
+Follow a useful declaration through re-exports and ports to its defining module and original development. Record whose work it is, the revision and the exact step it can supply. Distinguish finding a candidate from using it. Include these details in the search report.
+
+Thank library communities and name contributors whose specific work you used. Preserve notices and licenses. A repository owner, copied header or commit alone cannot establish authorship. Check the original sources and flag uncertain roles for confirmation.

@@ -4,7 +4,7 @@ Where would a graduate student working alone put down the pencil and ask, *“Wh
 
 A skill here is a short set of instructions for a mathematical task, with examples or checklists where they help. We developed this collection while writing about differential geometry and formalizing proofs in Lean. You can read it as a handbook or use individual folders with an AI assistant.
 
-[Read the guide](USAGE.md) · [Download all current skills](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) · [Writing kit (v1.1.1)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.1/DG-Stacks-Writing-Kit.zip) · [Individual skills (v1.1.1)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.1.1)
+[Read the guide](USAGE.md) · [Download all current skills](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) · [Writing kit (v1.1.2)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.2/DG-Stacks-Writing-Kit.zip) · [Individual skills (v1.1.2)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.1.2)
 
 **Writing for The Geometry, Analysis, and Topology Stacks Project (GAT Stacks)?** Start with the [collaborator’s guide](WRITING.md). Compare [a proof before and after revision](skills/mathematical-exposition/references/maximum-principle.md) or [four decisions about organizing Ricci flow](skills/mathematical-subject-organization/references/organizing-ricci-flow.md). The writing kit includes the guides to subject organization, exposition and proof review.
 

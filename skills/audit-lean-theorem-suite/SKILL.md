@@ -27,6 +27,12 @@ Inspect the full dependency chain for unfinished steps. In the pinned toolchain 
 
 For each issue give the declaration, precise mismatch, consequence and smallest repair you can justify. Recheck old findings against the final revision. State separately whether each intended result is expressed, whether its proof has the stated dependencies and whether the repository checks passed. Describe a self-review as such.
 
+## Generous attribution
+
+Check the credits against the proof, its dependencies and their original sources. Distinguish the mathematical author, the Lean formalizer, the person who ported the proof and the library community. Identify the contribution and source revision for a missing credit. Report an attribution issue separately from the mathematical and kernel verdicts. In review mode, report without editing.
+
+Thank library communities and name contributors whose specific work you used. Preserve notices and licenses. A repository owner, copied header or commit alone cannot establish authorship. Check the original sources and flag uncertain roles for confirmation.
+
 ---
 
 We thank our teammate **Ziyang Qin** for the early Lean skills from which we adapted this guide. The editors take responsibility for this revision and any errors.
