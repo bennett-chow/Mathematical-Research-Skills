@@ -21,6 +21,8 @@ To test a claim of radial symmetry, compare two points at the same distance from
 
 When a proof identifies every possible limit, suppose a subsequence stays away from that limit. Can you still extract a convergent subsequence in the required topology? See [a sequence of flat tori](references/mathematical-proof-review.md#does-a-unique-subsequential-limit-imply-convergence).
 
+Before using a divergent metric coefficient to rule out convergence, [write down the allowed comparison maps](references/mathematical-proof-review.md#which-maps-compare-the-metrics). Which way do they go? Can the maps vary with the index? If so, test a quantity preserved by the allowed pullbacks.
+
 ## Explain what survives
 
 Give the strongest claim justified by the argument. Mark any new assumption or unresolved step. Name the function attaining an extremum, the quantity being bounded and the set on which the bound holds. Display the computation that fixes the sign or gives the constant. When an argument changes, recheck the conclusions that used it.

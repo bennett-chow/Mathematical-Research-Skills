@@ -168,6 +168,35 @@ The even terms of the sequence $g_{a_n}$ equal $g_1$. In the odd terms the first
 
 When a lemma identifies the limit of a convergent subsequence, ask what lets you extract one from **every** subsequence in the same space. Here the lower bound keeps the limiting tensor positive definite. It does not ensure uniqueness. Alternating between $a_n=1/2$ and $a_n=1$ gives two distinct Riemannian limits even though every metric is flat.
 
+### Which maps compare the metrics?
+
+Let $T=\mathbb R^2/\mathbb Z^2$ be the torus with coordinates $x,y$ of period one. A sequence of metrics $h_k$ on $T$ converges smoothly **up to diffeomorphism** to a metric $g$ on $T$ if there are diffeomorphisms $\psi_k:T\to T$ such that $\psi_k^*h_k\to g$ smoothly. The map $\psi_k$ goes from the proposed limit to the $k$th torus. The pullback measures a vector $v$ by measuring $d\psi_k(v)$ with $h_k$. We allow a different map for each $k$ and keep the scale fixed.
+
+**A diverging coefficient.** Start with $g=dx^2+dy^2$. For each integer $k$ set $F_k(x,y)=(x+ky,y)$. Increasing $x$ or $y$ by one changes $x+ky$ by $1$ or $k$, respectively, so the formula respects the periods. The inverse is $F_{-k}$. Since $d(x+ky)=dx+k\,dy$, pulling back $g$ gives
+
+$$
+h_k=F_k^*g=(dx+k\,dy)^2+dy^2.
+$$
+
+As $k\to\infty$, the squared length $h_k(\partial_y,\partial_y)=k^2+1$ tends to infinity. Thus no subsequence converges in the fixed coordinates. Yet choosing $\psi_k=F_{-k}$ gives
+
+$$
+F_{-k}^*h_k=(F_k\circ F_{-k})^*g=g.
+$$
+
+Using $F_k$ again would give $h_{2k}$, since $F_k\circ F_k=F_{2k}$.
+
+**What if the area tends to zero?** The [odd terms of the earlier sequence](#does-a-unique-subsequential-limit-imply-convergence) are $g_{1/k}=k^{-2}dx^2+dy^2$ for $k\ge 1$. Their area density is $\sqrt{k^{-2}}=1/k$, so integrating over the unit square gives total area $1/k$. For any diffeomorphism $\psi_k:T\to T$, change of variables gives
+
+$$
+\operatorname{Area}(T,\psi_k^*g_{1/k})
+=\operatorname{Area}(T,g_{1/k})=1/k.
+$$
+
+If a subsequence of these pullbacks converged smoothly to a Riemannian metric, the metric coefficients along that subsequence would converge uniformly on the compact torus. Taking the square root of the determinant gives uniform convergence of the area densities to a strictly positive density. Integrating would give a positive limiting area. Since $1/k\to 0$, no such subsequence exists.
+
+Both $h_k$ and $g_{1/k}$ give stationary Ricci flows because their coefficients are constant and hence their Ricci curvature vanishes. The comparison maps above are independent of flow time.
+
 ## Finding classes
 
 Use precise labels:
