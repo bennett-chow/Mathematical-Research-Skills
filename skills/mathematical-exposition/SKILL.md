@@ -7,7 +7,9 @@ description: "Write, revise or review a mathematical passage for a student worki
 
 Read [Let the mathematics speak for itself](references/manifesto.md) and [Taking care of the mathematics](references/stewardship.md). Keep the author’s voice, notation and intended level. For comments, locate the first difficulty and suggest the smallest useful repair. Edit only when asked.
 
-For **The Geometry, Analysis, and Topology Stacks Project** (**GAT Stacks**), use the current name in new work. Preserve earlier citations, links, passage identifiers, dated editions and authorship credits.
+For **The Geometry, Analysis, and Topology Stacks Project** (**GAT Stacks**), read and apply the [GAT Stacks house style for readings and Lean entries](references/gat-stacks.md). Use the current name in new work. Preserve earlier citations, links, passage identifiers, dated editions and authorship credits.
+
+In GAT Stacks, practice **generous attribution**. Name the people whose work a result builds on, explain what they contributed and follow adaptations to the original work.
 
 ## Before the first sentence
 

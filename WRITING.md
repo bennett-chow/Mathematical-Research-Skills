@@ -7,6 +7,10 @@ Imagine a graduate student who has the stated prerequisites and a pencil, but no
 
 Two short readings describe the spirit of the project. [Let the mathematics speak for itself](skills/mathematical-exposition/references/manifesto.md) deals with exposition. [Taking care of the mathematics](skills/mathematical-exposition/references/stewardship.md) deals with evidence, credit and mistakes.
 
+## Generous attribution
+
+Who made this step possible? Name the person and the contribution beside the result. Follow the [house style for subjects](skills/mathematical-subject-organization/references/gat-stacks.md) to keep credits visible when moving a proof. See the [house style for readings](skills/mathematical-exposition/references/gat-stacks.md) for an example of crediting the part of an earlier proof that was adapted.
+
 ## When the question concerns a whole subject
 
 Begin with the [organization skill](skills/mathematical-subject-organization/SKILL.md). Read just the major headings and their opening sentences. Can a student tell what the subject studies and choose where to start? Follow one argument down to its prerequisites. Then start in the middle, as a reader arriving from a citation would.

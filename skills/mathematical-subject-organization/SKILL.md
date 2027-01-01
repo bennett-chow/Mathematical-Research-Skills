@@ -7,7 +7,9 @@ description: "Plan, review or reorganize a mathematical subject, chapter, course
 
 A student working alone should be able to choose where to begin, understand what each reading accomplishes and pursue an argument as far as needed.
 
-For GAT Stacks, read [the site conventions](references/gat-stacks.md). For a difficult choice about prominence, page boundaries or competing guides, compare [the Ricci flow examples](references/organizing-ricci-flow.md).
+For GAT Stacks, read and apply the [GAT Stacks house style for subjects and navigation](references/gat-stacks.md). For a difficult choice about prominence, page boundaries or competing guides, compare [the Ricci flow examples](references/organizing-ricci-flow.md).
+
+In GAT Stacks, practice **generous attribution**. Keep the people behind reused work visible from each result, its project credits and Acknowledgments and Contributors.
 
 ## Start with the reader’s question
 

@@ -1,5 +1,14 @@
 # Revision history
 
+## 1.1.1 · Generous attribution in GAT Stacks
+
+The [GAT Stacks writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.1/DG-Stacks-Writing-Kit.zip) now makes generous attribution part of both organizing a subject and writing a reading.
+
+- In [subject organization](https://github.com/bennett-chow/Mathematical-Research-Skills/blob/v1.1.1/skills/mathematical-subject-organization/references/gat-stacks.md), follow a result to its project credits and back. Preserve contributions when combining or moving readings.
+- In [mathematical exposition](https://github.com/bennett-chow/Mathematical-Research-Skills/blob/v1.1.1/skills/mathematical-exposition/references/gat-stacks.md), distinguish a proof from its formalization, the earlier code it adapts and the libraries it imports. A harmonic maps example shows how to credit a specific part of a proof.
+
+Thank you to the authors of the proofs, tools and libraries that make this work possible. We especially thank Ziyang Qin for the early Lean skills. We welcome corrections to these credits.
+
 ## 1.1.0 · Organizing a mathematical subject
 
 The [writing kit](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.0/DG-Stacks-Writing-Kit.zip) contains three skills for organizing a subject, writing a passage and checking a proof. The [full release](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.1.0) includes twelve skills.

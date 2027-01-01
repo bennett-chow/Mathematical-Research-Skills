@@ -12,11 +12,11 @@ First decide whether the constant you obtained can depend on the index. Then com
 
 ## Download the files
 
-- [GAT Stacks writing kit (v1.1.0)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.0/DG-Stacks-Writing-Kit.zip) contains the writing guide, three skills and their examples. Unzip it and open `WRITING.md`.
+- [GAT Stacks writing kit (v1.1.1)](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/download/v1.1.1/DG-Stacks-Writing-Kit.zip) contains the writing guide, three skills and their examples. Unzip it and open `WRITING.md`.
 - [Latest collection](https://github.com/bennett-chow/Mathematical-Research-Skills/archive/refs/heads/main.zip) contains every current skill. Unzip it and open `README.md`. The [index](README.md) matches questions to folders.
 - [Numbered downloads](https://github.com/bennett-chow/Mathematical-Research-Skills/releases) include individual skills. A numbered version is useful when several authors want to work from the same text.
 
-The [first edition](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.0.0) remains available for earlier citations. Version 1.1.0 adds [subject organization](skills/mathematical-subject-organization/SKILL.md) to the writing kit.
+The [first edition](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.0.0) remains available for earlier citations. [Version 1.1.0](https://github.com/bennett-chow/Mathematical-Research-Skills/releases/tag/v1.1.0) added [subject organization](skills/mathematical-subject-organization/SKILL.md) to the writing kit. Version 1.1.1 adds the GAT Stacks house style and guidance on generous attribution.
 
 Prefer Git? Run the following commands in a folder where you keep projects.
 
